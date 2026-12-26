@@ -67,13 +67,13 @@
   .ghostbtn{appearance:none;border:3px solid #f4f1e6;background:#274435;color:#f4f1e6;cursor:pointer;
     font-weight:700;font-size:15px;min-height:48px;padding:8px 20px;box-shadow:4px 4px 0 #000;margin-left:8px}
   /* Ayumo 圖鑑 chips：圖示 + 短名，同一款式；撳落去歩萌喺對話框解釋 */
-  .chipRow{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:2px;min-width:0;flex:1;
+  .chipRow{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;padding:2px;min-width:0;flex:1;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
   .chipRow::-webkit-scrollbar{display:none}
   /* 外框唔上色：未揀一律中性暗框、中心圖示收暗；揀中先亮起中心顏色（填色），外框保持中性 */
-  .chip{appearance:none;flex:none;display:inline-flex;align-items:center;gap:5px;min-height:30px;
-    padding:3px 9px;border:1.5px solid rgba(244,241,230,.26);background:rgba(20,36,22,.55);color:#cfdcc9;
-    font:inherit;font-size:12px;font-weight:800;letter-spacing:1px;cursor:pointer;
+  .chip{appearance:none;flex:none;display:inline-flex;align-items:center;gap:4px;min-height:30px;
+    padding:3px 7px;border:1.5px solid rgba(244,241,230,.26);background:rgba(20,36,22,.55);color:#cfdcc9;
+    font:inherit;font-size:12px;font-weight:800;letter-spacing:.5px;cursor:pointer;
     touch-action:pan-x pan-y}
   .chip i{width:14px;height:10px;border:1.5px solid rgba(18,33,26,.8);display:inline-block;flex:none;
     filter:saturate(.3) brightness(.72)}
@@ -265,8 +265,8 @@
   .titleBtns{display:flex;gap:10px;justify-content:center;align-items:stretch;flex-wrap:wrap}
   .titleBtns .ghostbtn{margin-left:0;background:rgba(24,46,30,.9)}
 
-  /* 賽道選擇（首批 10 條，全部開放唔上鎖）：5×2 緊湊格，編號＋名＋呢架車嘅最佳 */
-  .trackPick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
+  /* 賽道選擇（三條手作賽道，全部開放唔上鎖）：3 格，編號＋名＋呢架車嘅最佳 */
+  .trackPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
     max-width:560px;margin:0 auto 7px}
   .trackCard{appearance:none;min-width:0;cursor:pointer;font:inherit;text-align:center;
     background:rgba(24,46,30,.88);border:2px solid rgba(244,241,230,.4);color:#d9e8cf;
@@ -364,7 +364,7 @@
     .playerBar{margin-bottom:4px;font-size:12px}
   }
 
-  /* 首批 10 條加入後封面壓縮：出發掣必須首屏可見 */
+  /* 封面壓縮：出發掣必須首屏可見 */
   @media (max-height:980px){
     #titleScreen .bikePick{max-width:172px}
     .trackPick{margin-bottom:5px}
@@ -473,7 +473,7 @@
             <b>TW200</b>
           </button>
         </div>
-        <div class="trackPick" id="trackPick" role="group" aria-label="揀賽道：首批十條，全部開放"></div>
+        <div class="trackPick" id="trackPick" role="group" aria-label="揀賽道：三條手作賽道，全部開放"></div>
         <div class="ayumoPanel" role="group" aria-label="歩萌圖鑑：撳圖示聽解釋">
           <div class="chipGroup"><span class="chipCat">路面</span><div class="chipRow" data-chipset="surface" aria-label="路面"></div></div>
           <div class="chipGroup"><span class="chipCat">路牌</span><div class="chipRow" data-chipset="signs" aria-label="路牌同障礙"></div></div>
@@ -620,7 +620,7 @@
    TW200 肥胎大冒險 — 復刻 Game Boy《Motocross Maniacs》(1989) 機制
    油門按住加速 / 傾側翹頭與翻騰 / 有限氮氣 / 上下路線 / loop /
    跌車賠時間 / TIME 即燃料。賽道以資料定義，TRACKS 陣列預留
-   之後 1–50 條大會模式擴充。無外部請求、無函式庫、像素繪製。
+   02／03 逐段手作高密度排位。無外部請求、無函式庫、像素繪製。
    車身按 Chris 架 TW200 Trailway 相片：白缸藍 TW 字、紅座紅架、
    紅前叉套、白前沙板、紅白頭牌連頭燈格柵、小風擋、橙指揮燈、
    黑引擎、超肥後胎、尾架。（不放車牌號碼）
@@ -634,7 +634,7 @@ var GRAV = 540;                          // 重力 px/s^2（原作滯空感，�
 var WHEEL = 17;                          // 車身原點到地面接觸距離
 var STEP = 1 / 120;                      // 固定時間步
 
-/* ---------------- 賽道資料（可擴充至 50 條） ---------------- */
+/* ---------------- 賽道資料（三條手作） ---------------- */
 function buildTrack01() {
   /* 重製版賽道 01（約 90 秒，五幕）：
      ACT1 熱身（石仔/水氹/地面 LOOP）→ ACT2 長命斜（梯田沙地爬升）→
@@ -788,246 +788,286 @@ function buildTrack01() {
     times: { A: 78, B: 71, C: 64 }                // 約 90 秒賽道 + T 道具補給（5×+6）
   };
 }
-/* ---------------- 首批 10 條賽道：參數化生成器（seeded deterministic） ----------------
-   Segment pool 砌 02–10：同一 seed 永遠生成同一條賽道（hash 驗證）。
-   設計鐵律（同 01 一致，物理唔郁）：
-   - 45° 陡面只用泥路/高台面，沙地碎石只放平地（陡面抓地唔夠會卡關）
-   - 跳台落地帶係平坦泥/石板/草/木，唔放沙、碎石、石頭、水氹
-   - LOOP 高台入口緩坡連通 + 環底下路救車；勾台只出現喺 09–10（高階）
-   - 石頭/水氹離跳台唇、環入口、勾台、分岔至少 400px
-   每條約 75–100 秒；路面比例決定邊架車主場（石板 TW225、泥草沙 TW200）。 */
-function mulberry32(seed) {
-  var a = seed >>> 0;
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    var t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+/* ---------------- 賽道 02–03：手作高密度賽道（唔再生成 10 條） ----------------
+   Chris 試玩裁決：生成式 10 條太悶，全部退場。只留三條：01 原試玩賽道
+   原封不動，02／03 逐段手作排位（模組次序、長度、路面、道具全部寫死，
+   無 rng、無 seed filler）。設計鐵律（五輪顧問共識，densityLint 驗證閘）：
+   - 任何位置唔准平路行多過 1 秒：slope<2° 連續平段 <=340px，
+     任何路面段 <=380px，地標／微節拍（斜度轉折、唇、道具、危害）間距 <=380px
+   - 每 3–4 秒一個宏觀決策：U 谷／翹頭分岔天橋／高台迴環／梯田／勾台
+   - U 谷：壓頭入谷（前傾 tuck）→ 谷底調整車頭 → 出口扭氮氣飛起搶高位 R
+     （R 係原有抓地效果，唔扭氮氣條飛行線掂唔到）；低線有 N 安慰獎，
+     入谷前上游保證有 N；谷底唔放水氹，落地緩衝坡唔放危害
+   - 分岔：起頭入木橋天橋（橋面波浪＋跳台，唔係一條平橋），唔起頭行下路
+     波浪＋危害脈衝；兩條線都唔悶、都去到終點
+   - 45° 陡面只用泥路，沙地／碎石只放緩坡脈衝；跳台落地帶乾淨
+   Solver 閘：兩架車 85–95 秒零跌車；扭氮氣搶齊每粒谷口 R，
+   唔扭就一粒都搶唔到（證明 R 真係要氮氣先攞到）。 */
 function trackHash(t) {   // FNV-1a：幾何指紋，deterministic 驗證用
   var s = JSON.stringify([t.surfaces, t.loops, t.hooks, t.forks, t.rocks, t.puddles, t.finishX]);
   var h = 0x811c9dc5;
   for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
   return ("0000000" + (h >>> 0).toString(16)).slice(-8);
 }
-function buildGeneratedTrack(spec) {
-  var rng = mulberry32(spec.seed);
+function buildHandTrack(spec) {
   var surfaces = [], pickups = [], rocks = [], signs = [], puddles = [];
-  var loops = [], forks = [], hooks = [], lips = [], landings = [], botUpper = [];
-  var x = -300, y = 430, lastItemX = -9999;
-  function jit(len) { return Math.round(len * (0.92 + rng() * 0.16) / 10) * 10; }
-  function seg(x1, y1, x2, y2, type) { surfaces.push({ x1: x1, y1: y1, x2: x2, y2: y2, type: type }); }
-  function flat(len, type) { len = jit(len); seg(x, y, x + len, y, type); x += len; }
-  function pk(px, py, kind) { pickups.push({ x: Math.round(px), y: Math.round(py), kind: kind, taken: false }); }
+  var loops = [], forks = [], hooks = [], lips = [], landings = [], botUpper = [], valleys = [], beats = [], actMarks = [];
+  var x = -300, y = 430;
+  function seg(x1, y1, x2, y2, type) {
+    surfaces.push({ x1: Math.round(x1), y1: Math.round(y1), x2: Math.round(x2), y2: Math.round(y2), type: type });
+  }
+  function beat(bx) { beats.push(Math.round(bx)); }
+  function line(dx, dy, type) { seg(x, y, x + dx, y + dy, type); x += dx; y += dy; beat(x); }
+  function pk(px, py, kind) { pickups.push({ x: Math.round(px), y: Math.round(py), kind: kind, taken: false }); beat(px); }
   function sign(px, text) { signs.push({ x: Math.round(px), text: text }); }
-  function hill(len, h, type) {
-    len = jit(len);
-    seg(x, y, x + len * 0.38, y - h, type);
-    seg(x + len * 0.38, y - h, x + len * 0.62, y - h, type);
-    seg(x + len * 0.62, y - h, x + len, y, type);
-    x += len;
+  function act() { actMarks.push(Math.round(x)); }
+  /* 波浪路：一段落一段上，斜度不停轉，唔准平住行 */
+  function waves(n, type, amp, dx) {
+    amp = amp || 32; dx = dx || 220;
+    for (var i = 0; i < n; i++) line(dx, i % 2 ? -amp : amp, type);
   }
-  function jump(type, landType, h) {
-    h = h || 90;
-    flat(460, type);
-    var lipX = x + h;
-    seg(x, y, lipX, y - h, type);                    // 45° 跳台面
-    seg(lipX, y - h, lipX + 170, y, landType);       // 落斜面
-    lips.push(lipX); landings.push([lipX + 240, lipX + 780]);
-    sign(x - 320, "45°跳台");
-    x = lipX + 170;
-    flat(880, landType);                             // 落地帶：平坦安全面
-  }
-  function terraceUp(steps, flatType, flatLen) {
-    for (var i = 0; i < steps; i++) {
-      seg(x, y, x + 72, y - 72, "dirt"); x += 72; y -= 72;   // 45° 陡面（泥）
-      flat(flatLen, flatType);
+  /* 起伏爬升／下降去目標高度：斜度交替，唔係一條直斜路 */
+  function slopeRun(targetY, type) {
+    var dy = targetY - y; if (!dy) return;
+    var n = Math.max(1, Math.ceil(Math.abs(dy) / 56)), done = 0;
+    for (var i = 0; i < n; i++) {
+      var step = (i === n - 1) ? dy - done : Math.round(dy / n) + (i % 2 ? -11 : 11) * Math.sign(dy);
+      done += step; line(280, step, type);
     }
   }
-  function terraceDown(steps, flatType, flatLen) {
+  function start(type) {
+    seg(-300, 438, 20, 430, type); x = 20; y = 430; beat(20);
+    line(240, -30, type); line(220, 30, type);   // 起步 1 秒內已有波峰波谷
+    sign(420, spec.name + " →");
+  }
+  /* 微跳台：dip 蓄速 → 唇 → 落地緩衝坡（乾淨）→ 回復波；道具喺飛行弧高位 */
+  function kicker(type, catchType, kind) {
+    sign(x + 30, "跳台");
+    line(180, 18, type); line(90, -54, type);
+    var lipX = x, lipY = y; lips.push(lipX);
+    landings.push([lipX + 200, lipX + 640, lipY + 72]);
+    if (kind) pk(lipX + 185, lipY - 78, kind);
+    line(230, 72, catchType); line(220, -36, catchType);
+  }
+  /* 梯田爬升：45° 陡面（泥）＋波浪梯面，翹頭壓尾轆先上得順 */
+  function terraceUp(steps, treadType, kind) {
+    sign(x + 40, "梯田↑");
     for (var i = 0; i < steps; i++) {
-      seg(x, y, x + 72, y + 72, "dirt"); x += 72; y += 72;
-      flat(flatLen, flatType);
+      line(72, -72, "dirt"); line(130, -26, treadType); line(130, 26, treadType);
+      if (kind && i === steps - 1) pk(x - 130, y - 42, kind);
     }
   }
-  function loopDeck(r) {   // 高台迴環：緩坡上台 + 環底下路（y 必須 430）
-    var sx = x, gy = 430 - LOOP_LIFT, cx = sx + 900;
-    seg(sx, 430, sx + 1700, 430, "dirt");                       // 環底下路
-    seg(sx, 430, sx + 720, gy, "deck");                        // 緩坡上台
-    seg(sx + 720, gy, sx + 1080, gy, "deck");                  // 台面（環底）
-    seg(sx + 1080, gy, sx + 1700, 430, "deck");                // 落斜橋出
-    loops.push({ cx: cx, groundY: gy, baseY: 430, r: r || 168, kind: "ground", respawnX: sx - 350 });
-    forks.push({ x0: sx + 60, x1: sx + 620, lowerY: 430, label: "HI 上層 LOOP" });
-    sign(sx + 60, "HI LOOP ↑");
-    pk(sx + 520, 430 - LOOP_LIFT * 520 / 720 - 42, "N");       // 緩坡補氮氣
-    pk(cx + 88, gy - (r || 168) - 88, "T");                    // 環內右上 T
-    x = sx + 1700;
+  /* 梯田落斜：入口緩衝段先至 45° 急落，貼地衝落去壓頭，唔係逐級飛 */
+  function terraceDown(steps, treadType) {
+    sign(x + 40, "落斜壓頭↓");
+    line(160, 14, treadType);
+    for (var i = 0; i < steps; i++) {
+      line(110, i === 0 ? 58 : 72, "dirt"); line(130, -6, treadType); line(130, 6, treadType);
+    }
   }
-  function woodFork(len, lowerType, hazard) {   // 起頭入木台上路，下路有危害
-    var sx = x; len = jit(len);
-    seg(sx, 430, sx + len, 430, lowerType);
-    seg(sx, 430, sx + 520, 332, "wood");
-    seg(sx + 520, 332, sx + len - 420, 332, "wood");
-    seg(sx + len - 420, 332, sx + len, 430, "wood");
-    forks.push({ x0: sx + 80, x1: sx + 760, lowerY: 430, label: "HI 木台上路" });
-    botUpper.push(forks.length - 1);
-    sign(sx + 40, "HI 木台 ↑");
-    pk(sx + len * 0.55, 332 - 42, "N");
-    if (hazard === "puddle") { puddles.push({ x: sx + len * 0.55, w: 100 }); sign(sx + len * 0.55 - 320, "⚠ 水氹"); }
-    if (hazard === "sand") seg(sx + 700, 430, sx + len - 500, 430, "sand");
-    if (hazard === "rock") { rocks.push({ x: sx + len * 0.55, w: 42, h: 20 }); sign(sx + len * 0.55 - 320, "石頭"); }
-    x = sx + len;
+  /* 鋸齒脊：短陡上 → 唇 → 急落緩衝 → 回復，連續節奏跳 */
+  function sawtooth(teeth, type, kind) {
+    sign(x + 40, "鋸齒脊");
+    for (var i = 0; i < teeth; i++) {
+      line(110, -54, type);
+      var lipX = x, lipY = y; lips.push(lipX);
+      landings.push([lipX + 160, lipX + 560, lipY + 66]);
+      if (kind && i === 1) pk(lipX + 170, lipY - 72, kind);
+      line(140, 66, type); line(120, -12, type);
+    }
   }
-  function hookSeg() {   // 勾台（09–10 先有）：木台尾後傾入弧，向後飛上高台
-    var sx = x, cx = sx + 1200;
-    seg(sx, 430, sx + 2400, 430, "dirt");                      // 下路主線
-    seg(sx, 430, sx + 520, 332, "wood");                       // 木台緩坡
-    seg(sx + 520, 332, sx + 1450, 332, "wood");                // 木台面（勾台底）
-    seg(sx + 1450, 332, sx + 1850, 430, "wood");               // 木台落斜（唔入勾台直行）
-    seg(cx - 520, 140, cx + 600, 140, "wood");                 // 後方高台
-    seg(cx + 600, 140, cx + 1000, 330, "wood");                // 高台落斜出返主線
-    hooks.push({ cx: cx, baseY: 332, r: 135, lipPhi: -0.61,
-                 deckY: 140, deckX1: cx - 520, deckX2: cx + 600, respawnX: sx + 850 });
-    sign(sx + 620, "勾台 ↩");
-    pk(cx - 350, 98, "N");
-    x = sx + 2400;
+  /* 危害脈衝：波浪路中間一粒石／一個水氹，前後乾淨，唔貼落地帶 */
+  function hazardPulse(kind, type) {
+    line(220, 30, type);
+    if (kind === "puddle") { puddles.push({ x: x + 110, w: 96 }); sign(x - 190, "⚠ 水氹"); }
+    else { rocks.push({ x: x + 110, w: 42, h: 20 }); sign(x - 190, "石頭"); }
+    beat(x + 110);
+    line(220, -30, type); line(220, 26, type); line(220, -26, type);
   }
-  function hazardRun(len, type, kind, count) {
-    var sx = x; flat(len, type);
-    for (var i = 0; i < count; i++) {
-      var hx = sx + (x - sx) * (i + 1) / (count + 1);
-      if (kind === "puddle") { puddles.push({ x: Math.round(hx), w: 96 }); sign(hx - 330, "⚠ 水氹"); }
+  /* 路面脈衝：碎石／沙地短段波浪，唔准長直路慢慢捱 */
+  function surfacePulse(type, n) {
+    sign(x + 40, type === "gravel" ? "⚠ 碎石" : "沙地");
+    waves(n || 4, type, 28, 220);
+  }
+  /* 翹頭分岔天橋：起頭上木橋（橋面波浪＋尾段跳台），唔起頭行下路波浪＋危害 */
+  function fork(len, lowerType, hazard, kind, label) {
+    if (y !== 430) slopeRun(430, "dirt");
+    var sx = x, n = Math.round(len / 260), dx = len / n, i;
+    for (i = 0; i < n; i++) {   // 下路波浪（危害段換路面／放石氹）
+      var lt = lowerType;
+      if ((hazard === "sand" || hazard === "gravel") && i >= 2 && i < n - 2) lt = hazard;
+      seg(sx + dx * i, 430 + (i % 2 ? 30 : 0), sx + dx * (i + 1), 430 + (i % 2 ? 0 : 30), lt);
+      beat(sx + dx * (i + 1));
+    }
+    if (hazard === "puddle" || hazard === "rock") {
+      var hx = sx + len * 0.55;
+      if (hazard === "puddle") { puddles.push({ x: Math.round(hx), w: 100 }); sign(hx - 330, "⚠ 水氹"); }
       else { rocks.push({ x: Math.round(hx), w: 42, h: 20 }); sign(hx - 330, "石頭"); }
+      beat(hx);
     }
-  }
-  function item(kind) { pk(x - 220, y - 42, kind); lastItemX = x - 220; }   // 放喺入段前嘅平路，保證拾到
-  var POOL = {
-    flat: function (p) { flat(p[0], p[1]); },
-    hill: function (p) { hill(p[0], p[1], p[2]); },
-    jump: function (p) { jump(p[0], p[1], p[2]); },
-    up: function (p) { terraceUp(p[0], p[1], p[2]); },
-    down: function (p) { terraceDown(p[0], p[1], p[2]); },
-    loop: function (p) { loopDeck(p[0]); },
-    fork: function (p) { woodFork(p[0], p[1], p[2]); },
-    hook: function () { hookSeg(); },
-    puddles: function (p) { hazardRun(p[0], p[1], "puddle", p[2]); },
-    rocks: function (p) { hazardRun(p[0], p[1], "rock", p[2]); },
-    item: function (p) { item(p[0]); }
-  };
-  flat(900, spec.startType || "slab");               // 起步（-300 → 600）
-  sign(420, spec.name + " →");
-  spec.segments.forEach(function (s) {
-    POOL[s[0]](s.slice(1));
-    // 補給節奏：每約 4200px 一件 T/N，唔放喺危害/落地帶上面
-    if (x - lastItemX > 4200 && y === 430) {
-      var ix = x - 300, clear = true;
-      puddles.concat(rocks).forEach(function (o) { if (Math.abs(o.x - ix) < 300) clear = false; });
-      landings.forEach(function (L) { if (ix > L[0] - 100 && ix < L[1]) clear = false; });
-      if (clear) { pk(ix, y - 42, (pickups.length % 2) ? "N" : "T"); lastItemX = ix; }
+    if (hazard === "sand") sign(sx + 620, "沙地");
+    if (hazard === "gravel") sign(sx + 620, "⚠ 碎石");
+    seg(sx, 430, sx + 260, 381, "wood"); seg(sx + 260, 381, sx + 520, 332, "wood");
+    beat(sx + 260); beat(sx + 520);
+    var cx = sx + 520;
+    while (sx + len - 420 - cx > 980) {   // 橋面波浪：一落一上，唔係平橋（尾段留返緩落斜）
+      seg(cx, 332, cx + 260, 302, "wood"); seg(cx + 260, 302, cx + 520, 332, "wood");
+      beat(cx + 260); beat(cx + 520); cx += 520;
     }
-  });
-  // 填充至目標長度：主題 filler 循環（deterministic），保證 75–100 秒節奏
-  var fi = 0;
-  while (x < spec.target) {
-    if (y < 430) terraceDown(Math.round((430 - y) / 72), spec.fillerType, 620);
-    else if (y > 430) terraceUp(Math.round((y - 430) / 72), spec.fillerType, 620);
-    var f = spec.filler[fi % spec.filler.length]; fi++;
-    POOL[f[0]](f.slice(1));
+    seg(cx, 332, cx + 180, 344, "wood"); seg(cx + 180, 344, cx + 270, 290, "wood");
+    var lipX = cx + 270; lips.push(lipX);
+    landings.push([lipX + 200, lipX + 620, 362]);
+    seg(lipX, 290, lipX + 230, 362, "wood"); seg(lipX + 230, 362, lipX + 430, 338, "wood");
+    var rampX0 = lipX + 430, rampN = Math.max(2, Math.ceil((sx + len - rampX0) / 300));
+    for (i = 0; i < rampN; i++) {
+      seg(rampX0 + (sx + len - rampX0) * i / rampN, 338 + 92 * i / rampN,
+          rampX0 + (sx + len - rampX0) * (i + 1) / rampN, 338 + 92 * (i + 1) / rampN, "wood");
+      beat(rampX0 + (sx + len - rampX0) * (i + 1) / rampN);
+    }
+    beat(cx + 180); beat(lipX); beat(lipX + 230); beat(lipX + 430);
+    if (kind) pk(sx + len * 0.45, 290, kind);
+    forks.push({ x0: sx + 80, x1: sx + 760, lowerY: 430, label: label || "HI 木橋上路" });
+    botUpper.push(forks.length - 1);
+    x = sx + len; y = 430; beat(x);
   }
-  if (y !== 430) {   // 終點前返地面層
-    if (y < 430) terraceDown(Math.round((430 - y) / 72), "dirt", 620);
-    else terraceUp(Math.round((y - 430) / 72), "dirt", 620);
+  /* 高台迴環：緩坡上台（起頭切入）＋環底下路波浪救車；台面微 V，唔平 */
+  function loopDeck(r) {
+    if (y !== 430) slopeRun(430, "dirt");
+    var sx = x, cx = sx + 920, gy = 430 - LOOP_LIFT, i;
+    var lowPts = [[0,430],[230,456],[460,430],[690,404],[920,430],[1150,456],[1380,430],[1610,404],[1700,430]];
+    for (i = 0; i < lowPts.length - 1; i++) {   // 環底下路波浪（接車坡乾淨，唔放危害）
+      seg(sx + lowPts[i][0], lowPts[i][1], sx + lowPts[i + 1][0], lowPts[i + 1][1], "dirt");
+      beat(sx + lowPts[i + 1][0]);
+    }
+    seg(sx, 430, sx + 230, 363, "deck"); seg(sx + 230, 363, sx + 460, 296, "deck");
+    seg(sx + 460, 296, sx + 690, gy, "deck");
+    seg(sx + 690, gy, sx + 740, gy + 8, "deck"); seg(sx + 740, gy + 8, cx, gy, "deck");
+    seg(cx, gy, sx + 1100, gy + 8, "deck");
+    seg(sx + 1100, gy + 8, sx + 1380, 322, "deck"); seg(sx + 1380, 322, sx + 1700, 430, "deck");
+    beat(sx + 230); beat(sx + 460); beat(sx + 690); beat(cx); beat(sx + 1100); beat(sx + 1380);
+    pk(sx + 360, 280, "N");                       // 緩坡補氮氣
+    pk(cx + 88, gy - r - 88, "T");                // 環內右上 T
+    loops.push({ cx: cx, groundY: gy, baseY: 430, r: r || 168, kind: "ground", respawnX: sx - 60 });
+    forks.push({ x0: sx + 60, x1: sx + 620, lowerY: 430, label: "HI 上層 LOOP" });
+    botUpper.push(forks.length - 1);
+    x = sx + 1700; y = 430; beat(x);
   }
-  flat(1500, "slab");
-  var finishX = x - 650;
-  sign(finishX - 500, "終點 →");
-  var acts = [160, finishX * 0.25, finishX * 0.5, finishX * 0.75, finishX * 0.92]
-    .map(function (v) { return Math.round(v); });
+  /* 勾台天橋：起頭上木橋，橋尾後傾入勾台向後飛上高台；唔入就直行落橋 */
+  function hookDeck() {
+    if (y !== 430) slopeRun(430, "dirt");
+    var sx = x, cx = sx + 1200, i;
+    for (i = 0; i < 8; i++) {
+      seg(sx + 300 * i, 430 + (i % 2 ? 28 : 0), sx + 300 * (i + 1), 430 + (i % 2 ? 0 : 28), "dirt");
+      beat(sx + 300 * (i + 1));
+    }
+    seg(sx, 430, sx + 260, 381, "wood"); seg(sx + 260, 381, sx + 520, 332, "wood");
+    seg(sx + 520, 332, sx + 780, 302, "wood"); seg(sx + 780, 302, sx + 1040, 332, "wood");
+    seg(sx + 1040, 332, cx, 332, "wood");
+    seg(cx, 332, sx + 1460, 300, "wood"); seg(sx + 1460, 300, sx + 1720, 332, "wood");
+    seg(sx + 1720, 332, sx + 1930, 381, "wood"); seg(sx + 1930, 381, sx + 2140, 430, "wood");
+    seg(cx - 520, 152, cx - 260, 128, "wood"); seg(cx - 260, 128, cx, 140, "wood");
+    seg(cx, 140, cx + 260, 128, "wood"); seg(cx + 260, 128, cx + 520, 152, "wood");
+    seg(cx + 520, 152, cx + 620, 140, "wood");
+    seg(cx + 620, 140, cx + 820, 235, "wood"); seg(cx + 820, 235, cx + 1020, 330, "wood");
+    seg(cx + 1020, 330, cx + 1200, 430, "wood");
+    beat(sx + 260); beat(sx + 520); beat(sx + 780); beat(sx + 1040); beat(cx);
+    beat(sx + 1460); beat(sx + 1720); beat(cx + 620); beat(cx + 1020);
+    pk(cx - 350, 98, "N");                        // 高台獎勵氮氣
+    sign(sx + 900, "勾台 ↩");
+    hooks.push({ cx: cx, baseY: 332, r: 135, lipPhi: -0.61,
+                 deckY: 140, deckX1: cx - 520, deckX2: cx + 620, respawnX: sx + 850 });
+    forks.push({ x0: sx + 80, x1: sx + 760, lowerY: 430, label: "HI 勾台木橋" });
+    botUpper.push(forks.length - 1);
+    x = sx + 2400; y = 430; beat(x);
+  }
+  /* U 型大谷地：壓頭入谷 → 谷底波浪調整車頭（唔放水氹）→ 出口爬升扭氮氣
+     飛起搶高位 R；唔扭就落緩衝坡拾低位 N。入谷前上游保證 N。 */
+  function valley(depth, entryType, floorType, exitType) {
+    var rimY = y, rimX = x;
+    sign(rimX + 30, "U谷壓頭↓");
+    pk(rimX + 70, rimY - 38, "N");                // 上游保證氮氣
+    line(200, 10, "dirt");                        // 谷口緩衝，唔會飛入谷
+    line(260, Math.round(depth * 0.62), entryType);
+    line(260, depth - Math.round(depth * 0.62), entryType);
+    var floorX = x;
+    line(240, -16, floorType); line(240, 22, floorType);
+    sign(x - 240, "扭氮氣搶R↑");
+    line(240, -Math.round(depth * 0.48), exitType);
+    line(220, -(depth - Math.round(depth * 0.48) + 16), exitType);
+    var lipX = x, lipY = y;                       // lipY ≈ rimY
+    lips.push(lipX);
+    landings.push([lipX + 220, lipX + 760, lipY + 74]);
+    pk(lipX + 310, lipY - 148, "R");              // 高位 R：扭氮氣先掂到
+    line(300, 74, "dirt");                        // 落地緩衝坡：乾淨，唔放危害
+    pk(lipX + 470, lipY + 8, "N");                // 低位 N 安慰獎
+    line(300, -40, "dirt"); line(260, -34, "dirt");
+    valleys.push({ entryX: rimX, floorX: floorX, lipX: lipX, rimY: rimY, depth: depth, rX: lipX + 310 });
+    beat(floorX); beat(lipX);
+  }
+  function finish() {
+    waves(4, "slab", 26, 230);
+    var finishX = x - 460;
+    sign(finishX - 420, "終點 →");
+    line(300, 24, "slab"); line(300, -24, "slab");
+    return finishX;
+  }
+  var B = { start: start, waves: waves, slopeRun: slopeRun, kicker: kicker,
+            terraceUp: terraceUp, terraceDown: terraceDown, sawtooth: sawtooth,
+            hazardPulse: hazardPulse, surfacePulse: surfacePulse, fork: fork,
+            loop: loopDeck, hook: hookDeck, valley: valley, act: act,
+            pkAt: function (kind) { pk(x + 110, y - 42, kind); } };
+  spec.build(B);
+  var finishX = finish();
+  var acts = [160].concat(actMarks);
+  while (acts.length < 5) acts.push(Math.round(finishX * (0.25 * acts.length)));
   return {
     id: spec.id, name: spec.name, finishX: finishX, startX: 160,
     surfaces: surfaces, pickups: pickups, rocks: rocks, signs: signs, puddles: puddles,
-    loops: loops, forks: forks, hooks: hooks, acts: acts,
+    loops: loops, forks: forks, hooks: hooks, acts: acts.slice(0, 5),
     home: spec.home, desc: spec.desc, times: spec.times,
-    meta: { lips: lips, landings: landings, botUpper: botUpper, seed: spec.seed }
+    meta: { lips: lips, landings: landings, botUpper: botUpper, valleys: valleys, beats: beats }
   };
 }
-/* 主題規格（Gemini 命名/節奏）：02 石板疾風 TW225 主場、03 林蔭泥草 TW200 主場、
-   04 沙丘梯田、05 碎石水氹陣、06 高台迴環、07 梯田登山、08 翹頭上層、
-   09 勾台秘境（勾台登場）、10 大會預演（全機關混合）。 */
-var TRACK_SPECS = [
-  { id: 2, name: "石板疾風道", seed: 202, target: 33200, home: "TW225 主場",
-    desc: "賽道 02「石板疾風道」全程石板直路加跳台，速度感拉滿。TW225 喺石板快啲，呢條係佢主場；TW200 要靠氮氣同跳台翻騰追返❤️",
-    times: { A: 82, B: 77, C: 72 }, startType: "slab", fillerType: "slab",
-    segments: [["flat",2600,"slab"],["jump","slab","slab"],["item","S"],["flat",2400,"slab"],
-      ["hill",2200,70,"slab"],["jump","slab","slab",110],["loop",168],["flat",2200,"slab"],
-      ["rocks",2000,"slab",2],["jump","slab","slab"],["item","S"],["flat",2600,"slab"],
-      ["puddles",1800,"slab",1],["hill",2000,80,"slab"],["jump","slab","slab",110]],
-    filler: [["flat",2200,"slab"],["jump","slab","slab"],["hill",2000,70,"slab"]] },
-  { id: 3, name: "林蔭泥草道", seed: 303, target: 31500, home: "TW200 主場",
-    desc: "賽道 03「林蔭泥草道」喺樹林入面穿泥路草地，長彎長直路。TW200 隻肥胎喺泥草快少少，呢條係佢主場，TW225 要喺跳台同氮氣位追❤️",
-    times: { A: 82, B: 77, C: 72 }, startType: "dirt", fillerType: "dirt",
-    segments: [["flat",2800,"dirt"],["hill",2400,80,"grass"],["flat",2600,"grass"],
-      ["jump","dirt","grass"],["flat",2800,"dirt"],["rocks",2200,"dirt",2],
-      ["hill",2200,90,"dirt"],["flat",2600,"grass"],["item","S"],["flat",2400,"dirt"],
-      ["puddles",2000,"grass",2],["jump","grass","dirt"],["flat",2800,"dirt"]],
-    filler: [["flat",2400,"grass"],["hill",2200,80,"dirt"],["flat",2400,"dirt"]] },
-  { id: 4, name: "沙丘梯田道", seed: 404, target: 27800, home: "TW200 主場",
-    desc: "賽道 04「沙丘梯田道」一級級沙地梯田爬上爬落，沙地最慢，翹頭同 R 抓地救速。TW200 喺沙地快少少，唔好喺沙面死俾油❤️",
-    times: { A: 88, B: 83, C: 78 }, startType: "dirt", fillerType: "sand",
-    segments: [["flat",1300,"dirt"],["item","R"],["up",3,"sand",1050],["flat",2600,"sand"],
-      ["down",3,"sand",900],["jump","dirt","dirt"],["up",2,"sand",1100],["flat",2600,"sand"],
-      ["item","R"],["down",2,"sand",900],["flat",2400,"sand"],["rocks",1500,"dirt",2],
-      ["up",3,"sand",950],["down",3,"sand",950]],
-    filler: [["flat",2000,"sand"],["hill",2000,60,"dirt"]] },
-  { id: 5, name: "碎石水氹陣", seed: 505, target: 29800, home: "兩車接近",
-    desc: "賽道 05「碎石水氹陣」碎石同水氹輪住嚟：碎石唔好扭氮氣（有 R 先得），水氹收油滑過。兩架車碎石同速，睇邊個手定❤️",
-    times: { A: 84, B: 79, C: 74 }, startType: "dirt", fillerType: "gravel",
-    segments: [["flat",1600,"dirt"],["item","R"],["flat",2400,"gravel"],["puddles",2200,"dirt",2],
-      ["rocks",2000,"gravel",2],["jump","dirt","dirt"],["item","R"],["flat",2600,"gravel"],
-      ["puddles",2400,"grass",2],["hill",2000,70,"gravel"],["flat",2000,"dirt"],
-      ["item","R"],["flat",2400,"gravel"],["puddles",2000,"dirt",2]],
-    filler: [["flat",2200,"gravel"],["puddles",2000,"dirt",1]] },
-  { id: 6, name: "高台迴環道", seed: 606, target: 32200, home: "TW225 主場",
-    desc: "賽道 06「高台迴環道」三個高台大迴環，起頭上台、夠速入環、環上唔好放油。台面快，TW225 佔少少便宜；甩環有下路救車❤️",
-    times: { A: 84, B: 79, C: 74 }, startType: "slab", fillerType: "dirt",
-    segments: [["flat",1800,"slab"],["loop",168],["flat",2000,"dirt"],["jump","dirt","dirt"],
-      ["loop",150],["hill",2000,80,"grass"],["flat",2000,"slab"],["loop",185],
-      ["jump","slab","dirt",110],["flat",2200,"dirt"],["rocks",1800,"dirt",2]],
-    filler: [["flat",2200,"dirt"],["hill",2000,70,"grass"]] },
-  { id: 7, name: "梯田登山道", seed: 707, target: 30800, home: "TW225 微佔優",
-    desc: "賽道 07「梯田登山道」45° 陡面一級級上山再落山：上斜後傾翹頭壓尾轆先有抓地，落斜前傾壓頭。陡面加速 TW225 微佔優，唔好喺陡面停低❤️",
-    times: { A: 94, B: 89, C: 84 }, startType: "dirt", fillerType: "grass",
-    segments: [["flat",1400,"dirt"],["up",4,"grass",920],["flat",2000,"grass"],
-      ["up",2,"grass",900],["down",3,"grass",820],["jump","dirt","grass"],
-      ["up",3,"grass",920],["down",6,"grass",760],["flat",1800,"grass"],
-      ["rocks",1800,"grass",2],["hill",2200,90,"dirt"]],
-    filler: [["flat",2200,"grass"],["hill",2000,80,"dirt"]] },
-  { id: 8, name: "翹頭上層道", seed: 808, target: 31500, home: "TW225 主場",
-    desc: "賽道 08「翹頭上層道」一路有 HI 木台上路：分岔區起頭切上去避開下路沙地水氹，唔起頭就直行下路慢慢捱。木台 TW225 快啲❤️",
-    times: { A: 84, B: 79, C: 74 }, startType: "dirt", fillerType: "dirt",
-    segments: [["flat",1600,"dirt"],["fork",2600,"dirt","sand"],["flat",1600,"grass"],
-      ["fork",2600,"dirt","puddle"],["jump","dirt","dirt"],["fork",2800,"grass","rock"],
-      ["flat",1800,"slab"],["fork",2600,"dirt","sand"],["hill",2000,80,"dirt"],
-      ["fork",2600,"dirt","puddle"]],
-    filler: [["flat",2200,"dirt"],["jump","dirt","grass"]] },
-  { id: 9, name: "勾台秘境道", seed: 909, target: 31200, home: "高階挑戰",
-    desc: "賽道 09「勾台秘境道」高階：木台尾後傾入勾台，向後飛上高台再衝落嚟。唔入勾台直行都得，但入到有獎勵氮氣同分❤️",
-    times: { A: 86, B: 81, C: 76 }, startType: "dirt", fillerType: "grass",
-    segments: [["flat",1800,"dirt"],["jump","dirt","grass",110],["hill",2200,90,"grass"],
-      ["loop",168],["flat",1800,"dirt"],["hook"],["flat",2000,"grass"],
-      ["rocks",2000,"dirt",2],["jump","grass","dirt"],["up",2,"grass",800],["down",2,"grass",700]],
-    filler: [["flat",2200,"grass"],["hill",2000,80,"dirt"]] },
-  { id: 10, name: "大會預演道", seed: 1010, target: 33200, home: "大會預演",
-    desc: "賽道 10「大會預演道」係 50 條大會模式嘅預演：石板、泥草、沙地、碎石、迴環、上層、勾台全部混合。邊架車贏睇你點揀路線❤️",
-    times: { A: 92, B: 87, C: 82 }, startType: "slab", fillerType: "dirt",
-    segments: [["flat",2000,"slab"],["jump","slab","dirt",110],["flat",2200,"grass"],
-      ["loop",168],["item","R"],["flat",2000,"gravel"],["fork",2600,"dirt","sand"],
-      ["up",2,"sand",900],["down",2,"grass",700],["puddles",2000,"dirt",2],
-      ["hook"],["flat",2000,"slab"],["item","S"],["jump","slab","slab"]],
-    filler: [["flat",2200,"dirt"],["hill",2000,80,"grass"]] }
+/* 02 木橋河谷道：河谷 U 谷 ×3、翹頭天橋 ×4、高台迴環 ×1、梯田爬升 ×2。
+   03 高嶺天橋道：U 谷 ×3、天橋 ×3、迴環 ×2、鋸齒脊、勾台壓軸。 */
+var HAND_TRACKS = [
+  { id: 2, name: "木橋河谷道", home: "兩車都啱", times: { A: 75, B: 68, C: 61 },
+    desc: "賽道 02「木橋河谷道」全程冇平路俾你抖：U谷壓頭入、出口扭氮氣搶高位R，翹頭上木橋天橋，仲有高台迴環同梯田。入谷前記得拾N，谷底唔好放油❤️",
+    build: function (B) {
+      B.start("slab"); B.kicker("slab", "dirt", "T"); B.waves(2, "dirt", 30, 220);
+      B.fork(2600, "dirt", "puddle", "N", "HI 木橋上路"); B.act();
+      B.slopeRun(300, "grass"); B.valley(210, "grass", "dirt", "dirt"); B.slopeRun(430, "dirt");
+      B.terraceUp(3, "grass", "T"); B.waves(2, "grass", 30, 220);
+      B.kicker("grass", "dirt", null); B.terraceDown(3, "grass"); B.act();
+      B.fork(2600, "grass", "sand", "T", "HI 木橋上路");
+      B.slopeRun(286, "dirt"); B.valley(226, "dirt", "grass", "dirt"); B.slopeRun(430, "dirt");
+      B.loop(168); B.act();
+      B.fork(2600, "dirt", "rock", "T", "HI 木橋上路");
+      B.terraceUp(2, "sand", "R"); B.waves(2, "sand", 26, 220); B.terraceDown(2, "grass");
+      B.slopeRun(300, "grass"); B.valley(200, "grass", "dirt", "dirt"); B.slopeRun(430, "dirt"); B.act();
+      B.fork(2600, "dirt", "puddle", "S", "HI 木橋上路");
+      B.hazardPulse("rock", "dirt"); B.hazardPulse("puddle", "grass");
+      B.kicker("dirt", "slab", "T");
+    } },
+  { id: 3, name: "高嶺天橋道", home: "高階挑戰", times: { A: 78, B: 71, C: 64 },
+    desc: "賽道 03「高嶺天橋道」係高階版：U谷搶R、鋸齒脊連環跳、兩個高台迴環，最後勾台向後飛上高台。唔入勾台直行都得，但入到先有獎勵氮氣❤️",
+    build: function (B) {
+      B.start("slab"); B.kicker("slab", "dirt", "T");
+      B.slopeRun(286, "grass"); B.valley(220, "grass", "dirt", "dirt"); B.slopeRun(430, "dirt");
+      B.fork(2700, "dirt", "gravel", "N", "HI 木橋上路"); B.act();
+      B.terraceUp(4, "grass", "T"); B.sawtooth(4, "dirt", "N"); B.terraceDown(2, "grass");
+      B.valley(214, "grass", "dirt", "dirt"); B.slopeRun(430, "dirt");
+      B.loop(150); B.act();
+      B.fork(2700, "grass", "sand", "T", "HI 木橋上路");
+      B.terraceUp(3, "grass", null); B.kicker("grass", "dirt", "T"); B.terraceDown(3, "grass"); B.act();
+      B.slopeRun(300, "dirt"); B.valley(200, "dirt", "grass", "dirt"); B.slopeRun(430, "dirt");
+      B.loop(185);
+      B.fork(2700, "dirt", "rock", "N", "HI 木橋上路"); B.act();
+      B.pkAt("S"); B.hook();
+    } }
 ];
-var TRACKS = [buildTrack01()].concat(TRACK_SPECS.map(buildGeneratedTrack));
+function buildTracks() { return [buildTrack01()].concat(HAND_TRACKS.map(buildHandTrack)); }
+var TRACKS = buildTracks();
 
 /* ---------------- 存檔（只存最佳時間/難度/靜音，讀取驗證） ---------------- */
 var SAVE_KEY = "tw200-fat-tire-v2";
@@ -3587,13 +3627,14 @@ var AYUMO = {
   stone:  { label: "石頭", glyph: "▲", text: "石頭：翹頭碾過會低空彈起兼加分，平碾就俾佢拖慢。" },
   puddle: { label: "水氹", sw: "#29b6e8", text: "水氹唔好俾油！入氹前收油滑過去，過咗先再俾油，唔係會跣低㗎。" },
   loop:   { label: "LOOP", glyph: "◎", text: "大迴環要夠速入環，環上唔好放油。唔夠速會跌落下路，唔會卡死；環頂危險嗰陣扭氮氣可以救援。" },
+  valley: { label: "U谷", glyph: "∪", text: "U型大谷地：入谷前拾N，前傾壓頭衝落谷底，出口爬升嗰陣扭氮氣飛起，搶高位嗰粒R。唔扭就落緩衝坡拾低位N，都唔蝕底❤️" },
   hook:   { label: "勾台", glyph: "↩", text: "勾台喺木台尾：後傾入弧，向後上飛上高台，飛嗰陣前傾轉正落地。唔後傾就直行，唔罰嘅。" },
   hi:     { label: "HI", glyph: "HI", text: "見到 HI 牌即係上面有上層路。喺分岔區起頭，前轆會帶你切上去。" },
   fork:   { label: "分岔", glyph: "Y", text: "分岔：起頭入上層，唔起頭直行下路。兩條都去到終點，上層通常快啲，或者避開啲危害。" },
   pickupN:{ label: "N", glyph: "N", text: "N 係氮氣 +1，最多儲 6 罐。手把向下拉就用一罐加速。" },
   pickupT:{ label: "T", glyph: "T", text: "T 係時間 +6 秒。TIME 歸零就衝唔到線，見到記得拾。" },
   pickupS:{ label: "S", glyph: "S", text: "S 係加速 12 秒：極速同加速都升，畫面會有速度橫線。跌車就會失效。" },
-  pickupR:{ label: "R", glyph: "R", text: "R 係抓地 12 秒：前後呔閃金光，沙地、陡坡都咬得住，碎石照扭氮氣仲會加速。跌車失效。" },
+  pickupR:{ label: "R", glyph: "R", text: "R 係抓地 12 秒：前後呔閃金光，沙地、陡坡都咬得住，碎石照扭氮氣仲會加速。U谷出口嗰粒要扭氮氣飛起先搶到。跌車失效。" },
   jet:    { label: "JET", glyph: "JET", text: "JET 唔使拾：空中翻騰轉夠約 210° 就自動噴射，托住你完成成個翻騰。" },
   difficulty:{ label: "難度", glyph: "A·B·C", text: "難度 A／B／C 主要改可用時間：A 最鬆、B 中等、C 最緊。最佳時間分開計。" },
   hudTime:{ label: "TIME", glyph: "◷", text: "TIME 係剩餘時間，跌車嗰陣都照扣㗎。拾 T 可以補 6 秒。" },
@@ -3605,7 +3646,7 @@ var AYUMO = {
   throttle:{ label: "油門", glyph: "▶", text: "油門：按住手把掣加速，放手就滑行減速。入水氹記得收油呀。" },
   twist:  { label: "扭氮氣", glyph: "↓", text: "扭氮氣：按住油門掣向下拉夠就用一罐氮氣，唔使放手。碎石冇 R 就唔好扭。" },
   leanBack:{ label: "後傾", glyph: "◀", text: "後傾：地面翹頭、空中向後翻。hold 太耐會反車，適時放手壓返低。" },
-  leanFwd:{ label: "前傾", glyph: "▶", text: "前傾：空中向前翻或者轉正落地；高速落斜嗰陣可以壓低車頭。" },
+  leanFwd:{ label: "前傾", glyph: "▶", text: "前傾：空中向前翻或者轉正落地；高速落斜同入U谷嗰陣可以壓低車頭。" },
   wheelie:{ label: "翹頭", glyph: "↗", text: "翹頭即係後傾抬起前轆：可以碾石彈起、沙地救速、起頭入上層。翹太高會反車㗎。" },
   flip:   { label: "翻騰", glyph: "⟳", text: "空中用後傾／前傾翻騰，完整一圈有分，轉夠仲會觸發 JET。落地前記得轉正。" },
   lane:   { label: "切線", glyph: "↑", text: "切線：分岔區起頭，前轆帶車上上層。切緊線嗰陣照俾油、照扭氮氣都得。" }
@@ -3616,11 +3657,11 @@ Object.keys(BIKES).forEach(function (id) {   // 車款 chip 由參數表自動�
 });
 var AYUMO_SETS = {
   surface: ["slab","dirt","grass","gravel","sand","wood","deck"],
-  signs: ["hi","fork","jump","hook","loop","stone","puddle"],
+  signs: ["hi","fork","jump","hook","loop","valley","stone","puddle"],
   items: ["pickupN","pickupT","pickupS","pickupR","jet"],
   info: Object.keys(BIKES).concat(["difficulty","hudTime","hudNitro","best","player","records","home"]),
   tricks: ["throttle","twist","leanBack","leanFwd","wheelie","flip","lane"],
-  stage: ["slab","dirt","grass","gravel","sand","wood","stone","puddle","loop","hook","hi","pickupS","pickupR"]
+  stage: ["slab","dirt","grass","gravel","sand","wood","stone","puddle","loop","hook","valley","hi","pickupS","pickupR"]
 };
 var ayumoSel = null, ayumoToastTimer = null;
 function ayumoChip(id) {
@@ -3681,7 +3722,7 @@ function selectBike(b) {
   save.bike = b; persist(); syncBikeUI(); syncTrackUI(); updateBestLabel();
   if (game.state === "title") { game = freshGame(); lastNitroShown = -1; syncNitroUI(); }
 }
-/* 賽道選擇（首批 10 條全部開放）：格仔顯示編號、名、揀中架車+難度嘅最佳；
+/* 賽道選擇（三條全部開放）：格仔顯示編號、名、揀中架車+難度嘅最佳；
    撳格揀道，歩萌即刻喺對話框介紹呢條賽道。 */
 function trackPad2(id) { return (id < 10 ? "0" : "") + id; }
 function syncTrackUI() {
@@ -4015,12 +4056,13 @@ syncDiffUI(); syncMuteUI(); syncBikeUI(); syncTrackUI(); syncSettingsUI(); syncP
 if (game.state === "title") ayumoReset();
 requestAnimationFrame(frame);
 
-/* ---------------- Solver bot + 幾何驗證（10 條賽道驗證閘） ----------------
+/* ---------------- Solver bot + 幾何／密度驗證（三條賽道驗證閘） ----------------
    Bot 用同玩家一樣嘅輸入（油門/後傾/前傾/氮氣）跑真物理，唔改參數：
    水氹收油、陡面脈衝翹頭、石頭翹頭彈、HI 起頭入上層、勾台後傾入弧、
-   空中前傾轉正、直路/入環前扭氮氣（碎石/水氹/跳台前唔扭）。
-   閘門：兩架車 × 10 條全部衝線、零跌車、75–100 秒級、TIME 內完成、
-   幾何 asserts 全過、seed 重建 hash 一致。solverMode 唔寫任何紀錄。 */
+   入U谷壓頭、谷口扭氮氣搶R、空中前傾轉正、入環前扭氮氣（碎石/水氹/跳台前唔扭）。
+   閘門：兩架車 × 三條全部衝線、零跌車、85–95 秒、TIME 內完成；
+   02／03 密度（平段<=340、路段<=380、節拍間距<=380）、谷口R扭氮氣搶齊、
+   唔扭一粒都搶唔到；幾何 asserts 全過、重建 hash 一致。solverMode 唔寫紀錄。 */
 function lipsFor(t) {
   if (t.meta && t.meta.lips) return t.meta.lips;
   var lips = [];
@@ -4032,6 +4074,30 @@ function lipsFor(t) {
     });
   });
   return lips;
+}
+function densityLint(t) {
+  /* 密度量度：最長連續平段（slope<2°，以端點接鏈）、最長路段、
+     地標／微節拍最大間距（meta.beats，沿 x 量，斜段實際弧長略長但同級）。 */
+  var maxSeg = 0, maxFlat = 0, chain = {};
+  var segs = t.surfaces.slice().sort(function (a, b) { return a.x1 - b.x1 || a.y1 - b.y1; });
+  segs.forEach(function (s) {
+    var len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+    if (len > maxSeg) maxSeg = len;
+    if (Math.abs(Math.atan2(s.y2 - s.y1, s.x2 - s.x1)) < 0.0349) {
+      var run = len + (chain[s.x1 + "," + s.y1] || 0);
+      if (run > maxFlat) maxFlat = run;
+      var k = s.x2 + "," + s.y2;
+      if (!chain[k] || run > chain[k]) chain[k] = run;
+    }
+  });
+  var maxBeatGap = 0, beats = (t.meta && t.meta.beats) ? t.meta.beats.slice() : [];
+  beats = beats.filter(function (b) { return b >= 0 && b <= t.finishX; })
+               .sort(function (a, b) { return a - b; });
+  var prevB = 160;
+  beats.forEach(function (b) { if (b - prevB > maxBeatGap) maxBeatGap = b - prevB; if (b > prevB) prevB = b; });
+  if (t.finishX - prevB > maxBeatGap) maxBeatGap = t.finishX - prevB;
+  return { track: t.id, maxFlat: Math.round(maxFlat), maxSeg: Math.round(maxSeg),
+           maxBeatGap: Math.round(maxBeatGap), beats: beats.length };
 }
 function validateGeometry(t) {
   var prevTrack = track; track = t;
@@ -4046,7 +4112,7 @@ function validateGeometry(t) {
   }
   if (t.meta && t.meta.landings) t.meta.landings.forEach(function (L) {
     for (var lx = L[0]; lx <= L[1]; lx += 60) {
-      var g = surfAt(lx, 430);
+      var g = surfAt(lx, L[2] != null ? L[2] : 430);
       if (g && (g.surf.type === "sand" || g.surf.type === "gravel"))
         fails.push("落地帶 x=" + lx + " 係" + g.surf.type);
     }
@@ -4055,8 +4121,11 @@ function validateGeometry(t) {
     });
   });
   if (t.meta && t.meta.lips) t.rocks.concat(t.puddles).forEach(function (o) {
-    t.meta.lips.forEach(function (lip) {
-      if (o.x > lip && o.x < lip + 380) fails.push("危害貼跳台唇 x=" + o.x);
+    var og = surfAt(o.x, 430);
+    t.meta.lips.forEach(function (lip, li) {
+      var landGy = (t.meta.landings && t.meta.landings[li]) ? t.meta.landings[li][2] : 430;
+      if (o.x > lip && o.x < lip + 380 && og && Math.abs(og.gy - landGy) < 60)
+        fails.push("危害貼跳台唇 x=" + o.x);
     });
   });
   t.loops.forEach(function (L) {   // 環入口台面連通 + 環底下路 + 重生點安全
@@ -4068,17 +4137,37 @@ function validateGeometry(t) {
     });
     if (!ramp) fails.push("LOOP cx=" + L.cx + " 緩坡唔接台面");
     var rs = surfAt(L.respawnX, L.baseY);
-    if (!rs || Math.abs(rs.slope) > 0.15) fails.push("LOOP 重生點唔平 x=" + L.respawnX);
+    if (!rs || Math.abs(rs.slope) > 0.2) fails.push("LOOP 重生點唔平 x=" + L.respawnX);
     t.rocks.concat(t.puddles).forEach(function (o) {
       if (Math.abs(o.x - L.respawnX) < 160) fails.push("LOOP 重生點有危害 x=" + o.x);
     });
   });
-  t.hooks.forEach(function (H) {   // 勾台只准 09–10；木台面 + 後方高台齊全
-    if (t.id !== 1 && t.id < 9) fails.push("勾台出現喺賽道 " + t.id + "（新賽道只准 09–10，01 係原有示範）");
+  t.hooks.forEach(function (H) {   // 勾台：01 原有示範 + 03 壓軸；木台面 + 後方高台齊全
+    if (t.id !== 1 && t.id !== 3) fails.push("勾台出現喺賽道 " + t.id + "（只准 01／03）");
     var wood = surfAt(H.cx, H.baseY), deck = surfAt(H.cx - 300, H.deckY);
     if (!wood || Math.abs(wood.gy - H.baseY) > 3) fails.push("勾台木台面缺失");
-    if (!deck || Math.abs(deck.gy - H.deckY) > 3) fails.push("勾台後方高台缺失");
+    if (!deck || Math.abs(deck.gy - H.deckY) > 16) fails.push("勾台後方高台缺失");
   });
+  if (t.meta && t.meta.valleys) t.meta.valleys.forEach(function (V) {
+    var hasR = t.pickups.some(function (p) { return p.kind === "R" && Math.abs(p.x - V.rX) < 60; });
+    var hasNup = t.pickups.some(function (p) { return p.kind === "N" && p.x < V.entryX + 200 && p.x > V.entryX - 700; });
+    var hasNlow = t.pickups.some(function (p) { return p.kind === "N" && p.x > V.lipX + 300 && p.x < V.lipX + 700; });
+    if (!hasR) fails.push("U谷 x=" + V.entryX + " 高位R缺失");
+    if (!hasNup) fails.push("U谷 x=" + V.entryX + " 上游N缺失");
+    if (!hasNlow) fails.push("U谷 x=" + V.entryX + " 低位N缺失");
+    t.puddles.forEach(function (o) {
+      if (o.x > V.floorX - 200 && o.x < V.floorX + 700) fails.push("U谷谷底有水氹 x=" + o.x);
+    });
+    t.rocks.concat(t.puddles).forEach(function (o) {
+      if (o.x > V.lipX && o.x < V.lipX + 760) fails.push("U谷緩衝坡有危害 x=" + o.x);
+    });
+  });
+  var dens = densityLint(t);
+  if (t.id >= 2) {   // 密度鐵律只驗手作 02／03（01 係原試玩賽道，原封不動）
+    if (dens.maxFlat > 340) fails.push("密度：平段 " + dens.maxFlat + "px > 340");
+    if (dens.maxSeg > 380) fails.push("密度：路段 " + dens.maxSeg + "px > 380");
+    if (dens.maxBeatGap > 380) fails.push("密度：節拍間距 " + dens.maxBeatGap + "px > 380");
+  }
   t.forks.forEach(function (f, i) {   // 分岔上層真係存在、切得入（掃成個分岔區）
     var found = false;
     for (var fx = f.x0; fx <= f.x1 && !found; fx += 40)
@@ -4089,9 +4178,10 @@ function validateGeometry(t) {
     if (["N","T","S","R"].indexOf(p.kind) < 0 || !isFinite(p.x + p.y)) fails.push("道具壞 " + p.kind);
   });
   track = prevTrack;
-  return { track: t.id, name: t.name, hash: trackHash(t), ok: fails.length === 0, fails: fails };
+  return { track: t.id, name: t.name, hash: trackHash(t), density: dens, ok: fails.length === 0, fails: fails };
 }
-function solveTrack(id, bike) {
+function solveTrack(id, bike, opts) {
+  opts = opts || {};
   var t = TRACKS[id - 1]; if (!t || !BIKES[bike]) return null;
   var prev = { track: track, bike: save.bike, diff: save.difficulty };
   solverMode = true; track = t; save.bike = bike; save.difficulty = "A";
@@ -4116,7 +4206,7 @@ function solveTrack(id, bike) {
           Math.abs(puddleGroundY(pd) - gy) < 24) puddleAhead = true;
     }
     if (g.mode === "ground" && puddleAhead && g.speed > 70) throttle = false;   // 水氹收油
-    if (g.mode === "ground" && g.slopeNow < -0.5 && g.surf && g.surf.x2 - g.x < 230 && g.speed > 185)
+    if (g.mode === "ground" && g.slopeNow < -0.65 && g.surf && g.surf.x2 - g.x < 230 && g.speed > 185)
       throttle = false;   // 陡面頂收油，唔好飛太遠落下一級陡面
     if (g.mode === "ground") {
       var type = g.surf ? g.surf.type : "dirt";
@@ -4133,15 +4223,21 @@ function solveTrack(id, bike) {
         for (var ri = 0; ri < t.rocks.length; ri++)
           if (t.rocks[ri].x - g.x > 30 && t.rocks[ri].x - g.x < 240) leanB = true;   // 翹頭碾石（跳台前唔彈）
       var fk = forkAt(g.x);
-      if (fk && g.lane === "lower" && t.meta && t.meta.botUpper.indexOf(fk.index) >= 0)
+      if (fk && g.lane === "lower" && !opts.lowerRoute && t.meta && t.meta.botUpper.indexOf(fk.index) >= 0)
         leanB = true;                                                            // 起頭入上層
       var hk = t.hooks && t.hooks[0];
       if (hk && type === "wood" && Math.abs(gy - hk.baseY) < 24 &&
           g.x > hk.cx - 320 && g.x < hk.cx + 80) leanB = true;                   // 後傾入勾台
       if (type === "sand" && g.speed > 120 && (g.elapsed % 1.3) < 0.8 && !puddleAhead && !edgeSoon)
         leanB = true;                                                            // 沙地翹頭救速
+      if (!leanB && g.slopeNow > 0.3 && g.speed >= 260) leanF = true;   // 入U谷／急落斜壓頭 tuck
       nitroCd -= STEP;
-      if (throttle && g.nitro > 0 && g.boost <= 0 && nitroCd <= 0 && type !== "gravel") {
+      var valleyLip = (t.meta && t.meta.valleys || []).some(function (V) {
+        return g.x > V.lipX - 500 && g.x < V.lipX - 60;
+      });
+      if (valleyLip && !opts.noValleyNitro && g.nitro > 0 && g.boost <= 0 && type !== "gravel") {
+        fireNitro(); nitroCd = 1.4;   // 谷口出口扭氮氣，飛起搶高位 R
+      } else if (throttle && g.nitro > 0 && g.boost <= 0 && nitroCd <= 0 && type !== "gravel") {
         var lipNear = lips.some(function (lip) { return lip - g.x > 0 && lip - g.x < 850; });
         var pudNear = t.puddles.some(function (p2) {
           return p2.x - g.x > 0 && p2.x - g.x < 1000 && Math.abs(puddleGroundY(p2) - gy) < 24;
@@ -4154,7 +4250,10 @@ function solveTrack(id, bike) {
         });
         var hookNear = hk && type === "wood" && hk.cx - g.x > 420 && hk.cx - g.x < 900 && g.speed < 340;
         var steep = g.slopeNow < -0.5 && g.speed < 200;
-        var straight = g.speed > 200 && g.speed < 430 && !lipNear && !gravelNear && !steepNear &&
+        var valleyAhead = (t.meta && t.meta.valleys || []).some(function (V) {
+          return V.lipX - g.x > 0 && V.lipX - g.x < 3000;
+        });
+        var straight = g.speed > 200 && g.speed < 430 && !lipNear && !gravelNear && !steepNear && !valleyAhead &&
           ["slab","dirt","grass","wood","deck","sand"].indexOf(type) >= 0;
         if ((loopNear || hookNear || steep || straight) && !pudNear) {
           fireNitro(); nitroCd = 1.4;
@@ -4172,12 +4271,19 @@ function solveTrack(id, bike) {
       else if (predicted > target + 0.16) leanB = true;
     }
     setHeld("throttle", throttle); setHeld("leanBack", leanB); setHeld("leanFwd", leanF);
+    if (opts.onStep) opts.onStep(g, { throttle: throttle, leanB: leanB, leanF: leanF });
     stepPhysics(STEP);
   }
   var result = {
     track: t.id, name: t.name, bike: bike, finished: game.state === "finished",
     state: game.state, elapsed: +game.elapsed.toFixed(2), timeLeft: +game.timeLeft.toFixed(1),
     crashes: game.crashes, crashLog: crashLog, score: game.score,
+    pickupsTaken: game.pickups.filter(function (p) { return p.taken; })
+      .map(function (p) { return p.kind + "@" + p.x; }),
+    valleyR: (t.meta && t.meta.valleys || []).filter(function (V) {
+      return game.pickups.some(function (p) { return p.taken && p.kind === "R" && Math.abs(p.x - V.rX) < 60; });
+    }).length,
+    valleys: (t.meta && t.meta.valleys || []).length,
     maxX: Math.round(maxX), finishX: t.finishX, hash: trackHash(t)
   };
   held.throttle.delete("solver"); held.leanBack.delete("solver"); held.leanFwd.delete("solver");
@@ -4195,8 +4301,10 @@ function solveAll() {
       row[bike] = r;
       if (!r.finished) failures.push(t.id + "/" + bike + " 未衝線 (" + r.state + " x=" + r.maxX + "/" + r.finishX + ")");
       if (r.crashes !== 0) failures.push(t.id + "/" + bike + " 跌車 " + r.crashes + " " + JSON.stringify(r.crashLog));
-      if (r.finished && (r.elapsed < 65 || r.elapsed > 105))
-        failures.push(t.id + "/" + bike + " 時間 " + r.elapsed + "s 唔喺 65–105");
+      if (r.finished && (r.elapsed < 85 || r.elapsed > 95))
+        failures.push(t.id + "/" + bike + " 時間 " + r.elapsed + "s 唔喺 85–95");
+      if (t.id >= 2 && r.valleyR !== r.valleys)
+        failures.push(t.id + "/" + bike + " 谷口R搶到 " + r.valleyR + "/" + r.valleys);
       if (r.finished && r.timeLeft <= 0) failures.push(t.id + "/" + bike + " TIME 內完成唔到");
     });
     row.faster = row.tw200.elapsed < row.tw225.elapsed ? "TW200" :
@@ -4206,11 +4314,19 @@ function solveAll() {
   geometry.forEach(function (g) {
     if (!g.ok) failures.push("賽道 " + g.track + " 幾何: " + g.fails.join("; "));
   });
-  var rebuilt = [buildTrack01()].concat(TRACK_SPECS.map(buildGeneratedTrack));
+  TRACKS.forEach(function (t) {   // 唔扭氮氣：谷口R一粒都唔准搶到（證明要氮氣先攞到）
+    if (t.id < 2) return;
+    var rn = solveTrack(t.id, "tw200", { noValleyNitro: true });
+    if (rn.valleyR !== 0) failures.push(t.id + "/tw200 唔扭氮氣都搶到谷口R " + rn.valleyR + " 粒");
+    if (!rn.finished || rn.crashes !== 0) failures.push(t.id + "/tw200 唔扭氮氣跑唔完/跌車 " + rn.crashes);
+    var rl = solveTrack(t.id, "tw200", { lowerRoute: true });   // 唔起頭行下路都要去到終點
+    if (!rl.finished || rl.crashes !== 0) failures.push(t.id + "/tw200 下路跑唔完/跌車 " + rl.crashes + " " + JSON.stringify(rl.crashLog));
+  });
+  var rebuilt = buildTracks();
   var hashOk = rebuilt.every(function (t, i) { return trackHash(t) === trackHash(TRACKS[i]); });
-  if (!hashOk) failures.push("seed 重建 hash 唔一致");
+  if (!hashOk) failures.push("重建 hash 唔一致");
   syncTrackUI(); updateBestLabel();
-  return { rows: rows, geometry: geometry, hashDeterministic: hashOk,
+  return { rows: rows, geometry: geometry, density: TRACKS.map(densityLint), hashDeterministic: hashOk,
            gates: { pass: failures.length === 0, failures: failures } };
 }
 
@@ -4221,11 +4337,14 @@ window.TW200_GAME = {
     return TRACKS.map(function (t) {
       return { id: t.id, name: t.name, home: t.home, finishX: t.finishX,
                loops: t.loops.length, hooks: t.hooks.length, forks: t.forks.length,
+               valleys: (t.meta && t.meta.valleys || []).length, density: densityLint(t),
                hash: trackHash(t), times: t.times };
     });
   },
   selectTrack: selectTrack,
-  solve: solveTrack, solveAll: solveAll, validateGeometry: function (id) {
+  solve: solveTrack, solveAll: solveAll,
+  density: function (id) { return id ? densityLint(TRACKS[id - 1]) : TRACKS.map(densityLint); },
+  validateGeometry: function (id) {
     return id ? validateGeometry(TRACKS[id - 1]) : TRACKS.map(validateGeometry);
   },
   bestFor: bestFor,
