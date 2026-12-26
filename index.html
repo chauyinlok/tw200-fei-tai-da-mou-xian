@@ -171,6 +171,60 @@
     #deck{padding:12px 30px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #deckCenter{width:112px}
   }
+
+  /* ===== 開始畫面：大賽在即 ===== */
+  #titleScreen{background:radial-gradient(ellipse at 50% 0%,rgba(255,157,60,.35),rgba(10,12,24,.72) 62%);padding:8px}
+  #titleScreen .card{position:relative;overflow:hidden;max-width:620px;padding:0 18px 16px;
+    background:linear-gradient(180deg,#2b1b4d 0%,#7a2a4d 34%,#e06a2c 58%,#2a2140 59%,#171b30 100%);
+    border-color:#f4f1e6}
+  #titleScreen .card::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;
+    background:repeating-conic-gradient(#111 0% 25%,#f4f1e6 0% 50%) 0 0/32px 16px;border-bottom:3px solid #111}
+  #titleScreen .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
+    background:repeating-conic-gradient(#111 0% 25%,#f4f1e6 0% 50%) 0 0/28px 14px;border-top:3px solid #111}
+  .sunDisc{position:absolute;left:50%;top:64px;width:190px;height:190px;margin-left:-95px;border-radius:50%;
+    background:repeating-linear-gradient(180deg,#ffd94d 0 26px,#ff9d3c 26px 34px);opacity:.9;pointer-events:none}
+  .gridFloor{position:absolute;left:-10%;right:-10%;top:57%;height:46%;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,217,77,.55) 46px 49px),
+               repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,217,77,.4) 22px 25px);
+    transform:perspective(240px) rotateX(58deg);transform-origin:top}
+  #titleScreen .card>*{position:relative;z-index:1}
+  #titleScreen .card>.sunDisc,#titleScreen .card>.gridFloor{position:absolute;z-index:0}
+  .raceKicker{margin:26px 0 2px;font-size:12px;font-weight:900;letter-spacing:4px;color:#ffe9b0;
+    text-shadow:2px 2px 0 #000}
+  #titleScreen h1{font-size:clamp(27px,6vw,40px);color:#fff;
+    text-shadow:3px 3px 0 #e63b2e,6px 6px 0 #10131f}
+  .lights{display:flex;gap:9px;justify-content:center;margin:5px 0 2px}
+  .lights i{width:17px;height:17px;border-radius:50%;border:3px solid #10131f;background:#3a3f5c;box-shadow:2px 2px 0 #000}
+  .lights i:nth-child(1),.lights i:nth-child(2){background:#e63b2e}
+  .lights i:nth-child(3),.lights i:nth-child(4){background:#ffd94d}
+  .lights i:nth-child(5){background:#37d67a;box-shadow:2px 2px 0 #000,0 0 14px #37d67a}
+  .bikePick{gap:12px;max-width:580px;margin:7px auto 9px}
+  .bikeCard{background:linear-gradient(180deg,rgba(23,27,48,.88),rgba(16,19,31,.94));
+    border:3px solid #8d99b8;padding:10px 12px 9px;text-align:center}
+  .bikeCard[aria-pressed="true"]{border-color:#ffd94d;background:linear-gradient(180deg,#333a63,#1c2138);
+    box-shadow:4px 4px 0 #000,0 0 0 2px #e63b2e,0 0 22px rgba(255,157,60,.45)}
+  .bikeCard svg{height:clamp(78px,16.5dvh,132px);width:100%}
+  .bikeCard b{font-size:20px;letter-spacing:2px;color:#fff;text-shadow:2px 2px 0 #000}
+  .bikeCard small{font-size:11.5px;color:#ffe9b0}
+  .terrainRow{display:flex;flex-wrap:wrap;gap:4px 7px;justify-content:center;align-items:center;
+    margin:0 auto 8px;font-size:12.5px;font-weight:900;color:#f4f1e6;text-shadow:1px 1px 0 #000}
+  .terrainRow .t{display:inline-flex;align-items:center;gap:5px;background:rgba(16,19,31,.72);
+    border:2px solid rgba(244,241,230,.65);padding:3px 8px}
+  .terrainRow i{width:15px;height:11px;border:2px solid #10131f;display:inline-block}
+  .terrainRow .arr{color:#ffd94d}
+  .terrainRow .fast{color:#ffd94d;font-size:11px;letter-spacing:1px}
+  .forbid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 auto 10px}
+  .forbid span{font-size:13px;font-weight:900;color:#fff;background:#b01e14;border:3px solid #f4f1e6;
+    box-shadow:3px 3px 0 #000;padding:5px 12px;letter-spacing:1px}
+  #startBtn{font-size:23px;letter-spacing:5px;padding:9px 52px;min-height:50px;background:linear-gradient(180deg,#ff5a3c,#c0271d)}
+  @media (max-width:560px){
+    #titleScreen .card{padding:0 10px 14px}
+    .sunDisc{width:140px;height:140px;margin-left:-70px;top:56px}
+    .raceKicker{margin-top:22px;font-size:10.5px;letter-spacing:3px}
+    .bikePick{gap:8px}.bikeCard{padding:7px 6px}.bikeCard b{font-size:17px}
+    .terrainRow{font-size:11px;gap:3px}.terrainRow .t{padding:2px 5px;gap:3px}.terrainRow i{width:11px}.forbid span{font-size:12px;padding:4px 9px}
+    #startBtn{font-size:21px;padding:10px 40px}
+  }
 </style>
 </head>
 <body>
@@ -209,41 +263,119 @@
 
     <div class="overlay" id="titleScreen">
       <div class="card">
-        <h1>TW200 <br>肥胎大冒險</h1>
-        <p class="sub">賽道 01 · 肥胎山道（重製版，約 1 分 30 秒）· 出發前揀 TW200 或 TW225— 之後擴充至 50 條大會模式<br>五幕：熱身 → 長命斜 → 高山脊高台迴環 → 長落斜 → 沙水石陣</p>
+        <div class="sunDisc" aria-hidden="true"></div>
+        <div class="gridFloor" aria-hidden="true"></div>
+        <p class="raceKicker">TRACK 01 · 肥胎山道 · 大賽在即</p>
+        <h1>TW200 肥胎大冒險</h1>
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="bikePick" role="group" aria-label="揀車">
           <button type="button" class="bikeCard" data-bike="tw200" aria-pressed="true">
-            <svg viewBox="0 0 120 52" aria-hidden="true"><circle cx="26" cy="38" r="12" fill="none" stroke="#15151c" stroke-width="7"/><circle cx="94" cy="38" r="11" fill="none" stroke="#15151c" stroke-width="5"/><path d="M26 38 L48 22 L78 20 L94 38 M48 22 L58 38 L78 20" fill="none" stroke="#c0271d" stroke-width="4"/><path d="M52 14 L76 12 L82 20 L58 23 Z" fill="#f6f2e4"/><text x="60" y="20" font-size="8" font-weight="bold" fill="#1c62c8">TW</text><path d="M18 16 L50 13 L52 19 L22 21 Z" fill="#d92b20"/><rect x="82" y="6" width="10" height="12" fill="#d92b20"/><rect x="82" y="14" width="10" height="6" fill="#f6f2e4"/></svg>
-            <b>TW200</b><small>白缸紅座 · 原裝平衡<br>氮氣 ×2 開局</small>
+            <svg viewBox="0 0 260 150" aria-hidden="true" role="img">
+<defs><linearGradient id="t200" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2ead2"/><stop offset="1" stop-color="#cbbf9d"/></linearGradient>
+<linearGradient id="chr200" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#9aa3b5"/><stop offset="1" stop-color="#565e70"/></linearGradient>
+<linearGradient id="red200" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a52"/><stop offset="1" stop-color="#a81c12"/></linearGradient></defs>
+<ellipse cx="130" cy="140" rx="112" ry="7" fill="#000" opacity=".45"/>
+<circle cx="52" cy="108" r="31" fill="#101014"/><circle cx="52" cy="108" r="31" fill="none" stroke="#2c2c34" stroke-width="5" stroke-dasharray="5 4"/>
+<circle cx="52" cy="108" r="24" fill="#1b1e28"/><circle cx="52" cy="108" r="23" fill="none" stroke="#d8dde8" stroke-width="3"/>
+<line x1="56.0" y1="108.0" x2="71.7" y2="115.2" stroke="#c8cede" stroke-width="1.1"/><line x1="55.5" y1="110.0" x2="65.5" y2="124.1" stroke="#c8cede" stroke-width="1.1"/><line x1="54.0" y1="111.5" x2="55.6" y2="128.7" stroke="#c8cede" stroke-width="1.1"/><line x1="52.0" y1="112.0" x2="44.8" y2="127.7" stroke="#c8cede" stroke-width="1.1"/><line x1="50.0" y1="111.5" x2="35.9" y2="121.5" stroke="#c8cede" stroke-width="1.1"/><line x1="48.5" y1="110.0" x2="31.3" y2="111.6" stroke="#c8cede" stroke-width="1.1"/><line x1="48.0" y1="108.0" x2="32.3" y2="100.8" stroke="#c8cede" stroke-width="1.1"/><line x1="48.5" y1="106.0" x2="38.5" y2="91.9" stroke="#c8cede" stroke-width="1.1"/><line x1="50.0" y1="104.5" x2="48.4" y2="87.3" stroke="#c8cede" stroke-width="1.1"/><line x1="52.0" y1="104.0" x2="59.2" y2="88.3" stroke="#c8cede" stroke-width="1.1"/><line x1="54.0" y1="104.5" x2="68.1" y2="94.5" stroke="#c8cede" stroke-width="1.1"/><line x1="55.5" y1="106.0" x2="72.7" y2="104.4" stroke="#c8cede" stroke-width="1.1"/>
+<circle cx="52" cy="108" r="11" fill="#9aa3b5" stroke="#3a3f4c" stroke-width="2"/>
+<circle cx="52" cy="108" r="11" fill="none" stroke="#4a5268" stroke-width="4" stroke-dasharray="3 5"/>
+<circle cx="52" cy="108" r="5" fill="#2b2f3a" stroke="#e8ecf4" stroke-width="2"/><circle cx="208" cy="108" r="29" fill="#101014"/><circle cx="208" cy="108" r="29" fill="none" stroke="#2c2c34" stroke-width="5" stroke-dasharray="5 4"/>
+<circle cx="208" cy="108" r="22" fill="#1b1e28"/><circle cx="208" cy="108" r="21" fill="none" stroke="#d8dde8" stroke-width="3"/>
+<line x1="212.0" y1="108.0" x2="225.8" y2="114.5" stroke="#c8cede" stroke-width="1.1"/><line x1="211.5" y1="110.0" x2="220.2" y2="122.6" stroke="#c8cede" stroke-width="1.1"/><line x1="210.0" y1="111.5" x2="211.3" y2="126.7" stroke="#c8cede" stroke-width="1.1"/><line x1="208.0" y1="112.0" x2="201.5" y2="125.8" stroke="#c8cede" stroke-width="1.1"/><line x1="206.0" y1="111.5" x2="193.4" y2="120.2" stroke="#c8cede" stroke-width="1.1"/><line x1="204.5" y1="110.0" x2="189.3" y2="111.3" stroke="#c8cede" stroke-width="1.1"/><line x1="204.0" y1="108.0" x2="190.2" y2="101.5" stroke="#c8cede" stroke-width="1.1"/><line x1="204.5" y1="106.0" x2="195.8" y2="93.4" stroke="#c8cede" stroke-width="1.1"/><line x1="206.0" y1="104.5" x2="204.7" y2="89.3" stroke="#c8cede" stroke-width="1.1"/><line x1="208.0" y1="104.0" x2="214.5" y2="90.2" stroke="#c8cede" stroke-width="1.1"/><line x1="210.0" y1="104.5" x2="222.6" y2="95.8" stroke="#c8cede" stroke-width="1.1"/><line x1="211.5" y1="106.0" x2="226.7" y2="104.7" stroke="#c8cede" stroke-width="1.1"/>
+<circle cx="208" cy="108" r="10" fill="#9aa3b5" stroke="#3a3f4c" stroke-width="2"/>
+<circle cx="208" cy="108" r="10" fill="none" stroke="#4a5268" stroke-width="4" stroke-dasharray="3 5"/>
+<circle cx="208" cy="108" r="5" fill="#2b2f3a" stroke="#e8ecf4" stroke-width="2"/>
+<path d="M52 108 L104 92 L118 108" fill="none" stroke="#7d879c" stroke-width="7" stroke-linecap="round"/>
+<path d="M58 100 L106 88" stroke="#22242e" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M92 78 L138 74 L146 108 L100 112 Z" fill="#23242c" stroke="#0c0d12" stroke-width="2"/>
+<line x1="98" y1="84" x2="140" y2="82" stroke="#4c515e" stroke-width="2.4"/><line x1="98" y1="89" x2="140" y2="87" stroke="#4c515e" stroke-width="2.4"/><line x1="98" y1="94" x2="140" y2="92" stroke="#4c515e" stroke-width="2.4"/><line x1="98" y1="99" x2="140" y2="97" stroke="#4c515e" stroke-width="2.4"/><line x1="98" y1="104" x2="140" y2="102" stroke="#4c515e" stroke-width="2.4"/>
+<circle cx="120" cy="102" r="13" fill="#33363f" stroke="#8d99b8" stroke-width="2"/><circle cx="120" cy="102" r="6" fill="#17181f"/>
+<path d="M138 96 Q176 104 196 92 L202 100 Q172 118 140 110 Z" fill="url(#chr200)" stroke="#3a3f4c" stroke-width="1.6"/>
+<path d="M196 92 L214 88 L216 98 L202 100 Z" fill="#2b2f3a"/>
+<path d="M78 62 L128 52 L150 66 L138 80 L96 80 Z" fill="#c0271d"/>
+<path d="M96 44 Q132 34 158 48 L164 66 Q128 76 100 68 Q90 54 96 44Z" fill="url(#t200)" stroke="#8a7f5e" stroke-width="2"/>
+<path d="M102 50 Q130 42 152 52 L150 58 Q126 50 106 56Z" fill="#1c62c8" opacity=".9"/>
+<text x="112" y="68" font-size="17" font-weight="900" font-style="italic" fill="#1c62c8">TW</text>
+<path d="M40 52 Q76 42 104 48 L100 60 Q66 64 44 62Z" fill="url(#red200)" stroke="#6e120b" stroke-width="2"/>
+<path d="M48 55 Q74 48 96 52" fill="none" stroke="#ffb3a7" stroke-width="2.4"/>
+<path d="M34 58 L52 108 M44 54 L62 104" stroke="#c0271d" stroke-width="5" stroke-linecap="round"/>
+<path d="M24 44 L58 40 L62 50 L30 54Z" fill="#f6f2e4" stroke="#8a7f5e" stroke-width="1.6"/>
+<path d="M168 66 L208 108" stroke="#3a3f4c" stroke-width="6" stroke-linecap="round"/>
+<path d="M176 62 L210 104" stroke="#c0271d" stroke-width="6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M182 74 Q208 66 228 84 L222 92 Q204 80 188 84Z" fill="#f6f2e4" stroke="#8a7f5e" stroke-width="1.8"/>
+<path d="M164 40 L188 34 L196 62 L172 68Z" fill="url(#red200)" stroke="#6e120b" stroke-width="2"/>
+<path d="M172 52 L192 47 L195 61 L175 65Z" fill="#f6f2e4"/>
+<circle cx="184" cy="55" r="7" fill="#fdf6d8" stroke="#2b2f3a" stroke-width="2"/>
+<path d="M164 40 L150 26 L132 24 M150 26 L146 16" fill="none" stroke="#22242e" stroke-width="4.4" stroke-linecap="round"/>
+<ellipse cx="142" cy="13" rx="10" ry="6" fill="#bfe3f2" stroke="#10131f" stroke-width="2.4"/>
+<circle cx="196" cy="70" r="4.5" fill="#ff9d3c" stroke="#7a3c08" stroke-width="1.6"/>
+<path d="M70 66 L96 96" stroke="#c0271d" stroke-width="5" stroke-linecap="round"/>
+<path d="M104 112 L96 132" stroke="#22242e" stroke-width="4" stroke-linecap="round"/>
+</svg>
+            <b>TW200</b><small>白缸紅座 · 平衡 · 氮氣 ×2</small>
           </button>
           <button type="button" class="bikeCard" data-bike="tw225" aria-pressed="false">
-            <svg viewBox="0 0 120 52" aria-hidden="true"><circle cx="26" cy="38" r="12" fill="none" stroke="#15151c" stroke-width="7"/><circle cx="26" cy="38" r="7" fill="none" stroke="#f26a1b" stroke-width="2"/><circle cx="94" cy="38" r="11" fill="none" stroke="#15151c" stroke-width="5"/><circle cx="94" cy="38" r="6" fill="none" stroke="#f26a1b" stroke-width="2"/><path d="M26 38 L48 22 L78 20 L94 38 M48 22 L58 38 L78 20" fill="none" stroke="#f6f2e4" stroke-width="4"/><path d="M52 14 L76 12 L82 20 L58 23 Z" fill="#f26a1b"/><path d="M56 15 L74 13 L76 17 L58 19 Z" fill="#f6f2e4"/><text x="62" y="21" font-size="7" font-weight="bold" fill="#15151c">TW</text><path d="M18 16 L50 13 L52 19 L22 21 Z" fill="#15151c"/><text x="24" y="20" font-size="7" font-weight="bold" fill="#f26a1b">225</text><circle cx="90" cy="13" r="6" fill="#fdf6d8" stroke="#15151c" stroke-width="2"/></svg>
-            <b>TW225</b><small>橙缸白架 · 快約 6%，易玩啲<br>落地容錯大 · 氮氣 ×3 開局</small>
+            <svg viewBox="0 0 260 150" aria-hidden="true" role="img">
+<defs><linearGradient id="t225" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb03c"/><stop offset=".5" stop-color="#f26a1b"/><stop offset="1" stop-color="#b23c08"/></linearGradient>
+<linearGradient id="chr225" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#9aa3b5"/><stop offset="1" stop-color="#565e70"/></linearGradient></defs>
+<ellipse cx="130" cy="140" rx="112" ry="7" fill="#000" opacity=".45"/>
+<circle cx="52" cy="108" r="32" fill="#101014"/><circle cx="52" cy="108" r="32" fill="none" stroke="#2c2c34" stroke-width="5" stroke-dasharray="5 4"/>
+<circle cx="52" cy="108" r="25" fill="#1b1e28"/><circle cx="52" cy="108" r="24" fill="none" stroke="#f26a1b" stroke-width="3"/>
+<line x1="56.0" y1="108.0" x2="72.7" y2="115.5" stroke="#c8cede" stroke-width="1.1"/><line x1="55.5" y1="110.0" x2="66.1" y2="124.9" stroke="#c8cede" stroke-width="1.1"/><line x1="54.0" y1="111.5" x2="55.8" y2="129.7" stroke="#c8cede" stroke-width="1.1"/><line x1="52.0" y1="112.0" x2="44.5" y2="128.7" stroke="#c8cede" stroke-width="1.1"/><line x1="50.0" y1="111.5" x2="35.1" y2="122.1" stroke="#c8cede" stroke-width="1.1"/><line x1="48.5" y1="110.0" x2="30.3" y2="111.8" stroke="#c8cede" stroke-width="1.1"/><line x1="48.0" y1="108.0" x2="31.3" y2="100.5" stroke="#c8cede" stroke-width="1.1"/><line x1="48.5" y1="106.0" x2="37.9" y2="91.1" stroke="#c8cede" stroke-width="1.1"/><line x1="50.0" y1="104.5" x2="48.2" y2="86.3" stroke="#c8cede" stroke-width="1.1"/><line x1="52.0" y1="104.0" x2="59.5" y2="87.3" stroke="#c8cede" stroke-width="1.1"/><line x1="54.0" y1="104.5" x2="68.9" y2="93.9" stroke="#c8cede" stroke-width="1.1"/><line x1="55.5" y1="106.0" x2="73.7" y2="104.2" stroke="#c8cede" stroke-width="1.1"/>
+<circle cx="52" cy="108" r="11" fill="#9aa3b5" stroke="#3a3f4c" stroke-width="2"/>
+<circle cx="52" cy="108" r="11" fill="none" stroke="#4a5268" stroke-width="4" stroke-dasharray="3 5"/>
+<circle cx="52" cy="108" r="5" fill="#2b2f3a" stroke="#e8ecf4" stroke-width="2"/><circle cx="208" cy="108" r="29" fill="#101014"/><circle cx="208" cy="108" r="29" fill="none" stroke="#2c2c34" stroke-width="5" stroke-dasharray="5 4"/>
+<circle cx="208" cy="108" r="22" fill="#1b1e28"/><circle cx="208" cy="108" r="21" fill="none" stroke="#f26a1b" stroke-width="3"/>
+<line x1="212.0" y1="108.0" x2="225.8" y2="114.5" stroke="#c8cede" stroke-width="1.1"/><line x1="211.5" y1="110.0" x2="220.2" y2="122.6" stroke="#c8cede" stroke-width="1.1"/><line x1="210.0" y1="111.5" x2="211.3" y2="126.7" stroke="#c8cede" stroke-width="1.1"/><line x1="208.0" y1="112.0" x2="201.5" y2="125.8" stroke="#c8cede" stroke-width="1.1"/><line x1="206.0" y1="111.5" x2="193.4" y2="120.2" stroke="#c8cede" stroke-width="1.1"/><line x1="204.5" y1="110.0" x2="189.3" y2="111.3" stroke="#c8cede" stroke-width="1.1"/><line x1="204.0" y1="108.0" x2="190.2" y2="101.5" stroke="#c8cede" stroke-width="1.1"/><line x1="204.5" y1="106.0" x2="195.8" y2="93.4" stroke="#c8cede" stroke-width="1.1"/><line x1="206.0" y1="104.5" x2="204.7" y2="89.3" stroke="#c8cede" stroke-width="1.1"/><line x1="208.0" y1="104.0" x2="214.5" y2="90.2" stroke="#c8cede" stroke-width="1.1"/><line x1="210.0" y1="104.5" x2="222.6" y2="95.8" stroke="#c8cede" stroke-width="1.1"/><line x1="211.5" y1="106.0" x2="226.7" y2="104.7" stroke="#c8cede" stroke-width="1.1"/>
+<circle cx="208" cy="108" r="10" fill="#9aa3b5" stroke="#3a3f4c" stroke-width="2"/>
+<circle cx="208" cy="108" r="10" fill="none" stroke="#4a5268" stroke-width="4" stroke-dasharray="3 5"/>
+<circle cx="208" cy="108" r="5" fill="#2b2f3a" stroke="#e8ecf4" stroke-width="2"/>
+<path d="M52 108 L104 92 L118 108" fill="none" stroke="#e8ecf4" stroke-width="7" stroke-linecap="round"/>
+<path d="M58 100 L106 88" stroke="#22242e" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M92 78 L138 74 L146 108 L100 112 Z" fill="#1d1e26" stroke="#0c0d12" stroke-width="2"/>
+<line x1="98" y1="84" x2="140" y2="82" stroke="#565b6a" stroke-width="2.4"/><line x1="98" y1="89" x2="140" y2="87" stroke="#565b6a" stroke-width="2.4"/><line x1="98" y1="94" x2="140" y2="92" stroke="#565b6a" stroke-width="2.4"/><line x1="98" y1="99" x2="140" y2="97" stroke="#565b6a" stroke-width="2.4"/><line x1="98" y1="104" x2="140" y2="102" stroke="#565b6a" stroke-width="2.4"/>
+<circle cx="120" cy="102" r="13" fill="#33363f" stroke="#f26a1b" stroke-width="2"/><circle cx="120" cy="102" r="6" fill="#17181f"/>
+<path d="M66 92 Q40 84 30 66 L44 60 Q56 78 78 84Z" fill="#15151c" stroke="#3a3f4c" stroke-width="1.6"/>
+<path d="M138 96 Q174 106 194 94 L200 102 Q170 118 140 110Z" fill="url(#chr225)" stroke="#3a3f4c" stroke-width="1.6"/>
+<path d="M84 64 L132 54 L152 68 L138 82 L98 82Z" fill="#f6f2e4"/>
+<path d="M96 44 Q134 33 160 48 L166 68 Q128 78 100 68 Q90 54 96 44Z" fill="url(#t225)" stroke="#7a2c06" stroke-width="2"/>
+<path d="M104 52 Q132 44 154 54 L150 68 Q126 72 108 66Z" fill="#f6f2e4"/>
+<path d="M106 62 L152 56 L150 61 L108 67Z" fill="#15151c"/>
+<text x="116" y="60" font-size="15" font-weight="900" font-style="italic" fill="#15151c">TW</text>
+<path d="M36 50 Q74 40 104 48 L100 61 Q62 64 40 61Z" fill="#17181f" stroke="#000" stroke-width="2"/>
+<path d="M46 53 Q72 46 96 51" fill="none" stroke="#6a7080" stroke-width="2.4"/>
+<text x="50" y="60" font-size="13" font-weight="900" font-style="italic" fill="#f26a1b">225</text>
+<path d="M34 58 L52 108" stroke="#e8ecf4" stroke-width="5" stroke-linecap="round"/>
+<path d="M168 66 L208 108" stroke="#2b2f3a" stroke-width="6" stroke-linecap="round"/>
+<path d="M176 62 L210 104" stroke="#22242e" stroke-width="6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M182 74 Q208 64 230 82 L224 91 Q204 79 188 84Z" fill="url(#t225)" stroke="#7a2c06" stroke-width="1.8"/>
+<path d="M188 76 Q206 70 220 82" fill="none" stroke="#fff" stroke-width="3"/>
+<circle cx="188" cy="50" r="14" fill="#fdf6d8" stroke="#15151c" stroke-width="3.4"/>
+<circle cx="188" cy="50" r="8" fill="#fff8dc" stroke="#c9b96a" stroke-width="1.6"/>
+<path d="M168 42 L152 26 L134 24 M152 26 L148 15" fill="none" stroke="#22242e" stroke-width="4.4" stroke-linecap="round"/>
+<ellipse cx="144" cy="12" rx="10" ry="6" fill="#bfe3f2" stroke="#10131f" stroke-width="2.4"/>
+<circle cx="202" cy="66" r="4.5" fill="#ff9d3c" stroke="#7a3c08" stroke-width="1.6"/>
+<path d="M70 66 L96 96" stroke="#f6f2e4" stroke-width="5" stroke-linecap="round"/>
+<path d="M104 112 L96 132" stroke="#22242e" stroke-width="4" stroke-linecap="round"/>
+</svg>
+            <b>TW225</b><small>橙缸白架 · 快啲 · 氮氣 ×3</small>
           </button>
         </div>
+        <p class="terrainRow" aria-label="賽道速度：石板最快，其次泥路、草地、碎石，沙地最慢">
+          <span class="fast">快</span>
+          <span class="t"><i style="background:linear-gradient(180deg,#aebfd0 0 4px,#5d6b7a 4px)"></i>石板</span><span class="arr">›</span>
+          <span class="t"><i style="background:linear-gradient(180deg,#c98f4e 0 4px,#7d5228 4px)"></i>泥路</span><span class="arr">›</span>
+          <span class="t"><i style="background:#67b34d"></i>草地</span><span class="arr">›</span>
+          <span class="t"><i style="background:#8d8578"></i>碎石</span><span class="arr">›</span>
+          <span class="t"><i style="background:#eed9a4"></i>沙地</span>
+          <span class="fast">慢</span>
+        </p>
+        <p class="forbid" aria-label="禁止事項">
+          <span>✕ 水氹俾油</span>
+          <span>✕ 碎石扭氮氣</span>
+        </p>
         <button type="button" class="bigbtn" id="startBtn">出發！</button>
-        <p class="how" style="margin-top:12px">
-          右手<b>手把油門</b>：按住係油門，按住向下拉一下就扭出<b>氮氣</b>（用一罐，拾 <b>N</b> 補充）；放開滑行。氮氣喺空中燒完嗰刻，架車會<b>原地浮空停一停</b>，跟住<b>明確收速、車頭下沉降落</b>——一次爆發之後唔會飛到唔知去邊，落地點就喺前方唔遠。<br>
-          <b>後傾</b>以尾輪接地点為軸翹頭；地面<b>石頭係實體</b>，翹頭碾過成架車彈起飛越，平碾就碌上石面減速。平地<b>前傾</b>冇反應，高速落斜先以頭輪為軸壓車頭，空中傾側翻騰。<br>
-          <b>分岔起頭切上層</b>：見黃色 <b>HI</b> 牌同虛線箭咀，按住<b>後傾</b>翹起前轆，前轆會帶車切入另一條上層賽道（LOOP 高台／木台上路）；唔起頭就直行下路，唔罰、唔卡。起頭切線同扭氮氣手勢互不干擾，切線時照樣俾油。<br>
-          <b>45° 陡坡 + 梯田</b>：上陡面要後傾翹頭壓尾轆先有抓地；落斜同跳台落地要前傾微調。<b>材質定速度</b>：石板 &gt; 泥路 &gt; 草地 &gt; 碎石 &gt; 沙地。<b>碎石</b>會跳動震手，<b>扭氮氣即反車</b>。<br>
-          <b>水氹唔准俾油</b>，收油滑過去（木台上面唔受下面水氹影響）；跌車喺同一層安全距離重生。<br>
-          兩個 <b>大 LOOP</b>（Game Boy 式大環，環徑佔大半個畫面，入環前有螺旋牌預告，環入面有 T 道具）：環口入口離地面<b>三倍車身高度</b>，第一個要喺分岔<b>起頭切入上層</b>緩坡衝入，唔起頭就喺環底下路穿過；唔夠速就喺高台穿過環底落返地面，甩環跌落下路有機會救車。入環保持俾油，鏡頭定住成個環；環頂扭氮氣可以救援一次。跌車嗰刻鏡頭即刻捕捉，架車永遠喺畫面正中間重生。<br>
-          拾 <b>T</b> 加時間、<b>S</b> 加速、<b>R</b> 抓地；連續翻騰觸發 <b>JET</b>。跌車只賠時間，<b>TIME</b> 歸零就完。大跳頂點會凌空停一停，趁嗰陣翻騰。
-        </p>
-        <p class="legend" aria-label="地形圖例">
-          <span><i style="background:linear-gradient(180deg,#aebfd0 0 4px,#5d6b7a 4px)"></i>石板最快</span>
-          <span><i style="background:linear-gradient(180deg,#c98f4e 0 4px,#7d5228 4px)"></i>泥路</span>
-          <span><i style="background:#67b34d"></i>草地</span>
-          <span><i style="background:#8d8578"></i>碎石禁氮氣</span>
-          <span><i style="background:#eed9a4"></i>沙地最慢</span>
-          <span><i style="background:repeating-linear-gradient(45deg,#ffd94d 0 4px,#171b30 4px 8px)"></i>45°跳台</span>
-          <span><i style="background:repeating-linear-gradient(90deg,#eda24f 0 4px,#8a4218 4px 6px)"></i>木台</span>
-          <span><i style="background:#3d4652"></i>石頭翹頭彈</span>
-          <span><i style="background:#29b6e8"></i>水氹收油！</span>
-      <span><i style="background:#ffd94d"></i>HI起頭入上層</span>
-        </p>
-        <p class="sub kbdHint" style="margin-top:10px">鍵盤：W/↑ 油門 · A/← 後傾 · D/→ 前傾 · Space 氮氣（等同手把下拉）· P 暫停 · R 重開</p>
       </div>
     </div>
 
