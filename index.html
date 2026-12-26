@@ -38,7 +38,7 @@
   #bestLabel,#trackLabel{appearance:none;background:none;border:0;cursor:pointer;font:inherit;
     font-size:12px;font-weight:800;letter-spacing:1px;white-space:nowrap;padding:6px 2px;touch-action:manipulation}
   #bestLabel{color:var(--acc)}
-  #trackLabel{color:var(--mut)}
+  #trackLabel{color:var(--mut);cursor:default}
   #screenArea{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
   #screenWrap{width:min(100%,calc((50dvh - 96px)*380/297));max-width:980px;
     width:min(100cqw,calc(100cqh*380/297))}
@@ -67,23 +67,29 @@
   .ghostbtn{appearance:none;border:3px solid #f4f1e6;background:#274435;color:#f4f1e6;cursor:pointer;
     font-weight:700;font-size:15px;min-height:48px;padding:8px 20px;box-shadow:4px 4px 0 #000;margin-left:8px}
   /* Ayumo 圖鑑 chips：圖示 + 短名，同一款式；撳落去歩萌喺對話框解釋 */
-  .chipRow{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:2px;
+  .chipRow{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:2px;min-width:0;flex:1;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
   .chipRow::-webkit-scrollbar{display:none}
-  .chip{appearance:none;flex:none;display:inline-flex;align-items:center;gap:5px;min-height:32px;
-    padding:4px 9px;border:2px solid rgba(244,241,230,.75);background:var(--panel);color:var(--ink);
+  /* 外框唔上色：未揀一律中性暗框、中心圖示收暗；揀中先亮起中心顏色（填色），外框保持中性 */
+  .chip{appearance:none;flex:none;display:inline-flex;align-items:center;gap:5px;min-height:30px;
+    padding:3px 9px;border:1.5px solid rgba(244,241,230,.26);background:rgba(20,36,22,.55);color:#cfdcc9;
     font:inherit;font-size:12px;font-weight:800;letter-spacing:1px;cursor:pointer;
-    box-shadow:2px 2px 0 rgba(20,36,22,.85);touch-action:pan-x pan-y}
-  .chip i{width:14px;height:10px;border:2px solid #12211a;display:inline-block;flex:none}
-  .chip .glyph{min-width:14px;text-align:center;color:var(--acc);font-size:12px;font-weight:900}
-  .chip.sel{background:var(--acc);color:#26331f;border-color:#fff;
-    box-shadow:2px 2px 0 #000,0 0 0 2px #e63b2e}
+    touch-action:pan-x pan-y}
+  .chip i{width:14px;height:10px;border:1.5px solid rgba(18,33,26,.8);display:inline-block;flex:none;
+    filter:saturate(.3) brightness(.72)}
+  .chip .glyph{min-width:14px;text-align:center;color:#9db49a;font-size:12px;font-weight:900}
+  .chip.sel{background:var(--acc);color:#26331f;border-color:rgba(244,241,230,.26)}
+  .chip.sel i{filter:none}
   .chip.sel .glyph{color:#b01e14}
+  /* 圖鑑五行分類：路面／路牌／道具／資訊／特技，左邊類名固定，每行自己橫捲 */
+  .chipGroup{display:flex;align-items:center;gap:6px;min-width:0}
+  .chipCat{flex:none;width:32px;text-align:right;font-size:11.5px;font-weight:900;letter-spacing:2px;
+    color:#ffe9b0;text-shadow:1px 1px 0 rgba(20,36,22,.85)}
   #stageLegend{flex:none;width:100%;margin:0}
   #stage:has(#titleScreen:not(.hidden)) #stageLegend,
   #stage:has(#titleScreen:not(.hidden)) #brandStrip{display:none}
-  .ayumoPanel{display:flex;flex-direction:column;gap:4px;max-width:560px;margin:0 auto 7px;
-    padding:6px;background:rgba(16,34,22,.55);border:2px solid rgba(244,241,230,.55)}
+  .ayumoPanel{display:flex;flex-direction:column;gap:3px;max-width:560px;margin:0 auto 6px;
+    padding:5px 6px;background:rgba(16,34,22,.55);border:2px solid rgba(244,241,230,.4)}
   .ayumoClose{appearance:none;position:absolute;top:1px;right:3px;width:26px;height:26px;border:0;
     background:none;color:#5d7d43;font:inherit;font-size:17px;font-weight:900;cursor:pointer;
     touch-action:manipulation;line-height:1}
@@ -263,9 +269,10 @@
   #npcCountdown .npcBubble{font-size:15px;padding:7px 12px}
   @media (max-height:980px){
     .lights{display:none}
-    #titleScreen .bikePick{max-width:296px;margin:5px auto}
-    #titleScreen .npcPhoto{width:58px;height:72px}
+    #titleScreen .bikePick{max-width:252px;margin:4px auto}
+    #titleScreen .npcPhoto{width:54px;height:68px}
     #titleScreen .card{padding-bottom:18px}
+    .chip{min-height:27px}
   }
   @media (max-width:560px){
     #titleScreen .card{padding:0 10px 18px}
@@ -278,12 +285,22 @@
     .npcBubble{font-size:11.5px;padding:6px 9px;line-height:1.4}
     .bikePick{max-width:188px;margin:4px auto}
     .bikePick{gap:8px}.bikeCard{padding:4px 5px 5px}.bikeCard b{font-size:15px}
-    .chip{min-height:30px;font-size:11.5px;padding:3px 8px}
-    .ayumoPanel{padding:5px;margin-bottom:5px}
-    .npcBubble{min-height:52px}
+    .chip{min-height:27px;font-size:11.5px;padding:2px 8px}
+    .chipCat{width:30px;font-size:11px;letter-spacing:1px}
+    .ayumoPanel{padding:4px 5px;margin-bottom:5px;gap:2px}
+    .npcBubble{min-height:48px}
     #startBtn{font-size:18px;padding:6px 32px;min-height:42px;margin-top:5px}
     .titleBtns .ghostbtn{min-height:42px;margin-top:5px;padding:6px 14px;font-size:14px}
     #npcCountdown{top:58px}
+  }
+  /* 矮畫面：五行圖鑑之下出發掣要一眼見到，收細車卡同對話框讓位 */
+  @media (max-width:560px) and (max-height:820px){
+    #titleScreen .bikePick{max-width:164px;margin:3px auto}
+    #titleScreen .npcPhoto{width:40px;height:50px}
+    .npcBubble{min-height:44px}
+    #titleScreen h1{font-size:19px}
+    .raceKicker{margin-top:17px;padding:2px 10px}
+    .chip{min-height:25px}
   }
 </style>
 </head>
@@ -298,7 +315,7 @@
       </div>
       <button type="button" id="bestLabel" aria-label="最佳時間，撳嚟聽歩萌講"></button>
       <div class="spacer"></div>
-      <button type="button" id="trackLabel" aria-label="賽道，撳嚟聽歩萌講">TRACK 01 · 肥胎山道</button>
+      <span id="trackLabel">TRACK 01 · 肥胎山道</span>
     </div>
 
     <div id="screenArea">
@@ -345,9 +362,11 @@
           </button>
         </div>
         <div class="ayumoPanel" role="group" aria-label="歩萌圖鑑：撳圖示聽解釋">
-          <div class="chipRow" data-chipset="terrain" aria-label="路況同障礙"></div>
-          <div class="chipRow" data-chipset="items" aria-label="道具、車同畫面"></div>
-          <div class="chipRow" data-chipset="controls" aria-label="操作"></div>
+          <div class="chipGroup"><span class="chipCat">路面</span><div class="chipRow" data-chipset="surface" aria-label="路面"></div></div>
+          <div class="chipGroup"><span class="chipCat">路牌</span><div class="chipRow" data-chipset="signs" aria-label="路牌同障礙"></div></div>
+          <div class="chipGroup"><span class="chipCat">道具</span><div class="chipRow" data-chipset="items" aria-label="道具"></div></div>
+          <div class="chipGroup"><span class="chipCat">資訊</span><div class="chipRow" data-chipset="info" aria-label="車同畫面資訊"></div></div>
+          <div class="chipGroup"><span class="chipCat">特技</span><div class="chipRow" data-chipset="tricks" aria-label="操作同特技"></div></div>
         </div>
         <div class="titleBtns">
           <button type="button" class="bigbtn" id="startBtn">出發！</button>
@@ -3047,25 +3066,22 @@ var AYUMO = {
   difficulty:{ label: "難度", glyph: "A·B·C", text: "難度 A／B／C 主要改可用時間：A 最鬆、B 中等、C 最緊。最佳時間分開計。" },
   hudTime:{ label: "TIME", glyph: "◷", text: "TIME 係剩餘時間，跌車嗰陣都照扣㗎。拾 T 可以補 6 秒。" },
   hudNitro:{ label: "NITRO", glyph: "●", text: "NITRO 格仔即係你有幾多罐氮氣。手把向下拉用一罐，架車即刻加速。" },
-  progress:{ label: "進度", glyph: "🏁", text: "畫面底嘅進度條睇你去到邊，ACT1–5 係五段賽道，紅旗嗰度就係終點。" },
-  score:  { label: "分數", glyph: "★", text: "SCORE：拾道具、碾石彈起、翻騰、LOOP 同衝線剩低嘅時間都有分。隔籬仲有已用時間同車速。" },
   best:   { label: "最佳", glyph: "♛", text: "最佳時間按難度分開存喺呢部機，破到紀錄我會話你知❤️" },
-  track:  { label: "賽道", glyph: "01", text: "TRACK 01 肥胎山道：林道山道五幕，ACT1 熱身一路去到 ACT5 沙水石陣。" },
   throttle:{ label: "油門", glyph: "▶", text: "油門：按住手把掣加速，放手就滑行減速。入水氹記得收油呀。" },
   twist:  { label: "扭氮氣", glyph: "↓", text: "扭氮氣：按住油門掣向下拉夠就用一罐氮氣，唔使放手。碎石冇 R 就唔好扭。" },
   leanBack:{ label: "後傾", glyph: "◀", text: "後傾：地面翹頭、空中向後翻。hold 太耐會反車，適時放手壓返低。" },
   leanFwd:{ label: "前傾", glyph: "▶", text: "前傾：空中向前翻或者轉正落地；高速落斜嗰陣可以壓低車頭。" },
   wheelie:{ label: "翹頭", glyph: "↗", text: "翹頭即係後傾抬起前轆：可以碾石彈起、沙地救速、起頭入上層。翹太高會反車㗎。" },
   flip:   { label: "翻騰", glyph: "⟳", text: "空中用後傾／前傾翻騰，完整一圈有分，轉夠仲會觸發 JET。落地前記得轉正。" },
-  lane:   { label: "切線", glyph: "↑", text: "切線：分岔區起頭，前轆帶車上上層。切緊線嗰陣照俾油、照扭氮氣都得。" },
-  pause:  { label: "暫停", glyph: "Ⅱ", text: "暫停掣停低休息，入面可以繼續、重開，或者開設定。" },
-  restart:{ label: "重開", glyph: "↺", text: "重開要按住確認，防誤觸。鍵盤撳住 R 都得。" },
-  settings:{ label: "設定", glyph: "⚙", text: "設定入面有音效、震動開關，同清除本機紀錄。" }
+  lane:   { label: "切線", glyph: "↑", text: "切線：分岔區起頭，前轆帶車上上層。切緊線嗰陣照俾油、照扭氮氣都得。" }
 };
+/* 五行分類：路面（行嘅面）／路牌（牌同路邊障礙、機關）／道具／資訊（車同畫面數字）／特技（手勢動作） */
 var AYUMO_SETS = {
-  terrain: ["slab","dirt","grass","gravel","sand","wood","deck","jump","stone","puddle","loop","hook","hi","fork"],
-  items: ["pickupN","pickupT","pickupS","pickupR","jet","tw200","tw225","difficulty","hudTime","hudNitro","progress","score","best","track"],
-  controls: ["throttle","twist","leanBack","leanFwd","wheelie","flip","lane","pause","restart","settings"],
+  surface: ["slab","dirt","grass","gravel","sand","wood","deck"],
+  signs: ["hi","fork","jump","hook","loop","stone","puddle"],
+  items: ["pickupN","pickupT","pickupS","pickupR","jet"],
+  info: ["tw200","tw225","difficulty","hudTime","hudNitro","best"],
+  tricks: ["throttle","twist","leanBack","leanFwd","wheelie","flip","lane"],
   stage: ["slab","dirt","grass","gravel","sand","wood","stone","puddle","loop","hook","hi","pickupS","pickupR"]
 };
 var ayumoSel = null, ayumoToastTimer = null;
@@ -3114,16 +3130,13 @@ function ayumoSay(id, opts) {
 $("ayumoClose").addEventListener("click", ayumoReset);
 $("ayumoToastClose").addEventListener("click", ayumoReset);
 $("bestLabel").addEventListener("click", function () { ayumoSay("best"); });
-$("trackLabel").addEventListener("click", function () { ayumoSay("track"); });
 $("nitroPips").addEventListener("click", function () { ayumoSay("hudNitro"); });
-/* HUD 本身都撳得：TIME／NITRO／分數／進度條，歩萌喺小對話框解釋（唔影響操控掣） */
+/* HUD 本身都撳得：TIME／NITRO，歩萌喺小對話框解釋（唔影響操控掣） */
 canvas.addEventListener("pointerdown", function (e) {
   if (game.state === "title") return;
   var r = canvas.getBoundingClientRect();
   var x = (e.clientX - r.left) / r.width * VW, y = (e.clientY - r.top) / r.height * VH;
   if (y < 50 && x < 330) ayumoSay(y < 25 ? "hudTime" : "hudNitro", { force: true });
-  else if (y < 50 && x > VW - 260) ayumoSay("score", { force: true });
-  else if (y > VH - 40) ayumoSay("progress", { force: true });
 });
 function selectBike(b) {
   if (b !== "tw200" && b !== "tw225") return;
