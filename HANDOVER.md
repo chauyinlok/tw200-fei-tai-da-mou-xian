@@ -24,3 +24,11 @@
 - 水氹俾油反車、碎石扭氮氣打滑（有 R 例外）、沙最慢石板最快。
 - TW200 泥草沙快少少，TW225 石板平均快；判定面積兩車相同。
 - 歩萌（Ayumo）圖鑑解釋一切；主畫面文字極少。
+
+## Beta 發行與廣告（枝豆創作 / App Store / AdMob）
+- Beta 用 Godot 重構，目標上 Apple App Store；先經 TestFlight 俾 Chris 試玩。
+- 計劃加入 AdMob 廣告收入，使用枝豆創作現有 AdMob 帳戶嘅 App ID / ad unit ID；收入入該帳戶。
+- 授權 Chris 睇報表：AdMob 管理員 Settings → Users → Add user，邀請 Chris 嘅 Google 電郵；建議 custom role，只開 Reports and performance data = View，並限定只存取本遊戲 app；邀請 20 日內接受；接受帳戶唔可已連另一 active AdMob。
+- AdMob 唔會自動拆分同一廣告位收入俾兩人：分成比例、結算周期、稅務責任須事前書面協議，由帳戶持有人結算。
+- App Store Connect 建議邀請 Chris 做 Tester（TestFlight），需要時 App Manager 睇下載/崩潰報告。
+- 唔好分享任何帳戶密碼；所有權限用正式邀請，可隨時撤銷。
