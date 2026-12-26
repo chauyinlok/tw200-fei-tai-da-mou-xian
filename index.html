@@ -265,6 +265,26 @@
   .titleBtns{display:flex;gap:10px;justify-content:center;align-items:stretch;flex-wrap:wrap}
   .titleBtns .ghostbtn{margin-left:0;background:rgba(24,46,30,.9)}
 
+  /* 賽道選擇（首批 10 條，全部開放唔上鎖）：5×2 緊湊格，編號＋名＋呢架車嘅最佳 */
+  .trackPick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
+    max-width:560px;margin:0 auto 7px}
+  .trackCard{appearance:none;min-width:0;cursor:pointer;font:inherit;text-align:center;
+    background:rgba(24,46,30,.88);border:2px solid rgba(244,241,230,.4);color:#d9e8cf;
+    padding:4px 2px 3px;line-height:1.25;touch-action:manipulation}
+  .trackCard b{display:inline;font-size:13px;font-weight:900;letter-spacing:1px;color:#ffe9b0;margin-right:3px}
+  .trackCard span{display:inline;font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden}
+  .trackCard small{display:block;font-size:9.5px;font-weight:700;color:#a9c4a4;white-space:nowrap}
+  .trackCard[aria-pressed="true"]{background:#ffd94d;border-color:#f4f1e6;color:#26331f;
+    box-shadow:3px 3px 0 rgba(20,36,22,.85)}
+  .trackCard[aria-pressed="true"] b{color:#b01e14}
+  .trackCard[aria-pressed="true"] small{color:#5d4a2f}
+  @media (max-width:560px){
+    .trackPick{gap:4px;margin-bottom:5px}
+    .trackCard{padding:3px 1px 2px}
+    .trackCard b{font-size:12.5px}
+    .trackCard span{font-size:9.5px}
+    .trackCard small{font-size:8.5px}
+  }
   /* 玩家名條（封面）：歩萌問名、之後可改名；紀錄用呢個名 */
   .playerBar{display:flex;align-items:center;justify-content:space-between;gap:10px;
     max-width:520px;margin:0 auto 5px;padding:2px 4px 2px 12px;
@@ -343,6 +363,57 @@
     .chip{min-height:22px}
     .playerBar{margin-bottom:4px;font-size:12px}
   }
+
+  /* 首批 10 條加入後封面壓縮：出發掣必須首屏可見 */
+  @media (max-height:980px){
+    #titleScreen .bikePick{max-width:172px}
+    .trackPick{margin-bottom:5px}
+    .trackCard{padding:3px 2px 2px}
+    #titleScreen h1{font-size:24px}
+    .raceKicker{margin-top:18px;padding:2px 12px}
+    .npcRow{margin-top:4px}
+    #titleScreen .npcBubble{min-height:44px;font-size:12.5px;padding:6px 28px 6px 10px}
+    .ayumoPanel{gap:1px;padding:3px 5px;margin-bottom:4px}
+    .chip{min-height:21px}
+    .playerBar{margin-bottom:4px;padding:1px 4px 1px 10px}
+    #startBtn{min-height:42px;margin-top:2px}
+    .titleBtns .ghostbtn{min-height:42px;margin-top:2px}
+  }
+  @media (max-width:560px){
+    #titleScreen .bikePick{max-width:138px;margin:2px auto 4px}
+    .bikeCard{padding:3px 4px 4px}
+    .bikeCard b{font-size:13px}
+    #titleScreen .npcPhoto{width:40px;height:50px}
+    .npcBubble{min-height:42px;font-size:11px;line-height:1.35;padding:5px 26px 5px 9px}
+    .npcTag{font-size:10px;padding:1px 8px}
+    #titleScreen h1{font-size:19px}
+    .trackCard b{font-size:11.5px}
+    .trackCard span{font-size:9px}
+    .trackCard small{font-size:8.5px}
+    .chip{min-height:20px;font-size:11px}
+    .playerBar{font-size:12px}
+    .playerBar button{min-height:24px}
+    #startBtn{font-size:17px;min-height:40px;padding:5px 26px}
+    .titleBtns{gap:6px}
+    .titleBtns .ghostbtn{min-height:40px;padding:5px 12px;font-size:13.5px}
+  }
+  /* 封面狀態：控制器收矮，標題面板攞返高度（出發掣首屏可見） */
+  #app:has(#titleScreen:not(.hidden)){grid-template-rows:minmax(0,1fr) 168px}
+  #app:has(#titleScreen:not(.hidden)) .sysbtn{min-height:26px;font-size:11.5px;padding:2px 3px}
+  #app:has(#titleScreen:not(.hidden)) #deckCenter{gap:3px}
+  #app:has(#titleScreen:not(.hidden)) #nitroPips{padding:1px 0;font-size:10px}
+  #app:has(#titleScreen:not(.hidden)) #pauseBtn,
+  #app:has(#titleScreen:not(.hidden)) #restartBtn{display:none}
+  @media (max-width:560px){
+    .raceKicker{display:none}
+    #titleScreen h1{margin-top:20px}
+    .trackCard{white-space:nowrap;padding:3px 1px 2px;line-height:1.2}
+    .trackCard b{font-size:10.5px;margin-right:2px}
+    .trackCard span{font-size:8.5px}
+    .bikeCard img{height:46px;object-fit:cover}
+    .chip{font-size:10.5px;padding:2px 7px}
+    .chipCat{font-size:10.5px;width:28px}
+  }
 </style>
 </head>
 <body>
@@ -385,7 +456,7 @@
           </g>
           <path d="M268 640 Q310 540 296 470 Q340 540 392 640 Z" fill="#c9a86a" opacity=".5"/>
         </svg>
-        <p class="raceKicker">TRACK 01 · 肥胎山道</p>
+        <p class="raceKicker" id="raceKicker">TRACK 01 · 肥胎山道</p>
         <h1>TW200 肥胎大冒險</h1>
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="npcRow">
@@ -402,6 +473,7 @@
             <b>TW200</b>
           </button>
         </div>
+        <div class="trackPick" id="trackPick" role="group" aria-label="揀賽道：首批十條，全部開放"></div>
         <div class="ayumoPanel" role="group" aria-label="歩萌圖鑑：撳圖示聽解釋">
           <div class="chipGroup"><span class="chipCat">路面</span><div class="chipRow" data-chipset="surface" aria-label="路面"></div></div>
           <div class="chipGroup"><span class="chipCat">路牌</span><div class="chipRow" data-chipset="signs" aria-label="路牌同障礙"></div></div>
@@ -711,15 +783,264 @@ function buildTrack01() {
     id: 1, name: "肥胎山道", finishX: finishX, startX: 160, forks: forks, hooks: hooks,
     surfaces: surfaces, pickups: pickups, rocks: rocks, signs: signs, puddles: puddles,
     loops: loops,                                 // 兩個高台迴環（緩坡上台 + 環底下路）
+    acts: [160, 5050, 11600, 16000, 24300], home: "兩車都啱",
+    desc: "賽道 01「肥胎山道」係原點：熱身、長命斜、高山脊大迴環、長落斜、沙水石陣，乜都有齊。兩架車都跑得，揀邊架睇你鍾意邊種手感❤️",
     times: { A: 78, B: 71, C: 64 }                // 約 90 秒賽道 + T 道具補給（5×+6）
   };
 }
-var TRACKS = [buildTrack01()];   // 之後加賽道 2–50 入呢個陣列即可
+/* ---------------- 首批 10 條賽道：參數化生成器（seeded deterministic） ----------------
+   Segment pool 砌 02–10：同一 seed 永遠生成同一條賽道（hash 驗證）。
+   設計鐵律（同 01 一致，物理唔郁）：
+   - 45° 陡面只用泥路/高台面，沙地碎石只放平地（陡面抓地唔夠會卡關）
+   - 跳台落地帶係平坦泥/石板/草/木，唔放沙、碎石、石頭、水氹
+   - LOOP 高台入口緩坡連通 + 環底下路救車；勾台只出現喺 09–10（高階）
+   - 石頭/水氹離跳台唇、環入口、勾台、分岔至少 400px
+   每條約 75–100 秒；路面比例決定邊架車主場（石板 TW225、泥草沙 TW200）。 */
+function mulberry32(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function trackHash(t) {   // FNV-1a：幾何指紋，deterministic 驗證用
+  var s = JSON.stringify([t.surfaces, t.loops, t.hooks, t.forks, t.rocks, t.puddles, t.finishX]);
+  var h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+}
+function buildGeneratedTrack(spec) {
+  var rng = mulberry32(spec.seed);
+  var surfaces = [], pickups = [], rocks = [], signs = [], puddles = [];
+  var loops = [], forks = [], hooks = [], lips = [], landings = [], botUpper = [];
+  var x = -300, y = 430, lastItemX = -9999;
+  function jit(len) { return Math.round(len * (0.92 + rng() * 0.16) / 10) * 10; }
+  function seg(x1, y1, x2, y2, type) { surfaces.push({ x1: x1, y1: y1, x2: x2, y2: y2, type: type }); }
+  function flat(len, type) { len = jit(len); seg(x, y, x + len, y, type); x += len; }
+  function pk(px, py, kind) { pickups.push({ x: Math.round(px), y: Math.round(py), kind: kind, taken: false }); }
+  function sign(px, text) { signs.push({ x: Math.round(px), text: text }); }
+  function hill(len, h, type) {
+    len = jit(len);
+    seg(x, y, x + len * 0.38, y - h, type);
+    seg(x + len * 0.38, y - h, x + len * 0.62, y - h, type);
+    seg(x + len * 0.62, y - h, x + len, y, type);
+    x += len;
+  }
+  function jump(type, landType, h) {
+    h = h || 90;
+    flat(460, type);
+    var lipX = x + h;
+    seg(x, y, lipX, y - h, type);                    // 45° 跳台面
+    seg(lipX, y - h, lipX + 170, y, landType);       // 落斜面
+    lips.push(lipX); landings.push([lipX + 240, lipX + 780]);
+    sign(x - 320, "45°跳台");
+    x = lipX + 170;
+    flat(880, landType);                             // 落地帶：平坦安全面
+  }
+  function terraceUp(steps, flatType, flatLen) {
+    for (var i = 0; i < steps; i++) {
+      seg(x, y, x + 72, y - 72, "dirt"); x += 72; y -= 72;   // 45° 陡面（泥）
+      flat(flatLen, flatType);
+    }
+  }
+  function terraceDown(steps, flatType, flatLen) {
+    for (var i = 0; i < steps; i++) {
+      seg(x, y, x + 72, y + 72, "dirt"); x += 72; y += 72;
+      flat(flatLen, flatType);
+    }
+  }
+  function loopDeck(r) {   // 高台迴環：緩坡上台 + 環底下路（y 必須 430）
+    var sx = x, gy = 430 - LOOP_LIFT, cx = sx + 900;
+    seg(sx, 430, sx + 1700, 430, "dirt");                       // 環底下路
+    seg(sx, 430, sx + 720, gy, "deck");                        // 緩坡上台
+    seg(sx + 720, gy, sx + 1080, gy, "deck");                  // 台面（環底）
+    seg(sx + 1080, gy, sx + 1700, 430, "deck");                // 落斜橋出
+    loops.push({ cx: cx, groundY: gy, baseY: 430, r: r || 168, kind: "ground", respawnX: sx - 350 });
+    forks.push({ x0: sx + 60, x1: sx + 620, lowerY: 430, label: "HI 上層 LOOP" });
+    sign(sx + 60, "HI LOOP ↑");
+    pk(sx + 520, 430 - LOOP_LIFT * 520 / 720 - 42, "N");       // 緩坡補氮氣
+    pk(cx + 88, gy - (r || 168) - 88, "T");                    // 環內右上 T
+    x = sx + 1700;
+  }
+  function woodFork(len, lowerType, hazard) {   // 起頭入木台上路，下路有危害
+    var sx = x; len = jit(len);
+    seg(sx, 430, sx + len, 430, lowerType);
+    seg(sx, 430, sx + 520, 332, "wood");
+    seg(sx + 520, 332, sx + len - 420, 332, "wood");
+    seg(sx + len - 420, 332, sx + len, 430, "wood");
+    forks.push({ x0: sx + 80, x1: sx + 760, lowerY: 430, label: "HI 木台上路" });
+    botUpper.push(forks.length - 1);
+    sign(sx + 40, "HI 木台 ↑");
+    pk(sx + len * 0.55, 332 - 42, "N");
+    if (hazard === "puddle") { puddles.push({ x: sx + len * 0.55, w: 100 }); sign(sx + len * 0.55 - 320, "⚠ 水氹"); }
+    if (hazard === "sand") seg(sx + 700, 430, sx + len - 500, 430, "sand");
+    if (hazard === "rock") { rocks.push({ x: sx + len * 0.55, w: 42, h: 20 }); sign(sx + len * 0.55 - 320, "石頭"); }
+    x = sx + len;
+  }
+  function hookSeg() {   // 勾台（09–10 先有）：木台尾後傾入弧，向後飛上高台
+    var sx = x, cx = sx + 1200;
+    seg(sx, 430, sx + 2400, 430, "dirt");                      // 下路主線
+    seg(sx, 430, sx + 520, 332, "wood");                       // 木台緩坡
+    seg(sx + 520, 332, sx + 1450, 332, "wood");                // 木台面（勾台底）
+    seg(sx + 1450, 332, sx + 1850, 430, "wood");               // 木台落斜（唔入勾台直行）
+    seg(cx - 520, 140, cx + 600, 140, "wood");                 // 後方高台
+    seg(cx + 600, 140, cx + 1000, 330, "wood");                // 高台落斜出返主線
+    hooks.push({ cx: cx, baseY: 332, r: 135, lipPhi: -0.61,
+                 deckY: 140, deckX1: cx - 520, deckX2: cx + 600, respawnX: sx + 850 });
+    sign(sx + 620, "勾台 ↩");
+    pk(cx - 350, 98, "N");
+    x = sx + 2400;
+  }
+  function hazardRun(len, type, kind, count) {
+    var sx = x; flat(len, type);
+    for (var i = 0; i < count; i++) {
+      var hx = sx + (x - sx) * (i + 1) / (count + 1);
+      if (kind === "puddle") { puddles.push({ x: Math.round(hx), w: 96 }); sign(hx - 330, "⚠ 水氹"); }
+      else { rocks.push({ x: Math.round(hx), w: 42, h: 20 }); sign(hx - 330, "石頭"); }
+    }
+  }
+  function item(kind) { pk(x - 220, y - 42, kind); lastItemX = x - 220; }   // 放喺入段前嘅平路，保證拾到
+  var POOL = {
+    flat: function (p) { flat(p[0], p[1]); },
+    hill: function (p) { hill(p[0], p[1], p[2]); },
+    jump: function (p) { jump(p[0], p[1], p[2]); },
+    up: function (p) { terraceUp(p[0], p[1], p[2]); },
+    down: function (p) { terraceDown(p[0], p[1], p[2]); },
+    loop: function (p) { loopDeck(p[0]); },
+    fork: function (p) { woodFork(p[0], p[1], p[2]); },
+    hook: function () { hookSeg(); },
+    puddles: function (p) { hazardRun(p[0], p[1], "puddle", p[2]); },
+    rocks: function (p) { hazardRun(p[0], p[1], "rock", p[2]); },
+    item: function (p) { item(p[0]); }
+  };
+  flat(900, spec.startType || "slab");               // 起步（-300 → 600）
+  sign(420, spec.name + " →");
+  spec.segments.forEach(function (s) {
+    POOL[s[0]](s.slice(1));
+    // 補給節奏：每約 4200px 一件 T/N，唔放喺危害/落地帶上面
+    if (x - lastItemX > 4200 && y === 430) {
+      var ix = x - 300, clear = true;
+      puddles.concat(rocks).forEach(function (o) { if (Math.abs(o.x - ix) < 300) clear = false; });
+      landings.forEach(function (L) { if (ix > L[0] - 100 && ix < L[1]) clear = false; });
+      if (clear) { pk(ix, y - 42, (pickups.length % 2) ? "N" : "T"); lastItemX = ix; }
+    }
+  });
+  // 填充至目標長度：主題 filler 循環（deterministic），保證 75–100 秒節奏
+  var fi = 0;
+  while (x < spec.target) {
+    if (y < 430) terraceDown(Math.round((430 - y) / 72), spec.fillerType, 620);
+    else if (y > 430) terraceUp(Math.round((y - 430) / 72), spec.fillerType, 620);
+    var f = spec.filler[fi % spec.filler.length]; fi++;
+    POOL[f[0]](f.slice(1));
+  }
+  if (y !== 430) {   // 終點前返地面層
+    if (y < 430) terraceDown(Math.round((430 - y) / 72), "dirt", 620);
+    else terraceUp(Math.round((y - 430) / 72), "dirt", 620);
+  }
+  flat(1500, "slab");
+  var finishX = x - 650;
+  sign(finishX - 500, "終點 →");
+  var acts = [160, finishX * 0.25, finishX * 0.5, finishX * 0.75, finishX * 0.92]
+    .map(function (v) { return Math.round(v); });
+  return {
+    id: spec.id, name: spec.name, finishX: finishX, startX: 160,
+    surfaces: surfaces, pickups: pickups, rocks: rocks, signs: signs, puddles: puddles,
+    loops: loops, forks: forks, hooks: hooks, acts: acts,
+    home: spec.home, desc: spec.desc, times: spec.times,
+    meta: { lips: lips, landings: landings, botUpper: botUpper, seed: spec.seed }
+  };
+}
+/* 主題規格（Gemini 命名/節奏）：02 石板疾風 TW225 主場、03 林蔭泥草 TW200 主場、
+   04 沙丘梯田、05 碎石水氹陣、06 高台迴環、07 梯田登山、08 翹頭上層、
+   09 勾台秘境（勾台登場）、10 大會預演（全機關混合）。 */
+var TRACK_SPECS = [
+  { id: 2, name: "石板疾風道", seed: 202, target: 33200, home: "TW225 主場",
+    desc: "賽道 02「石板疾風道」全程石板直路加跳台，速度感拉滿。TW225 喺石板快啲，呢條係佢主場；TW200 要靠氮氣同跳台翻騰追返❤️",
+    times: { A: 82, B: 77, C: 72 }, startType: "slab", fillerType: "slab",
+    segments: [["flat",2600,"slab"],["jump","slab","slab"],["item","S"],["flat",2400,"slab"],
+      ["hill",2200,70,"slab"],["jump","slab","slab",110],["loop",168],["flat",2200,"slab"],
+      ["rocks",2000,"slab",2],["jump","slab","slab"],["item","S"],["flat",2600,"slab"],
+      ["puddles",1800,"slab",1],["hill",2000,80,"slab"],["jump","slab","slab",110]],
+    filler: [["flat",2200,"slab"],["jump","slab","slab"],["hill",2000,70,"slab"]] },
+  { id: 3, name: "林蔭泥草道", seed: 303, target: 31500, home: "TW200 主場",
+    desc: "賽道 03「林蔭泥草道」喺樹林入面穿泥路草地，長彎長直路。TW200 隻肥胎喺泥草快少少，呢條係佢主場，TW225 要喺跳台同氮氣位追❤️",
+    times: { A: 82, B: 77, C: 72 }, startType: "dirt", fillerType: "dirt",
+    segments: [["flat",2800,"dirt"],["hill",2400,80,"grass"],["flat",2600,"grass"],
+      ["jump","dirt","grass"],["flat",2800,"dirt"],["rocks",2200,"dirt",2],
+      ["hill",2200,90,"dirt"],["flat",2600,"grass"],["item","S"],["flat",2400,"dirt"],
+      ["puddles",2000,"grass",2],["jump","grass","dirt"],["flat",2800,"dirt"]],
+    filler: [["flat",2400,"grass"],["hill",2200,80,"dirt"],["flat",2400,"dirt"]] },
+  { id: 4, name: "沙丘梯田道", seed: 404, target: 27800, home: "TW200 主場",
+    desc: "賽道 04「沙丘梯田道」一級級沙地梯田爬上爬落，沙地最慢，翹頭同 R 抓地救速。TW200 喺沙地快少少，唔好喺沙面死俾油❤️",
+    times: { A: 88, B: 83, C: 78 }, startType: "dirt", fillerType: "sand",
+    segments: [["flat",1300,"dirt"],["item","R"],["up",3,"sand",1050],["flat",2600,"sand"],
+      ["down",3,"sand",900],["jump","dirt","dirt"],["up",2,"sand",1100],["flat",2600,"sand"],
+      ["item","R"],["down",2,"sand",900],["flat",2400,"sand"],["rocks",1500,"dirt",2],
+      ["up",3,"sand",950],["down",3,"sand",950]],
+    filler: [["flat",2000,"sand"],["hill",2000,60,"dirt"]] },
+  { id: 5, name: "碎石水氹陣", seed: 505, target: 29800, home: "兩車接近",
+    desc: "賽道 05「碎石水氹陣」碎石同水氹輪住嚟：碎石唔好扭氮氣（有 R 先得），水氹收油滑過。兩架車碎石同速，睇邊個手定❤️",
+    times: { A: 84, B: 79, C: 74 }, startType: "dirt", fillerType: "gravel",
+    segments: [["flat",1600,"dirt"],["item","R"],["flat",2400,"gravel"],["puddles",2200,"dirt",2],
+      ["rocks",2000,"gravel",2],["jump","dirt","dirt"],["item","R"],["flat",2600,"gravel"],
+      ["puddles",2400,"grass",2],["hill",2000,70,"gravel"],["flat",2000,"dirt"],
+      ["item","R"],["flat",2400,"gravel"],["puddles",2000,"dirt",2]],
+    filler: [["flat",2200,"gravel"],["puddles",2000,"dirt",1]] },
+  { id: 6, name: "高台迴環道", seed: 606, target: 32200, home: "TW225 主場",
+    desc: "賽道 06「高台迴環道」三個高台大迴環，起頭上台、夠速入環、環上唔好放油。台面快，TW225 佔少少便宜；甩環有下路救車❤️",
+    times: { A: 84, B: 79, C: 74 }, startType: "slab", fillerType: "dirt",
+    segments: [["flat",1800,"slab"],["loop",168],["flat",2000,"dirt"],["jump","dirt","dirt"],
+      ["loop",150],["hill",2000,80,"grass"],["flat",2000,"slab"],["loop",185],
+      ["jump","slab","dirt",110],["flat",2200,"dirt"],["rocks",1800,"dirt",2]],
+    filler: [["flat",2200,"dirt"],["hill",2000,70,"grass"]] },
+  { id: 7, name: "梯田登山道", seed: 707, target: 30800, home: "TW225 微佔優",
+    desc: "賽道 07「梯田登山道」45° 陡面一級級上山再落山：上斜後傾翹頭壓尾轆先有抓地，落斜前傾壓頭。陡面加速 TW225 微佔優，唔好喺陡面停低❤️",
+    times: { A: 94, B: 89, C: 84 }, startType: "dirt", fillerType: "grass",
+    segments: [["flat",1400,"dirt"],["up",4,"grass",920],["flat",2000,"grass"],
+      ["up",2,"grass",900],["down",3,"grass",820],["jump","dirt","grass"],
+      ["up",3,"grass",920],["down",6,"grass",760],["flat",1800,"grass"],
+      ["rocks",1800,"grass",2],["hill",2200,90,"dirt"]],
+    filler: [["flat",2200,"grass"],["hill",2000,80,"dirt"]] },
+  { id: 8, name: "翹頭上層道", seed: 808, target: 31500, home: "TW225 主場",
+    desc: "賽道 08「翹頭上層道」一路有 HI 木台上路：分岔區起頭切上去避開下路沙地水氹，唔起頭就直行下路慢慢捱。木台 TW225 快啲❤️",
+    times: { A: 84, B: 79, C: 74 }, startType: "dirt", fillerType: "dirt",
+    segments: [["flat",1600,"dirt"],["fork",2600,"dirt","sand"],["flat",1600,"grass"],
+      ["fork",2600,"dirt","puddle"],["jump","dirt","dirt"],["fork",2800,"grass","rock"],
+      ["flat",1800,"slab"],["fork",2600,"dirt","sand"],["hill",2000,80,"dirt"],
+      ["fork",2600,"dirt","puddle"]],
+    filler: [["flat",2200,"dirt"],["jump","dirt","grass"]] },
+  { id: 9, name: "勾台秘境道", seed: 909, target: 31200, home: "高階挑戰",
+    desc: "賽道 09「勾台秘境道」高階：木台尾後傾入勾台，向後飛上高台再衝落嚟。唔入勾台直行都得，但入到有獎勵氮氣同分❤️",
+    times: { A: 86, B: 81, C: 76 }, startType: "dirt", fillerType: "grass",
+    segments: [["flat",1800,"dirt"],["jump","dirt","grass",110],["hill",2200,90,"grass"],
+      ["loop",168],["flat",1800,"dirt"],["hook"],["flat",2000,"grass"],
+      ["rocks",2000,"dirt",2],["jump","grass","dirt"],["up",2,"grass",800],["down",2,"grass",700]],
+    filler: [["flat",2200,"grass"],["hill",2000,80,"dirt"]] },
+  { id: 10, name: "大會預演道", seed: 1010, target: 33200, home: "大會預演",
+    desc: "賽道 10「大會預演道」係 50 條大會模式嘅預演：石板、泥草、沙地、碎石、迴環、上層、勾台全部混合。邊架車贏睇你點揀路線❤️",
+    times: { A: 92, B: 87, C: 82 }, startType: "slab", fillerType: "dirt",
+    segments: [["flat",2000,"slab"],["jump","slab","dirt",110],["flat",2200,"grass"],
+      ["loop",168],["item","R"],["flat",2000,"gravel"],["fork",2600,"dirt","sand"],
+      ["up",2,"sand",900],["down",2,"grass",700],["puddles",2000,"dirt",2],
+      ["hook"],["flat",2000,"slab"],["item","S"],["jump","slab","slab"]],
+    filler: [["flat",2200,"dirt"],["hill",2000,80,"grass"]] }
+];
+var TRACKS = [buildTrack01()].concat(TRACK_SPECS.map(buildGeneratedTrack));
 
 /* ---------------- 存檔（只存最佳時間/難度/靜音，讀取驗證） ---------------- */
 var SAVE_KEY = "tw200-fat-tire-v2";
 var save = { best: {}, difficulty: "A", muted: false, vibrate: true, bike: "tw200",
-             playerName: "", records: [] };
+             playerName: "", records: [], trackId: 1 };
+/* 最佳時間分賽道×車×難度：key = "賽道:車:難度"（舊版得難度，遷移去賽道 01） */
+function bestKey(trackId, bike, diff) {
+  return trackId + ":" + bike + ":" + diff;
+}
+function bestFor(trackId, bike, diff) {
+  var v = save.best[bestKey(trackId, bike, diff)];
+  return (typeof v === "number" && isFinite(v)) ? v : null;
+}
 /* 車款參數表（data-driven）：加新車只需喺 BIKES 加一項（未填嘅參數用 BIKE_DEFAULTS），
    再喺封面加一張 data-bike="<id>" 車卡；揀車、圖鑑 chip、排行榜篩選、紀錄車名全部自動跟。
    acc=加速倍率 landTol=落地角度容錯(rad) nitroStart=開局氮氣 rider=車手造型
@@ -810,10 +1131,15 @@ try {
     if (Array.isArray(raw.records)) {
       save.records = sortRecords(raw.records.map(validRecord).filter(Boolean)).slice(0, 50);
     }
+    if (typeof raw.trackId === "number" && raw.trackId >= 1 && raw.trackId <= TRACKS.length)
+      save.trackId = Math.round(raw.trackId);
     if (raw.best && typeof raw.best === "object") {
-      ["A","B","C"].forEach(function (d) {
-        var v = raw.best[d];
-        if (typeof v === "number" && isFinite(v) && v > 5 && v < 600) save.best[d] = v;
+      Object.keys(raw.best).forEach(function (k) {
+        var v = raw.best[k];
+        if (!(typeof v === "number" && isFinite(v) && v > 5 && v < 600)) return;
+        if (/^\d+:[a-z0-9_-]+:[ABC]$/.test(k)) save.best[k] = v;
+        else if (["A","B","C"].indexOf(k) >= 0)   // 舊版最佳（未分賽道/車）→ 賽道 01 + 當時架車
+          save.best[bestKey(1, save.bike, k)] = v;
       });
     }
   }
@@ -1035,7 +1361,7 @@ function duckMusic() {   // 音效響嗰陣 BGM 自動收細，唔搶耳
   audio.musicBus.gain.setTargetAtTime(0.42, t + 0.16, 0.18);
 }
 function blip(freq, dur, type, vol, slideTo) {
-  if (!audio || save.muted) return;
+  if (!audio || save.muted || solverMode) return;
   duckMusic();
   var ac = audio.ctx, t = ac.currentTime;
   var o = ac.createOscillator(), g = ac.createGain();
@@ -1046,7 +1372,7 @@ function blip(freq, dur, type, vol, slideTo) {
   o.connect(g); g.connect(audio.master); o.start(t); o.stop(t + dur + 0.02);
 }
 function noiseBurst(dur, vol, freq) {
-  if (!audio || save.muted) return;
+  if (!audio || save.muted || solverMode) return;
   duckMusic();
   var ac = audio.ctx, n = Math.floor(ac.sampleRate * dur);
   var buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
@@ -1064,7 +1390,7 @@ function toneSeq(notes, type, vol) {   // [[freq, delaySec, durSec], ...] 小旋
   });
 }
 function whoosh(dur, vol) {   // 氮氣/翻騰風聲：帶通濾波掃頻
-  if (!audio || save.muted) return;
+  if (!audio || save.muted || solverMode) return;
   duckMusic();
   var ac = audio.ctx, t = ac.currentTime, n = Math.floor(ac.sampleRate * dur);
   var buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
@@ -1143,7 +1469,8 @@ function startMusic() {
 document.addEventListener("pointerdown", function () { ensureAudio(); }, { passive: true });
 
 /* ---------------- 遊戲狀態 ---------------- */
-var track = TRACKS[0];
+var solverMode = false;   // solver bot 驗證中：唔寫紀錄、唔震動、唔出聲
+var track = TRACKS[Math.min(TRACKS.length, Math.max(1, save.trackId || 1)) - 1];
 var game = null;
 function freshGame() {
   // 深拷貝道具狀態，唔污染賽道定義
@@ -1223,7 +1550,7 @@ function rockLiftAt(x) {
   return { lift: Math.max(rearH, frontH), pitch: Math.atan2(rearH - frontH, 54) * 0.8 };
 }
 function buzz(pattern) {
-  if (!save.vibrate) return;                 // 震動獨立開關（設定入面調，唔跟靜音）
+  if (!save.vibrate || solverMode) return;                 // 震動獨立開關（設定入面調，唔跟靜音）
   try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
 }
 function safeRespawnBefore(x, refContactY) {
@@ -1299,7 +1626,7 @@ function goHome() {
   $("nameScreen").classList.add("hidden");
   $("leaderboardScreen").classList.add("hidden");
   titleScreen.classList.remove("hidden");
-  ayumoReset(); syncBikeUI(); syncDiffUI(); syncPlayerUI(); updateBestLabel();
+  ayumoReset(); syncBikeUI(); syncDiffUI(); syncTrackUI(); syncPlayerUI(); updateBestLabel();
   lastNitroShown = -1; syncNitroUI();
 }
 function togglePause() {
@@ -2268,15 +2595,16 @@ function endRace(finished) {
   clearInputs();
   if (audio) audio.engGain.gain.value = 0;
   var isBest = false;
-  if (finished && !g.recordSaved) {
+  if (finished && !g.recordSaved && !solverMode) {   // solver 驗證唔寫紀錄/最佳
     g.recordSaved = true;
     saveRecord({ player_name: playerName(), bike: g.bike || save.bike, track: track.id,
                  time_ms: Math.round(g.elapsed * 1000), score: g.score,
                  created_at: new Date().toISOString() });
   }
-  if (finished) {
-    var prev = save.best[save.difficulty];
-    if (!prev || g.elapsed < prev) { save.best[save.difficulty] = g.elapsed; persist(); isBest = true; }
+  if (finished && !solverMode) {
+    var bk = bestKey(track.id, g.bike || save.bike, save.difficulty);
+    var prev = save.best[bk];
+    if (!prev || g.elapsed < prev) { save.best[bk] = g.elapsed; persist(); isBest = true; }
     for (var i = 0; i < 42; i++) {
       g.particles.push({ x: g.x + (Math.random() - 0.5) * 160, y: g.y - 70 - Math.random() * 40,
         vx: (Math.random() - 0.5) * 90, vy: -Math.random() * 60, life: 1.6,
@@ -2288,19 +2616,23 @@ function endRace(finished) {
   }
   $("endTitle").textContent = finished ? "🏁 衝線！" : "⏰ 時間到！";
   $("endSub").textContent = finished
-    ? (isBest ? "歩萌：新紀錄！肥胎果然靠得住❤️" : "歩萌：完成賽道 01 · 肥胎山道❤️")
+    ? (isBest ? "歩萌：新紀錄！肥胎果然靠得住❤️"
+              : "歩萌：完成賽道 " + (track.id < 10 ? "0" : "") + track.id + " · " + track.name + "❤️")
     : "歩萌：TIME 用晒 — 拾 T 補時間，氮氣留返上路線同大跳。";
   $("statTime").textContent = finished ? fmtTime(g.elapsed) : fmtTime(g.elapsed);
   $("statScore").textContent = String(g.score);
   $("statFlips").textContent = String(g.flips);
   $("statCrashes").textContent = String(g.crashes);
-  $("statBest").textContent = fmtTime(save.best[save.difficulty]);
+  $("statBest").textContent = fmtTime(bestFor(track.id, g.bike || save.bike, save.difficulty));
   setTimeout(function () { endScreen.classList.remove("hidden"); }, finished ? 650 : 350);
   updateBestLabel();
 }
 function updateBestLabel() {
-  var b = save.best[save.difficulty];
+  var b = bestFor(track.id, save.bike, save.difficulty);
   $("bestLabel").textContent = b ? "最佳 " + fmtTime(b) : "最佳 —";
+  $("bestLabel").setAttribute("aria-label",
+    "賽道 " + track.id + " " + bikeSpec(save.bike).name + " 難度 " + save.difficulty +
+    " 最佳時間" + (b ? " " + fmtTime(b) : "未有") + "，撳嚟聽歩萌講");
 }
 
 /* ---------------- 繪圖（像素風） ---------------- */
@@ -3118,7 +3450,7 @@ function drawHUD(now) {
   rect(pbX, pbY + 8, pbW, 7, "#2a2f4a");
   var prog = Math.max(0, Math.min(1, g.x / track.finishX));
   rect(pbX, pbY + 8, pbW * prog, 7, "#ffd94d");
-  var actX = [160, 5050, 11600, 16000, 24300];   // ACT1–5 起點（插入路段後座標）
+  var actX = track.acts || [160, track.finishX * 0.25, track.finishX * 0.5, track.finishX * 0.75, track.finishX * 0.92];
   ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
   for (var ai = 0; ai < actX.length; ai++) {
     var ax = pbX + pbW * Math.min(1, actX[ai] / track.finishX);
@@ -3160,7 +3492,7 @@ function drawHUD(now) {
     ctx.font = "bold 16px monospace";
     rect(VW / 2 - 150, 184, 300, 26, "rgba(10,20,14,.85)");
     ctx.fillStyle = "#fff";
-    ctx.fillText("賽道 01 · 肥胎山道 · 難度 " + save.difficulty, VW / 2, 202);
+    ctx.fillText("賽道 " + (track.id < 10 ? "0" : "") + track.id + " · " + track.name + " · 難度 " + save.difficulty, VW / 2, 202);
   }
 }
 
@@ -3238,9 +3570,10 @@ function frame(ts) {
    撳 × 就返去打招呼。比賽中撳圖例／HUD，解釋出喺左上小對話框。 */
 function ayumoGreeting() {
   var n = cleanPlayerName(save.playerName);
-  if (!n) return "歡迎嚟到肥胎山道！出發之前話我知你叫咩名啦，撳「出發」我會問你；唔明嘅撳下面啲圖示❤️";
-  if (n === "訪客") return "歡迎嚟到肥胎山道！揀好車就出發；想用自己個名上榜，撳下面「改名」就得❤️";
-  return "歡迎返嚟，" + n + "！揀好車就出發；唔明嘅撳下面啲圖示，我逐樣講你聽❤️";
+  var where = "賽道 " + trackPad2(track.id) + "「" + track.name + "」";
+  if (!n) return "歡迎嚟到" + where + "！撳「出發」我會問你個名；撳賽道格換賽道❤️";
+  if (n === "訪客") return "歡迎嚟到" + where + "！揀好車同賽道就出發❤️";
+  return "歡迎返嚟，" + n + "！" + where + "等緊你，揀好車就出發❤️";
 }
 var AYUMO = {
   slab:   { label: "石板", sw: "linear-gradient(180deg,#aebfd0 0 4px,#5d6b7a 4px)", text: "石板路最快，TW225 喺石板再快啲。放心俾油衝就得❤️" },
@@ -3265,7 +3598,7 @@ var AYUMO = {
   difficulty:{ label: "難度", glyph: "A·B·C", text: "難度 A／B／C 主要改可用時間：A 最鬆、B 中等、C 最緊。最佳時間分開計。" },
   hudTime:{ label: "TIME", glyph: "◷", text: "TIME 係剩餘時間，跌車嗰陣都照扣㗎。拾 T 可以補 6 秒。" },
   hudNitro:{ label: "NITRO", glyph: "●", text: "NITRO 格仔即係你有幾多罐氮氣。手把向下拉用一罐，架車即刻加速。" },
-  best:   { label: "最佳", glyph: "♛", text: "最佳時間按難度分開存喺呢部機，破到紀錄我會話你知❤️" },
+  best:   { label: "最佳", glyph: "♛", text: "最佳時間分賽道、車同難度存喺呢部機，賽道格下面就睇到。破到紀錄我會話你知❤️" },
   player: { label: "玩家", glyph: "✎", text: "出發前我會問你個名，排行榜用嗰個名。封面下面撳「改名」隨時改得，唔想寫可以用訪客。" },
   records:{ label: "紀錄", glyph: "🏆", text: "設定掣右邊嗰個🏆就係排行榜：唔同玩家嘅名、架車、賽道、時間同分數，最高分排最前，仲可以按車同賽道篩選。" },
   home:   { label: "主介面", glyph: "🏠", text: "入咗賽道想返封面揀過車：撳控制器中間「🏠 主介面」兩次就返到嚟；暫停同衝線畫面都有呢個掣，撳一次就得。" },
@@ -3345,15 +3678,49 @@ canvas.addEventListener("pointerdown", function (e) {
 });
 function selectBike(b) {
   if (!BIKES[b]) return;
-  save.bike = b; persist(); syncBikeUI();
+  save.bike = b; persist(); syncBikeUI(); syncTrackUI(); updateBestLabel();
   if (game.state === "title") { game = freshGame(); lastNitroShown = -1; syncNitroUI(); }
+}
+/* 賽道選擇（首批 10 條全部開放）：格仔顯示編號、名、揀中架車+難度嘅最佳；
+   撳格揀道，歩萌即刻喺對話框介紹呢條賽道。 */
+function trackPad2(id) { return (id < 10 ? "0" : "") + id; }
+function syncTrackUI() {
+  var box = $("trackPick"); if (!box) return;
+  box.textContent = "";
+  TRACKS.forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "trackCard";
+    b.setAttribute("data-track", String(t.id));
+    b.setAttribute("aria-pressed", t.id === track.id ? "true" : "false");
+    var best = bestFor(t.id, save.bike, save.difficulty);
+    b.setAttribute("aria-label", "賽道 " + trackPad2(t.id) + " " + t.name + "，" + t.home +
+      (best ? "，最佳 " + fmtTime(best) : "，未有最佳時間"));
+    var num = document.createElement("b"); num.textContent = trackPad2(t.id);
+    var nm = document.createElement("span"); nm.textContent = t.name;
+    var bs = document.createElement("small");
+    bs.textContent = best ? "♛ " + fmtTime(best) : "♛ —";
+    b.appendChild(num); b.appendChild(nm); b.appendChild(bs);
+    b.addEventListener("click", function () { selectTrack(t.id); });
+    box.appendChild(b);
+  });
+  $("raceKicker").textContent = "TRACK " + trackPad2(track.id) + " · " + track.name;
+  $("trackLabel").textContent = "TRACK " + trackPad2(track.id) + " · " + track.name;
+}
+function selectTrack(id) {
+  var t = TRACKS[id - 1]; if (!t) return;
+  track = t; save.trackId = id; persist();
+  syncTrackUI(); updateBestLabel();
+  if (game.state === "title") { game = freshGame(); lastNitroShown = -1; syncNitroUI(); }
+  ayumoSel = "track" + id; ayumoSyncChips();
+  if (window.TW200_GAME) window.TW200_GAME.track = track;
+  $("ayumoText").textContent = t.desc;
 }
 
 /* ---------------- UI 綁定 ---------------- */
 document.querySelectorAll("[data-diff]").forEach(function (btn) {
   btn.addEventListener("click", function () {
     save.difficulty = btn.getAttribute("data-diff");
-    persist(); syncDiffUI(); updateBestLabel();
+    persist(); syncDiffUI(); syncTrackUI(); updateBestLabel();
     if (game.state === "title") { game = freshGame(); }
     ayumoSay("difficulty", { force: true });
   });
@@ -3488,6 +3855,7 @@ function renderLeaderboard(rows, notice) {
     score.textContent = String(r.score) + " 分";
     var meta = document.createElement("span"); meta.className = "lbMeta";
     meta.textContent = (BIKES[r.bike] ? BIKES[r.bike].name : r.bike.toUpperCase()) + " · 賽道 " + (r.track < 10 ? "0" : "") + r.track +
+      (TRACKS[r.track - 1] ? " " + TRACKS[r.track - 1].name : "") +
       " · " + fmtTime(r.time_ms / 1000) + " · " + fmtDate(r.created_at);
     row.appendChild(rank); row.appendChild(name); row.appendChild(score); row.appendChild(meta);
     box.appendChild(row);
@@ -3597,8 +3965,9 @@ $("clearDataBtn").addEventListener("click", function () {
   if (clearArmTimer) { clearTimeout(clearArmTimer); clearArmTimer = null; }
   try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
   save = { best: {}, difficulty: "A", muted: false, vibrate: true, bike: "tw200",
-           playerName: "", records: [] };
-  syncDiffUI(); syncMuteUI(); syncBikeUI(); syncSettingsUI(); syncPlayerUI(); updateBestLabel();
+           playerName: "", records: [], trackId: 1 };
+  track = TRACKS[0];
+  syncDiffUI(); syncMuteUI(); syncBikeUI(); syncTrackUI(); syncSettingsUI(); syncPlayerUI(); updateBestLabel();
   if (game.state === "title") ayumoReset();
   if (audio) audio.master.gain.value = 0.5;
   if (game.state === "title") { game = freshGame(); lastNitroShown = -1; syncNitroUI(); }
@@ -3642,13 +4011,224 @@ document.querySelectorAll("[data-bike]").forEach(function (btn) {
     ayumoSay(btn.getAttribute("data-bike"), { force: true });
   });
 });
-syncDiffUI(); syncMuteUI(); syncBikeUI(); syncSettingsUI(); syncPlayerUI(); updateBestLabel();
+syncDiffUI(); syncMuteUI(); syncBikeUI(); syncTrackUI(); syncSettingsUI(); syncPlayerUI(); updateBestLabel();
 if (game.state === "title") ayumoReset();
 requestAnimationFrame(frame);
+
+/* ---------------- Solver bot + 幾何驗證（10 條賽道驗證閘） ----------------
+   Bot 用同玩家一樣嘅輸入（油門/後傾/前傾/氮氣）跑真物理，唔改參數：
+   水氹收油、陡面脈衝翹頭、石頭翹頭彈、HI 起頭入上層、勾台後傾入弧、
+   空中前傾轉正、直路/入環前扭氮氣（碎石/水氹/跳台前唔扭）。
+   閘門：兩架車 × 10 條全部衝線、零跌車、75–100 秒級、TIME 內完成、
+   幾何 asserts 全過、seed 重建 hash 一致。solverMode 唔寫任何紀錄。 */
+function lipsFor(t) {
+  if (t.meta && t.meta.lips) return t.meta.lips;
+  var lips = [];
+  t.surfaces.forEach(function (a) {
+    var sa = Math.atan2(a.y2 - a.y1, a.x2 - a.x1);
+    t.surfaces.forEach(function (b) {
+      if (b.x1 === a.x2 && b.y1 === a.y2 &&
+          Math.atan2(b.y2 - b.y1, b.x2 - b.x1) - sa > 0.62) lips.push(a.x2);
+    });
+  });
+  return lips;
+}
+function validateGeometry(t) {
+  var prevTrack = track; track = t;
+  var fails = [], TYPES = ["slab","dirt","grass","gravel","sand","wood","deck"];
+  t.surfaces.forEach(function (s, i) {
+    if (!(s.x2 > s.x1) || !isFinite(s.y1 + s.y2)) fails.push("surface#" + i + " 座標壞");
+    if (TYPES.indexOf(s.type) < 0) fails.push("surface#" + i + " 未知路面 " + s.type);
+  });
+  for (var x = 0; x < t.finishX; x += 40) {   // 主線全程有路，冇死坑
+    var covered = t.surfaces.some(function (s) { return x >= s.x1 && x <= s.x2; });
+    if (!covered) { fails.push("x=" + x + " 無路面覆蓋"); break; }
+  }
+  if (t.meta && t.meta.landings) t.meta.landings.forEach(function (L) {
+    for (var lx = L[0]; lx <= L[1]; lx += 60) {
+      var g = surfAt(lx, 430);
+      if (g && (g.surf.type === "sand" || g.surf.type === "gravel"))
+        fails.push("落地帶 x=" + lx + " 係" + g.surf.type);
+    }
+    t.rocks.concat(t.puddles).forEach(function (o) {
+      if (o.x > L[0] - 120 && o.x < L[1] + 120) fails.push("落地帶有危害 x=" + o.x);
+    });
+  });
+  if (t.meta && t.meta.lips) t.rocks.concat(t.puddles).forEach(function (o) {
+    t.meta.lips.forEach(function (lip) {
+      if (o.x > lip && o.x < lip + 380) fails.push("危害貼跳台唇 x=" + o.x);
+    });
+  });
+  t.loops.forEach(function (L) {   // 環入口台面連通 + 環底下路 + 重生點安全
+    var deck = surfAt(L.cx, L.groundY), lower = surfAt(L.cx, L.baseY);
+    if (!deck || Math.abs(deck.gy - L.groundY) > 3) fails.push("LOOP cx=" + L.cx + " 台面唔連通");
+    if (!lower || Math.abs(lower.gy - L.baseY) > 3) fails.push("LOOP cx=" + L.cx + " 環底下路缺失");
+    var ramp = t.surfaces.some(function (s) {
+      return s.x2 >= L.cx - 240 && s.x2 <= L.cx - 120 && Math.abs(s.y2 - L.groundY) < 3;
+    });
+    if (!ramp) fails.push("LOOP cx=" + L.cx + " 緩坡唔接台面");
+    var rs = surfAt(L.respawnX, L.baseY);
+    if (!rs || Math.abs(rs.slope) > 0.15) fails.push("LOOP 重生點唔平 x=" + L.respawnX);
+    t.rocks.concat(t.puddles).forEach(function (o) {
+      if (Math.abs(o.x - L.respawnX) < 160) fails.push("LOOP 重生點有危害 x=" + o.x);
+    });
+  });
+  t.hooks.forEach(function (H) {   // 勾台只准 09–10；木台面 + 後方高台齊全
+    if (t.id !== 1 && t.id < 9) fails.push("勾台出現喺賽道 " + t.id + "（新賽道只准 09–10，01 係原有示範）");
+    var wood = surfAt(H.cx, H.baseY), deck = surfAt(H.cx - 300, H.deckY);
+    if (!wood || Math.abs(wood.gy - H.baseY) > 3) fails.push("勾台木台面缺失");
+    if (!deck || Math.abs(deck.gy - H.deckY) > 3) fails.push("勾台後方高台缺失");
+  });
+  t.forks.forEach(function (f, i) {   // 分岔上層真係存在、切得入（掃成個分岔區）
+    var found = false;
+    for (var fx = f.x0; fx <= f.x1 && !found; fx += 40)
+      if (upperLaneAt(fx + 28, f.lowerY)) found = true;
+    if (!found) fails.push("分岔#" + i + " 上層入口缺失");
+  });
+  t.pickups.forEach(function (p) {
+    if (["N","T","S","R"].indexOf(p.kind) < 0 || !isFinite(p.x + p.y)) fails.push("道具壞 " + p.kind);
+  });
+  track = prevTrack;
+  return { track: t.id, name: t.name, hash: trackHash(t), ok: fails.length === 0, fails: fails };
+}
+function solveTrack(id, bike) {
+  var t = TRACKS[id - 1]; if (!t || !BIKES[bike]) return null;
+  var prev = { track: track, bike: save.bike, diff: save.difficulty };
+  solverMode = true; track = t; save.bike = bike; save.difficulty = "A";
+  game = freshGame(); game.state = "playing";
+  var lips = lipsFor(t), crashLog = [], seenCrashes = 0, nitroCd = 0, maxX = 0, stuckT = 0;
+  function setHeld(name, on) { if (on) held[name].add("solver"); else held[name].delete("solver"); }
+  var maxSteps = Math.round(150 / STEP);
+  for (var step = 0; step < maxSteps; step++) {
+    var g = game;
+    if (g.state !== "playing") break;
+    if (g.crashes > seenCrashes) {
+      seenCrashes = g.crashes;
+      crashLog.push({ x: Math.round(g.x), cause: g.crashCause, angle: +g.angle.toFixed(2) });
+    }
+    if (g.x > maxX + 30) { maxX = g.x; stuckT = 0; } else stuckT += STEP;
+    if (stuckT > 9) break;
+    var gy = g.y + WHEEL, throttle = true, leanB = false, leanF = false;
+    var puddleAhead = false;
+    for (var pi = 0; pi < t.puddles.length; pi++) {
+      var pd = t.puddles[pi];
+      if (pd.x + pd.w / 2 + 30 > g.x && pd.x - pd.w / 2 - g.x < 300 &&
+          Math.abs(puddleGroundY(pd) - gy) < 24) puddleAhead = true;
+    }
+    if (g.mode === "ground" && puddleAhead && g.speed > 70) throttle = false;   // 水氹收油
+    if (g.mode === "ground" && g.slopeNow < -0.5 && g.surf && g.surf.x2 - g.x < 230 && g.speed > 185)
+      throttle = false;   // 陡面頂收油，唔好飛太遠落下一級陡面
+    if (g.mode === "ground") {
+      var type = g.surf ? g.surf.type : "dirt";
+      // 近路段邊（跳台唇/陡落斜面頭）放後傾：唔好帶住翹頭角度飛出去落地反車
+      var edgeSoon = false;
+      if (g.surf && g.surf.x2 - g.x < 300) {
+        var ns = surfAt(g.surf.x2 + 40, gy);
+        if (ns && ns.slope - g.slopeNow > 0.5) edgeSoon = true;
+      }
+      if (g.slopeNow < -0.5 && (g.elapsed % 1.05) < 0.72 &&
+          (!g.surf || g.surf.x2 - g.x > 170) && !edgeSoon) leanB = true;   // 陡面脈衝翹頭（近坡頂放手，唔好帶住翹頭起跳）
+      if (type !== "wood" && type !== "deck" && g.speed > 140 &&
+          !lips.some(function (lip) { return lip - g.x > 0 && lip - g.x < 620; }))
+        for (var ri = 0; ri < t.rocks.length; ri++)
+          if (t.rocks[ri].x - g.x > 30 && t.rocks[ri].x - g.x < 240) leanB = true;   // 翹頭碾石（跳台前唔彈）
+      var fk = forkAt(g.x);
+      if (fk && g.lane === "lower" && t.meta && t.meta.botUpper.indexOf(fk.index) >= 0)
+        leanB = true;                                                            // 起頭入上層
+      var hk = t.hooks && t.hooks[0];
+      if (hk && type === "wood" && Math.abs(gy - hk.baseY) < 24 &&
+          g.x > hk.cx - 320 && g.x < hk.cx + 80) leanB = true;                   // 後傾入勾台
+      if (type === "sand" && g.speed > 120 && (g.elapsed % 1.3) < 0.8 && !puddleAhead && !edgeSoon)
+        leanB = true;                                                            // 沙地翹頭救速
+      nitroCd -= STEP;
+      if (throttle && g.nitro > 0 && g.boost <= 0 && nitroCd <= 0 && type !== "gravel") {
+        var lipNear = lips.some(function (lip) { return lip - g.x > 0 && lip - g.x < 850; });
+        var pudNear = t.puddles.some(function (p2) {
+          return p2.x - g.x > 0 && p2.x - g.x < 1000 && Math.abs(puddleGroundY(p2) - gy) < 24;
+        });
+        var aheadSurf = surfAt(g.x + 420, gy);
+        var gravelNear = aheadSurf && aheadSurf.surf.type === "gravel";
+        var steepNear = aheadSurf && aheadSurf.slope < -0.5;
+        var loopNear = t.loops.some(function (L) {
+          return L.cx - g.x > 200 && L.cx - g.x < 780 && g.speed < 360;
+        });
+        var hookNear = hk && type === "wood" && hk.cx - g.x > 420 && hk.cx - g.x < 900 && g.speed < 340;
+        var steep = g.slopeNow < -0.5 && g.speed < 200;
+        var straight = g.speed > 200 && g.speed < 430 && !lipNear && !gravelNear && !steepNear &&
+          ["slab","dirt","grass","wood","deck","sand"].indexOf(type) >= 0;
+        if ((loopNear || hookNear || steep || straight) && !pudNear) {
+          fireNitro(); nitroCd = 1.4;
+        }
+      }
+    } else if (g.mode === "air") {
+      var target = g.hookFlight ? 0 : (g.vy > 40 ? 0.08 : -0.05);
+      if (!g.hookFlight) {   // 預測落地斜面，車身對齊佢（陡面上坡落地唔好平住撞）
+        var landSurf = surfAt(g.x + 150, g.y + WHEEL + 170);
+        if (landSurf && landSurf.slope < -0.5) target = -0.45;
+        else if (landSurf && landSurf.slope > 0.5) target = 0.35;
+      }
+      var na = normAngle(g.angle), predicted = na + g.angVel * (g.vy > 40 ? 0.11 : 0.18);   // 預測制動，唔好轉過龍
+      if (predicted < target - 0.06) leanF = true;                               // 前傾轉正
+      else if (predicted > target + 0.16) leanB = true;
+    }
+    setHeld("throttle", throttle); setHeld("leanBack", leanB); setHeld("leanFwd", leanF);
+    stepPhysics(STEP);
+  }
+  var result = {
+    track: t.id, name: t.name, bike: bike, finished: game.state === "finished",
+    state: game.state, elapsed: +game.elapsed.toFixed(2), timeLeft: +game.timeLeft.toFixed(1),
+    crashes: game.crashes, crashLog: crashLog, score: game.score,
+    maxX: Math.round(maxX), finishX: t.finishX, hash: trackHash(t)
+  };
+  held.throttle.delete("solver"); held.leanBack.delete("solver"); held.leanFwd.delete("solver");
+  solverMode = false; track = prev.track; save.bike = prev.bike; save.difficulty = prev.diff;
+  game = freshGame(); lastNitroShown = -1; syncNitroUI();
+  return result;
+}
+function solveAll() {
+  var geometry = TRACKS.map(validateGeometry);
+  var rows = [], failures = [];
+  TRACKS.forEach(function (t) {
+    var row = { track: t.id, name: t.name, home: t.home };
+    ["tw200", "tw225"].forEach(function (bike) {
+      var r = solveTrack(t.id, bike);
+      row[bike] = r;
+      if (!r.finished) failures.push(t.id + "/" + bike + " 未衝線 (" + r.state + " x=" + r.maxX + "/" + r.finishX + ")");
+      if (r.crashes !== 0) failures.push(t.id + "/" + bike + " 跌車 " + r.crashes + " " + JSON.stringify(r.crashLog));
+      if (r.finished && (r.elapsed < 65 || r.elapsed > 105))
+        failures.push(t.id + "/" + bike + " 時間 " + r.elapsed + "s 唔喺 65–105");
+      if (r.finished && r.timeLeft <= 0) failures.push(t.id + "/" + bike + " TIME 內完成唔到");
+    });
+    row.faster = row.tw200.elapsed < row.tw225.elapsed ? "TW200" :
+      (row.tw225.elapsed < row.tw200.elapsed ? "TW225" : "打和");
+    rows.push(row);
+  });
+  geometry.forEach(function (g) {
+    if (!g.ok) failures.push("賽道 " + g.track + " 幾何: " + g.fails.join("; "));
+  });
+  var rebuilt = [buildTrack01()].concat(TRACK_SPECS.map(buildGeneratedTrack));
+  var hashOk = rebuilt.every(function (t, i) { return trackHash(t) === trackHash(TRACKS[i]); });
+  if (!hashOk) failures.push("seed 重建 hash 唔一致");
+  syncTrackUI(); updateBestLabel();
+  return { rows: rows, geometry: geometry, hashDeterministic: hashOk,
+           gates: { pass: failures.length === 0, failures: failures } };
+}
 
 /* 測試鈎（迭代紀律：俾自動化驗證成局跑完；改自己分數屬玩家自由） */
 window.TW200_GAME = {
   track: track,
+  tracks: function () {
+    return TRACKS.map(function (t) {
+      return { id: t.id, name: t.name, home: t.home, finishX: t.finishX,
+               loops: t.loops.length, hooks: t.hooks.length, forks: t.forks.length,
+               hash: trackHash(t), times: t.times };
+    });
+  },
+  selectTrack: selectTrack,
+  solve: solveTrack, solveAll: solveAll, validateGeometry: function (id) {
+    return id ? validateGeometry(TRACKS[id - 1]) : TRACKS.map(validateGeometry);
+  },
+  bestFor: bestFor,
   setBike: function (b) { if (BIKES[b]) { save.bike = b; persist(); syncBikeUI(); } },
   bikes: function () { return Object.keys(BIKES); },
   start: startRace, requestStart: requestStart, goHome: goHome,
@@ -3721,12 +4301,13 @@ window.TW200_GAME = {
       laneShiftT: +game.laneShiftT.toFixed(3), laneShiftCount: game.laneShiftCount, bounceY: +(game.bounceY || 0).toFixed(2),
       rockLift: +(game.rockLift || 0).toFixed(1), slopeNow: +(game.slopeNow || 0).toFixed(3),
       difficulty: save.difficulty, bike: game.bike || save.bike, savedBike: save.bike,
+      trackId: track.id, trackName: track.name,
       muted: save.muted, vibrate: save.vibrate, bestAll: save.best,
       crashCause: game.crashCause, crashCue: game.crashCue, crashToastT: +game.crashToastT.toFixed(2),
       rGlow: game.rTime > 0 && game.mode !== "crash",
       sSpeedLines: game.sTime > 0 && game.state === "playing",
       riderStyle: bikeSpec(game.bike || save.bike).rider === "star" ? "black-3/4-helmet-silver-star" : "white-fullface",
-      playerName: playerName(), recordsCount: save.records.length, screenX: Math.round(game.x - game.camX), screenY: Math.round(game.y - game.camY), best: save.best[save.difficulty] || null
+      playerName: playerName(), recordsCount: save.records.length, screenX: Math.round(game.x - game.camX), screenY: Math.round(game.y - game.camY), best: bestFor(track.id, save.bike, save.difficulty)
     };
   }
 };
