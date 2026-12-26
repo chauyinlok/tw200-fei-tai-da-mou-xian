@@ -194,7 +194,7 @@
   .lights i:nth-child(1),.lights i:nth-child(2){background:#e63b2e}
   .lights i:nth-child(3),.lights i:nth-child(4){background:#ffd94d}
   .lights i:nth-child(5){background:#37d67a;box-shadow:2px 2px 0 rgba(20,36,22,.8),0 0 14px #37d67a}
-  /* NPC 林道嚮導：Chris 上載角色微調（裁切上半身 + 輕微提亮飽和）直接使用 */
+  /* 歩萌（あゆも / Ayumo）❤️ 林道嚮導：Chris 上載角色微調（裁切上半身 + 輕微提亮飽和）直接使用 */
   .npcRow{display:flex;gap:12px;align-items:center;justify-content:center;margin:6px auto 0;max-width:560px;text-align:left}
   .npcPhoto{flex:none;width:70px;height:88px;border:3px solid #f4f1e6;border-radius:10px;
     box-shadow:4px 4px 0 rgba(20,36,22,.8);background-size:cover;background-position:50% 10%;
@@ -229,7 +229,7 @@
   .forbid span{font-size:13px;font-weight:900;color:#fff;background:#b01e14;border:3px solid #f4f1e6;
     box-shadow:3px 3px 0 rgba(20,36,22,.85);padding:5px 12px;letter-spacing:1px}
   #startBtn{font-size:22px;letter-spacing:5px;padding:6px 46px;min-height:44px;margin-top:7px;background:linear-gradient(180deg,#ff5a3c,#c0271d)}
-  /* 起步倒數 NPC 泡泡（畫面左上，唔遮賽道中央） */
+  /* 起步倒數歩萌泡泡（畫面左上，唔遮賽道中央） */
   #npcCountdown{position:absolute;left:10px;top:64px;z-index:15;display:flex;gap:10px;align-items:center;pointer-events:none}
   #npcCountdown.hidden{display:none}
   #npcCountdown .npcPhoto{width:54px;height:68px;border-width:2px}
@@ -241,7 +241,9 @@
     .npcRow{gap:10px;margin-top:5px}
     .npcPhoto{width:52px;height:64px}
     .npcBubble{font-size:12px;padding:7px 10px;line-height:1.45}
-    .bikePick{max-width:264px;margin:6px auto}
+    .bikePick{max-width:228px;margin:5px auto}
+    #stageLegend{font-size:9.5px;gap:3px 7px}
+    .noteRow{gap:4px}.terrainRow{margin-bottom:4px}
     .bikePick{gap:8px}.bikeCard{padding:5px 5px 6px}.bikeCard b{font-size:16px}
     .terrainRow{font-size:11px;gap:3px}.terrainRow .t{padding:2px 5px;gap:3px}.terrainRow i{width:11px}
     .bikeNote{font-size:10.5px;padding:3px 8px}
@@ -272,16 +274,19 @@
     </div>
 
     <div class="legend" id="stageLegend" aria-label="地形圖例">
-      <span><i style="background:linear-gradient(180deg,#aebfd0 0 4px,#5d6b7a 4px)"></i>石板最快·225</span>
-      <span><i style="background:linear-gradient(180deg,#c98f4e 0 4px,#7d5228 4px)"></i>泥路·200快</span>
-      <span><i style="background:#67b34d"></i>草地·200快</span>
-      <span><i style="background:#8d8578"></i>碎石禁氮氣·同速</span>
-      <span><i style="background:#eed9a4"></i>沙地最慢·200快</span>
+      <span><i style="background:linear-gradient(180deg,#aebfd0 0 4px,#5d6b7a 4px)"></i>石板·225</span>
+      <span><i style="background:linear-gradient(180deg,#c98f4e 0 4px,#7d5228 4px)"></i>泥路·200</span>
+      <span><i style="background:#67b34d"></i>草地·200</span>
+      <span><i style="background:#8d8578"></i>碎石禁氮氣</span>
+      <span><i style="background:#eed9a4"></i>沙地·200</span>
       <span><i style="background:repeating-linear-gradient(45deg,#ffd94d 0 4px,#1c2f24 4px 8px)"></i>45°跳台</span>
       <span><i style="background:repeating-linear-gradient(90deg,#eda24f 0 4px,#8a4218 4px 6px)"></i>木台</span>
       <span><i style="background:#3d4652"></i>石頭翹頭彈</span>
       <span><i style="background:#29b6e8"></i>水氹收油！</span>
-      <span><i style="background:#ffd94d"></i>HI起頭入上層</span>
+      <span><i style="background:#ffd94d"></i>HI起頭上層</span>
+      <span><i style="background:#2ea8d8"></i>S=加速</span>
+      <span><i style="background:#e8b71c"></i>R=抓地（沙/碎石唔跣）</span>
+      <span><i style="background:#e63b2e"></i>勾台↩後傾入</span>
     </div>
     <div id="brandStrip"><span>TW200 肥胎大冒險</span><span class="dots">●●●●●</span><span>FAT TIRE</span></div>
 
@@ -306,8 +311,8 @@
         <h1>TW200 肥胎大冒險</h1>
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="npcRow">
-          <div class="npcPhoto" role="img" aria-label="林道嚮導 NPC，抱住頭盔向你打招呼"></div>
-          <div class="npcBubble"><span class="npcTag">林道嚮導 NPC</span>歡迎嚟到肥胎山道！林道山道大賽，揀好車，我喺起點同你倒數！</div>
+          <div class="npcPhoto" role="img" aria-label="歩萌（あゆも / Ayumo），抱住頭盔向你打招呼"></div>
+          <div class="npcBubble"><span class="npcTag">歩萌（あゆも / Ayumo）❤️</span>歡迎嚟到肥胎山道！林道山道大賽，揀好車，我喺起點同你倒數！</div>
         </div>
         <div class="bikePick" role="group" aria-label="揀車">
           <button type="button" class="bikeCard" data-bike="tw225" aria-pressed="false">
@@ -340,14 +345,14 @@
     </div>
 
     <div id="npcCountdown" class="hidden" aria-hidden="true">
-      <div class="npcPhoto"></div>
-      <div class="npcBubble" id="npcCountText">預備…</div>
+      <div class="npcPhoto" role="img" aria-label="歩萌（あゆも / Ayumo）"></div>
+      <div class="npcBubble"><span class="npcTag">歩萌 Ayumo</span><span id="npcCountText">預備…</span></div>
     </div>
 
     <div class="overlay hidden" id="pauseScreen">
       <div class="card">
         <h2>暫停中</h2>
-        <p class="sub">飲啖水，肥胎等緊你。</p>
+        <p class="sub">歩萌：飲啖水，肥胎等緊你❤️</p>
         <button type="button" class="bigbtn" id="resumeBtn">繼續</button>
         <button type="button" class="ghostbtn" id="pauseRestartBtn">重開</button>
       </div>
@@ -410,7 +415,7 @@
    車身按 Chris 架 TW200 Trailway 相片：白缸藍 TW 字、紅座紅架、
    紅前叉套、白前沙板、紅白頭牌連頭燈格柵、小風擋、橙指揮燈、
    黑引擎、超肥後胎、尾架。（不放車牌號碼）
-   封面揀車卡同 NPC 林道嚮導直接用 Chris 上載圖（裁切壓縮入檔，
+   封面揀車卡同歩萌（あゆも / Ayumo）林道嚮導直接用 Chris 上載圖（裁切壓縮入檔，
    單檔可傳 WhatsApp / 上 GitHub Pages）；場景係林道山野，唔要 cyber。
    ===================================================================== */
 var VW = 760, VH = 594;                 // zoom out：視野 640→760 闊，畫面更壯闊（車身 sprite 1.12× 保可讀性）
@@ -553,8 +558,20 @@ function buildTrack01() {
     { x0: 27380, x1: 28160, lowerY: 430, label: "HI 木台上路" }   // ACT5 木台（避開沙地水氹）
   ];
   signs.push({ x: 26480, text: "起頭上木台上路！" });
+  /* 向後勾跳台（高階示範，可選捷徑）：ACT5 木台上路尾段後傾入勾台，
+     沿弧面切線鎖定爬升過垂直（唇角 -125°），向後上飛、上下反轉，
+     落返後方高一層嘅高台，再向前衝落斜出返主線，避開沙地水氹。
+     唔後傾就照舊行木台落斜，主線/下路完全唔受影響。座標係最終座標。 */
+  var hooks = [{
+    cx: 28050, baseY: 332, r: 135, lipPhi: -0.61,       // 唇位切線角 = lipPhi-90° ≈ -125°
+    deckY: 140, deckX1: 27530, deckX2: 28650, respawnX: 27710
+  }];
+  path([[27530, 140], [28650, 140]], "wood");            // 勾台高台（後方高層）
+  path([[28650, 140], [29050, 330]], "wood");            // 高台落斜出返主線
+  pk(27800, 98, "N");                                    // 高台獎勵氮氣
+  signs.push({ x: 27580, text: "後傾入勾台↩向後飛上高台！" });
   return {
-    id: 1, name: "肥胎山道", finishX: finishX, startX: 160, forks: forks,
+    id: 1, name: "肥胎山道", finishX: finishX, startX: 160, forks: forks, hooks: hooks,
     surfaces: surfaces, pickups: pickups, rocks: rocks, signs: signs, puddles: puddles,
     loops: loops,                                 // 兩個高台迴環（緩坡上台 + 環底下路）
     times: { A: 78, B: 71, C: 64 }                // 約 90 秒賽道 + T 道具補給（5×+6）
@@ -915,7 +932,8 @@ function freshGame() {
     grounded: true, surf: null, mode: "ground",   // ground | air | loop | crash
     loopT: 0, loopSpeed: 0, loopFall: false, loopGrace: 0, loopApex: false, loopRescued: false,
     touchdown: 0, wobble: 0, hangArm: false, hangT: 0, cdShown: 0, puddleCd: 0, puddleT: 0, pivot: "rear", jetUsed: false,
-    hoverT: 0, hoverArmed: false, airT: 0, decayArm: false, decaying: false, noseDropped: false, decayFloor: 295, boostAge: 0, puddleImmune: 0, puddleGraceUntilX: -1, loopCaptureCd: 0, respawnGraceUntilX: -1,
+    airT: 0, decayArm: false, decaying: false, noseDropped: false, decayFloor: 295, boostAge: 0, puddleImmune: 0, puddleGraceUntilX: -1, loopCaptureCd: 0, respawnGraceUntilX: -1,
+    activeHook: null, hookPhi: 0, hookSpeed: 0, hookFlight: false, hookCd: 0, hookHinted: false,
     bounceY: 0, bouncePhase: 0, gravelVibCd: 0, crashContactY: 430, slopeNow: 0, rockLift: 0, platformAnchor: null,
     loopBlendT: 0, loopBlendFromX: 0, loopBlendFromY: 0, loopAngleFrom: 0, loopAngleBlendT: 0,
     lane: "lower", laneShiftT: 0, laneShiftDur: 0, laneShiftFromY: 0, laneShiftSurf: null,
@@ -1026,7 +1044,7 @@ function npcCountSay(text, hideAfterMs) {
 }
 function startRace() {
   ensureAudio();
-  npcCountSay("預備…望住前面條林道！");
+  npcCountSay("預備…望住前面條林道！");   // 歩萌倒數
   var keepState = "countdown";
   game = freshGame();
   game.state = keepState; game.countdown = 1.05;
@@ -1073,7 +1091,7 @@ function fireNitro() {
     return;
   }
   if (game.boost > 0) return;
-  game.nitro--; game.boost = 0.95; game.boostAge = 0; game.hoverArmed = true;   // 空中燒完氮氣 -> 原地浮空停頓一次
+  game.nitro--; game.boost = 0.95; game.boostAge = 0;   // 燒完就順住飛，唔再有浮空停頓收慢
   blip(300, 0.45, "sawtooth", 0.1, 980); whoosh(0.5, 0.15);
   popup(game.x, game.y - 42, "NITRO!", "#ff9d3c");
 }
@@ -1092,7 +1110,7 @@ function crash(reason, respawnX, graceUntilX) {
   game.crashTimer = game.crashDur;
   game.sTime = 0; game.rTime = 0;               // S/R 跌車失效（原作規則）
   game.boost = 0; game.jet = 0; game.shake = 6;
-  game.hoverT = 0; game.hoverArmed = false; game.laneShiftT = 0; game.laneShiftSurf = null;
+  game.hookFlight = false; game.activeHook = null; game.laneShiftT = 0; game.laneShiftSurf = null;
   game.respawn = (typeof respawnX === "number") ? respawnX : null;
   if (game.respawn === null && game.surf && game.surf.type === "wood" && game.platformAnchor !== null)
     game.respawn = game.platformAnchor;   // 木台跌車返木台錨點，唔跌落地面層
@@ -1134,6 +1152,38 @@ function remount() {
 
 function landOn(hit) {
   var slope = hit.slope;
+  if (game.hookFlight) {
+    /* 勾台向後飛落地：車身要轉返正（±51° 內）先救得返；
+       向後動量喺高台面轉做向前衝出速度 240–290，唔會原地停死。
+       角度唔啱就跌車，返勾台底木台重生，唔會跌落沙地下路。 */
+    var hk = game.activeHook || track.hooks[0];
+    var hdiff = normAngle(game.angle - slope);
+    game.hookFlight = false; game.activeHook = null; game.hookCd = 1.6;
+    game.y = hit.gy - WHEEL;
+    if (Math.abs(hdiff) > 0.9) {
+      crash("勾台落地角度唔啱！飛嗰陣前傾轉正", hk.respawnX);
+      game.crashContactY = hk.baseY;   // 返勾台底木台，唔上高台、唔落沙地
+      return;
+    }
+    var onDeck = hit.surf.type === "wood" && hit.gy <= hk.deckY + 30;
+    game.mode = "ground"; game.grounded = true; game.surf = hit.surf;
+    game.lane = (hit.surf.type === "deck" || hit.surf.type === "wood") ? "upper" : "lower";
+    game.speed = Math.max(240, Math.min(290, Math.abs(game.vx) * 1.3));
+    game.wheelie = 0; game.angVel = 0; game.angle = slope; game.touchdown = 0.15;
+    game.airRot = 0; game.airFlips = 0; game.jet = 0;
+    if (onDeck) {
+      game.score += 600;
+      setMsg("歩萌：勾台成功！向前衝❤️");
+      popup(game.x, game.y - 52, "勾台上高台 +600", "#7dff8a");
+      toneSeq([[659.25,0],[880,0.1],[1174.7,0.2,0.26]], "square", 0.11);
+    } else {
+      setMsg("落返木台，後傾再入勾台！");
+      popup(game.x, game.y - 48, "勾台救車", "#ffd94d");
+      blip(580, 0.14, "square", 0.1);
+    }
+    spawnDust(game.x, hit.gy, 10);
+    return;
+  }
   game.lane = (hit.surf.type === "deck" || hit.surf.type === "wood") ? "upper" : "lower";   // 圖層 id
   var diff = normAngle(game.angle - slope);
   var along = game.vx * Math.cos(slope) + game.vy * Math.sin(slope);
@@ -1236,19 +1286,9 @@ function stepPhysics(dt) {
   }
   if (g.boost > 0) {
     g.boost -= dt; g.boostAge += dt;
-    if (g.boost <= 0) {
-      g.boost = 0;
-      /* 氮氣浮空停頓（玩家指定嘅反慣性節奏）：空中燒完氮氣嗰刻，
-         0.24 秒原地浮空 — vy 壓到近乎 0、vx 衰減約一半、重力 0.08×，
-         最後 0.08 秒回復。每次氮氣/每段空中只觸發一次，壓過頂點停頓。 */
-      if (g.hoverArmed && g.mode === "air" && !g.loopFall) {
-        g.hoverT = 0.24; g.hangT = 0; g.hangArm = false; g.decayFloor = 260;   // 氮氣爆發後收速更深，先降落
-        popup(g.x, g.y - 50, "浮空停頓", "#6ee7ff");
-        blip(880, 0.18, "sine", 0.07, 660);
-      }
-      g.hoverArmed = false;
-    }
+    if (g.boost <= 0) g.boost = 0;   // 氮氣燒完：速度/浮空/重力照舊順住去，冇停頓、冇收慢
   }
+  if (g.hookCd > 0) g.hookCd -= dt;
   if (g.puddleImmune > 0) g.puddleImmune -= dt;
   if (g.respawnFlashT > 0) g.respawnFlashT -= dt;
   if (g.loopCaptureCd > 0) g.loopCaptureCd -= dt;
@@ -1400,15 +1440,17 @@ function stepPhysics(dt) {
       }
       if (type === "gravel") {
         /* 碎石車況：輕微上下跳動 + 碎石彈起 + 手機震動（疏落、跟靜音）。
-           氮氣入到碎石即熄火（喺碎石扭氮氣就反車，見 fireNitro）。 */
+           氮氣入到碎石即熄火（喺碎石扭氮氣就反車，見 fireNitro）。
+           R 抓地：碎石唔跣 — 極速/加速回升、跳動減半、唔震。 */
         if (g.boost > 0) {
-          g.boost = 0; g.hoverArmed = false;
+          g.boost = 0;
           setMsg("碎石地氮氣熄火！");
           g.shake = Math.max(g.shake, 3);
         }
+        if (g.rTime > 0) { cap *= 1.18; accel *= 1.25; }
         g.bouncePhase += dt * (14 + g.speed * 0.055);
-        g.bounceY = g.speed > 55 ? Math.abs(Math.sin(g.bouncePhase)) * 3.4 * Math.min(1, g.speed / 300) : 0;
-        if (g.speed > 110) g.shake = Math.max(g.shake, 1.1);   // 視覺震動（iOS 無 vibrate 都感受到）
+        g.bounceY = g.speed > 55 ? Math.abs(Math.sin(g.bouncePhase)) * (g.rTime > 0 ? 1.6 : 3.4) * Math.min(1, g.speed / 300) : 0;
+        if (g.speed > 110 && g.rTime <= 0) g.shake = Math.max(g.shake, 1.1);   // 視覺震動（iOS 無 vibrate 都感受到）
         if (g.speed > 90 && Math.random() < 0.5) spawnDust(g.x - 16, here.gy, 1, "#a89e8c", 70);
         if (g.gravelVibCd > 0) g.gravelVibCd -= dt;
         if (g.speed > 110 && g.gravelVibCd <= 0) {
@@ -1422,7 +1464,7 @@ function stepPhysics(dt) {
       if (slope < -0.5) {
         /* 45° 陡面爬升：引擎功率受限，唔翹頭只係慢慢捱；
            後傾翹頭壓尾轆（重心後移）先有抓地加速 —— 微調平衡先上得順。 */
-        accel *= (g.wheelie < -0.25 ? 0.66 : 0.44);
+        accel *= (g.rTime > 0 ? (g.wheelie < -0.25 ? 0.82 : 0.62) : (g.wheelie < -0.25 ? 0.66 : 0.44));   // R 抓地：陡面都咬得住
         if (g.speed < 70) accel *= 1.4;   // 低速蠕行，唔會喺陡面死火卡關
       }
       /* 水氹規則：唔准俾油。只認同圖層水氹 —— 木台上面行，唔會中下面個氹。
@@ -1510,10 +1552,35 @@ function stepPhysics(dt) {
         }
       }
 
+      /* 勾台入口（可選）：木台上路近勾台底，後傾起頭 + 夠速先入弧；
+         唔後傾就直行木台落斜（no-op，唔罰）。入弧後傾側鎖定，
+         車身切線鎖定爬升過垂直，唇位向後上飛。 */
+      var hkCap = track.hooks && track.hooks[0];
+      if (hkCap && type === "wood" && Math.abs(here.gy - hkCap.baseY) < 24 &&
+          g.x > hkCap.cx - 760 && g.x < hkCap.cx - 60 && !g.hookHinted) {
+        g.hookHinted = true;
+        setMsg("勾台喺前面！後傾入勾台↩");
+      }
+      if (hkCap && type === "wood" && Math.abs(here.gy - hkCap.baseY) < 24 &&
+          g.x >= hkCap.cx - 40 && g.x <= hkCap.cx + 90 &&
+          g.wheelie <= -0.28 && g.speed >= 250 && g.hookCd <= 0 && g.laneShiftT <= 0) {
+        g.mode = "hook"; g.grounded = false; g.activeHook = hkCap;
+        g.hookSpeed = Math.max(300, Math.min(430, g.speed));   // 入口速度鉗定，弧線可預測
+        g.hookPhi = Math.max(1.12, Math.min(Math.PI / 2, Math.PI / 2 - (g.x - hkCap.cx) / (hkCap.r - WHEEL)));
+        g.loopBlendT = 0.08; g.loopBlendFromX = g.x; g.loopBlendFromY = g.y;
+        g.wheelie = 0; g.wheelieHold = 0; g.hookFlight = false;
+        g.angle = g.hookPhi - Math.PI / 2;
+        setMsg("貼住勾台，唔好放油！");
+        popup(g.x + 20, g.y - 56, "勾台↩", "#ffd94d");
+        blip(440, 0.2, "sawtooth", 0.1, 880); whoosh(0.3, 0.1); buzz(14);
+        spawnDust(g.x - 20, here.gy, 10, "#ffd94d", 70);
+      }
+
       var prevX = g.x, prevGy = here.gy;
-      g.x += Math.cos(slope) * g.speed * dt;
+      if (g.mode === "ground") g.x += Math.cos(slope) * g.speed * dt;
       var next = surfAt(g.x, prevGy);
-      if (next && next.slope - slope > 0.62 && g.speed > 190 && next.gy - prevGy <= 30) {  // 只係真跳台唇先飛，波浪頂貼地落斜
+      if (g.mode !== "ground") { /* 已入勾台，今步唔再行地面邏輯 */ }
+      else if (next && next.slope - slope > 0.62 && g.speed > 190 && next.gy - prevGy <= 30) {  // 只係真跳台唇先飛，波浪頂貼地落斜
         becomeAir(slope);                       // 衝過跳台唇飛起
       } else if (!next || next.gy - prevGy > 30) {
         // 衝出跳台唇 / 台邊：帶住斜路速度飛出
@@ -1595,25 +1662,63 @@ function stepPhysics(dt) {
       if (g.boost > 0) spawnDust(g.x - 24, g.y + 4, 2, "#ff9d3c", 26);
     }
   }
+  else if (g.mode === "hook") {
+    /* 勾台弧面（同 loop 一樣切線鎖定）：車貼住弧面爬升過垂直，
+       傾側輸入鎖定、鏡頭唔轉。切向重力減輕 + 引擎推力，
+       夠速先去到唇位；唔夠速就沿切線跌返木台。 */
+    var HK = g.activeHook || track.hooks[0], hkEff = HK.r - WHEEL, hkCy = HK.baseY - HK.r;
+    var hkEng = throttle ? 650 * Math.max(0, 1 - g.hookSpeed / 680) : 0;
+    var hkTan = -200 * Math.cos(g.hookPhi) + hkEng - 0.04 * g.hookSpeed + (g.boost > 0 ? 240 : 0);
+    g.hookSpeed = Math.max(0, Math.min(470, g.hookSpeed + hkTan * dt));
+    g.hookPhi -= (g.hookSpeed / hkEff) * dt;
+    g.x = HK.cx + hkEff * Math.cos(g.hookPhi);
+    g.y = hkCy + hkEff * Math.sin(g.hookPhi);
+    if (g.loopBlendT > 0) {
+      g.loopBlendT -= dt;
+      var hbf = Math.max(0, g.loopBlendT / 0.08); hbf = hbf * hbf;
+      g.x += (g.loopBlendFromX - g.x) * hbf;
+      g.y += (g.loopBlendFromY - g.y) * hbf;
+    }
+    g.angle = g.hookPhi - Math.PI / 2;       // 切線鎖定：唇位約 -125°，上下反轉
+    g.wheelie = 0; g.angVel = -g.hookSpeed / hkEff; g.speed = g.hookSpeed;
+    g.vx = Math.cos(g.angle) * g.hookSpeed;
+    g.vy = Math.sin(g.angle) * g.hookSpeed;
+    if (g.boost > 0 || Math.random() < 0.5)
+      spawnDust(HK.cx + HK.r * Math.cos(g.hookPhi), hkCy + HK.r * Math.sin(g.hookPhi), 1, g.boost > 0 ? "#ff9d3c" : "#c9a86a", 24);
+    if (g.hookPhi <= HK.lipPhi) {
+      /* 唇位釋放：沿切線向後上飛（vx 為負），彈道飛行。
+         冇頂點停頓、冇空中收速拖慢向後速度；前傾轉正落地。 */
+      var relSpeed = Math.max(340, Math.min(400, g.hookSpeed));
+      g.mode = "air"; g.grounded = false; g.hookFlight = true; g.hookCd = 1.6;
+      g.angle = HK.lipPhi - Math.PI / 2;
+      g.vx = Math.cos(g.angle) * relSpeed;
+      g.vy = Math.sin(g.angle) * relSpeed;
+      g.angVel = 0; g.airRot = 0; g.airFlips = 0; g.jetUsed = false; g.jet = 0;
+      g.hangArm = false; g.hangT = 0; g.airT = 0;
+      g.decayArm = false; g.decaying = false; g.noseDropped = false;
+      setMsg("向後飛！前傾轉正落地↷");
+      popup(g.x, g.y - 52, "向後飛↩", "#ffd94d");
+      blip(520, 0.3, "sawtooth", 0.1, 1180); whoosh(0.4, 0.13); buzz(18);
+    } else if (g.hookSpeed < 130 && g.hookPhi < 1.0) {
+      g.mode = "air"; g.grounded = false; g.hookFlight = true; g.hookCd = 1.6;
+      g.decayArm = false; g.decaying = false; g.hangArm = false; g.hangT = 0; g.airT = 0;
+      g.airRot = 0; g.airFlips = 0;
+      setMsg("勾台唔夠速，跌落嚟喇！");
+      blip(300, 0.35, "sawtooth", 0.09, 120);
+    }
+  }
   else if (g.mode === "air") {
     /* 凌空停頓（反物理，原作節奏）：大跳去到頂點附近，0.3 秒窗內重力降至約 0.38×
        再慢慢回復，感知滯空約半秒；只限跳得夠高（起跳 vy < -240）先觸發，
-       細跳/跌落 loop 唔會浮。窗內傾側轉身照常，落地規則不變。 */
+       細跳/跌落 loop 唔會浮。窗內傾側轉身照常，落地規則不變。
+       （氮氣浮空停頓已取消：燒完氮氣唔再收慢/凍結，順住飛。） */
     var gravScale = 1;
-    if (g.hoverT > 0) {                     // 氮氣浮空停頓：原地停一停，節奏拉慢
-      g.hoverT -= dt;
-      var ease = g.hoverT < 0.08 ? (0.08 - g.hoverT) / 0.08 : 0;
-      gravScale = 0.08 + 0.92 * ease * ease;
-      g.vy += (0 - g.vy) * Math.min(1, dt * 18);
-      g.vx *= Math.pow(0.42, dt / 0.24);    // 停頓期間水平速度衰減過半，近原地
-      if (Math.random() < 0.7) spawnDust(g.x, g.y + 16, 1, "#6ee7ff", 18);
-    }
-    else if (g.hangArm && !g.loopFall && g.hangT > 0 && g.vy > -170) {
+    if (g.hangArm && !g.loopFall && !g.hookFlight && g.hangT > 0 && g.vy > -170) {
       var hangFrac = 1 - g.hangT / 0.32;                  // 0→1，回復曲線（頂點窗收窄，唔再浮太耐）
       gravScale = 0.28 + 0.72 * hangFrac * hangFrac;
       g.hangT -= dt;
     }
-    if (g.vy > 0 && !g.loopFall && g.hoverT <= 0) gravScale *= 0.88;   // 過頂點跌落嚟只輕輕托一托，明確降落
+    if (g.vy > 0 && !g.loopFall) gravScale *= 0.88;   // 過頂點跌落嚟只輕輕托一托，明確降落
     g.airT += dt;
     var prevVy = g.vy;
     g.vy += GRAV * gravScale * dt;
@@ -1629,30 +1734,46 @@ function stepPhysics(dt) {
       if (JLc.kind === "jump" && JLc.cx - g.x > -60 && JLc.cx - g.x < 580) jumpLoopNear = true;
     }
     g.decaying = false;
-    if (g.decayArm && !g.loopFall && (g.boost <= 0 || g.boostAge > 0.4) && g.hoverT <= 0 &&
-        g.airT > 0.16 && !jumpLoopNear && g.vx > g.decayFloor) {
+    if (g.decayArm && !g.loopFall && g.boost <= 0 &&
+        g.airT > 0.16 && !jumpLoopNear && g.vx > g.decayFloor) {   // 氮氣燒緊唔拖慢，燒完先順滑收速
       var drag = (g.vy > 120 ? 250 : 210) + Math.max(0, g.vx - 420) * 1.6;
       if (g.jet > 0) drag *= 0.45;                        // 翻騰 JET 期間阻力減半，保住翻騰距離
       g.vx = Math.max(g.decayFloor, g.vx - drag * dt);
       g.decaying = true;
       if (Math.random() < 0.65) spawnDust(g.x - 34, g.y - 8 + Math.random() * 18, 1, "#ffffff", 8);
     }
-    if (throttle && !g.decaying) g.vx += 70 * dt;
-    if (g.boost > 0 && !g.decaying) { g.vx += 260 * dt; spawnDust(g.x - 22, g.y + 4, 2, "#ff9d3c", 26); }
+    if (g.hookFlight) {
+      // 勾台向後飛：油門/氮氣沿車頭方向推（反轉時即係向後上推），唔會扯返向前
+      if (throttle) { g.vx += Math.cos(g.angle) * 70 * dt; g.vy += Math.sin(g.angle) * 70 * dt; }
+      if (g.boost > 0) {
+        g.vx += Math.cos(g.angle) * 260 * dt; g.vy += Math.sin(g.angle) * 260 * dt;
+        spawnDust(g.x - Math.cos(g.angle) * 22, g.y - Math.sin(g.angle) * 22, 2, "#ff9d3c", 26);
+      }
+    } else {
+      if (throttle && !g.decaying) g.vx += 70 * dt;
+      if (g.boost > 0 && !g.decaying) { g.vx += 260 * dt; spawnDust(g.x - 22, g.y + 4, 2, "#ff9d3c", 26); }
+    }
     if (g.jet > 0) {
       g.jet -= dt;
-      if (g.hoverT <= 0) { g.vy -= 830 * dt; g.vx += 160 * dt; }
+      g.vy -= 830 * dt; g.vx += 160 * dt;
       spawnDust(g.x, g.y + 14, 2, "#6ee7ff", 30);
     }
     g.vx *= (1 - 0.04 * dt);
-    g.vx = Math.max(-80, Math.min(g.boost > 0 ? 560 : 640, g.vx));   // 空中氮氣速度上限，爆發唔再無限加速
+    g.vx = Math.max(-460, Math.min(g.boost > 0 ? 560 : 640, g.vx));   // 向後飛 vx 可以去到 -460；空中氮氣速度上限
     // 空中傾側 = 翻騰。轉速 215°/秒（3.75 rad/s），完整翻騰約 1.67 秒；
     // 轉夠 210° 觸發 JET 延續滯空，大跳先完成到成個翻騰。放手即停，掂地硬停。
     var rotTarget = leanB ? -3.75 : (leanF ? 3.75 : 0);
+    // 勾台向後飛：前傾轉到近正位自動收慢，㩒住唔放都唔會轉過龍反車
+    if (g.hookFlight && leanF && normAngle(g.angle) > -0.5) rotTarget = Math.min(rotTarget, 0.8);
     var rotStep = 40 * dt;
     g.angVel += Math.max(-rotStep, Math.min(rotStep, rotTarget - g.angVel));
     if (!leanB && !leanF) {
-      if (g.loopFall) {
+      if (g.hookFlight) {
+        // 勾台向後飛無輸入：慢慢轉返正俾玩家落地（前傾轉得快啲，係技術位）
+        var hkUp = Math.round(g.angle / (Math.PI * 2)) * Math.PI * 2;
+        var hkD = hkUp - g.angle;
+        g.angle += Math.max(-1.9 * dt, Math.min(1.9 * dt, hkD));
+      } else if (g.loopFall) {
         // 跌出 loop 救車輔助：無輸入時車身慢慢轉返正，俾玩家機會救車
         var upright = Math.round(g.angle / (Math.PI * 2)) * Math.PI * 2;
         var dUp = upright - g.angle;
@@ -1708,7 +1829,7 @@ function stepPhysics(dt) {
             g.loopGrace = 0; g.loopApex = false; g.loopRescued = false;
             g.loopBlendT = 0.08; g.loopBlendFromX = g.x; g.loopBlendFromY = g.y;
             g.loopAngleFrom = g.angle; g.loopAngleBlendT = 0.14;
-            g.wheelie = 0; g.hangArm = false; g.hangT = 0; g.hoverT = 0;
+            g.wheelie = 0; g.hangArm = false; g.hangT = 0;
             setMsg("飛入 LOOP！唔好放油！");
             popup(g.x, g.y - 52, "JUMP-IN LOOP!", "#7dff8a");
             toneSeq([[784,0],[1046.5,0.08,0.18]], "square", 0.11); whoosh(0.35, 0.12);
@@ -1750,8 +1871,8 @@ function stepPhysics(dt) {
           else { g.nitro++; popup(p.x, p.y - 22, "N 氮氣 +1", "#ff9d3c"); }
         }
         if (p.kind === "T") { g.timeLeft += 6; popup(p.x, p.y - 22, "T 時間 +6", "#7dff8a"); }
-        if (p.kind === "S") { g.sTime = 12; popup(p.x, p.y - 22, "S 速度 UP!", "#6ee7ff"); }
-        if (p.kind === "R") { g.rTime = 12; popup(p.x, p.y - 22, "R 肥胎抓地!", "#ffd94d"); }
+        if (p.kind === "S") { g.sTime = 12; popup(p.x, p.y - 22, "S 加速 UP! 12秒", "#6ee7ff"); }
+        if (p.kind === "R") { g.rTime = 12; popup(p.x, p.y - 22, "R 抓地! 沙/碎石唔跣 12秒", "#ffd94d"); }
         toneSeq([[{N:784,T:659.25,S:880,R:587.33}[p.kind],0,0.1],[{N:1174.7,T:987.77,S:1318.5,R:880}[p.kind],0.07,0.16]], "square", 0.1);
       }
     }
@@ -1779,7 +1900,7 @@ function stepPhysics(dt) {
      自己郁，鏡頭有停頓空隙；出死區先以有限速度追。入 loop 前最後一段路
      預先框住成個環連出口，入環後鏡頭定住唔跟架車轉圈，出環先恢復跟隨。 */
   if (g.mode === "crash") { snapCamCentre(); return; }   // 反車全程架車正中間，鏡頭唔准衝前
-  var camSpeed = g.mode === "ground" || g.mode === "loop" ? g.speed : g.vx;
+  var camSpeed = g.mode === "ground" || g.mode === "loop" || g.mode === "hook" ? g.speed : g.vx;
   var speedFrac = Math.min(1, Math.abs(camSpeed) / 385);
   var anchor = 0.28 - 0.08 * speedFrac;         // 車錨位：低速 28% → 頂速 20%，高速睇多啲前路
   var look = Math.abs(camSpeed) < 70 ? 0 : Math.max(-14, Math.min(40, camSpeed * 0.08));
@@ -1795,8 +1916,27 @@ function stepPhysics(dt) {
       if (dLoop > -track.loops[cli].r && dLoop < 860) { camLoop = track.loops[cli]; break; }
     }
   }
-  var wLoop = 0;
-  if (camLoop) {
+  var wLoop = 0, wHook = 0;
+  /* 勾台鏡頭：入弧/向後飛全程定格框住勾台 + 高台，唔追車、唔甩鏡、唔轉 */
+  var camHook = (g.mode === "hook" || g.hookFlight) ? (g.activeHook || track.hooks[0]) : null;
+  if (!camHook && g.mode === "ground" && track.hooks && track.hooks[0] &&
+      g.x > track.hooks[0].cx - 780 && g.x < track.hooks[0].cx && (g.y + WHEEL) < 380)
+    camHook = track.hooks[0];
+  if (camHook) {
+    var hookFrameX = camHook.cx - VW * 0.52;
+    var hookFrameY = (camHook.baseY - camHook.r) - VH * 0.52;
+    if (g.mode === "hook" || g.hookFlight) {
+      targetCamX = hookFrameX; targetCamY = hookFrameY; wHook = 1;
+    } else {
+      var distHook = camHook.cx - g.x;
+      if (distHook > 0 && distHook < 780) {
+        wHook = Math.pow(1 - distHook / 780, 2) * 0.9;
+        targetCamX += (hookFrameX - targetCamX) * wHook;
+        targetCamY += (hookFrameY - targetCamY) * wHook;
+      }
+    }
+  }
+  if (camLoop && wHook < 1) {
     var loopFrameX = camLoop.cx - VW * 0.5;
     var loopFrameY = (camLoop.groundY - camLoop.r) - VH * 0.52;   // 成個大環入畫，環頂唔入 HUD
     // 鎖定條件：環內未行夠 315°，或者甩環跌緊喺環範圍內（直到落地/跌車）
@@ -1817,13 +1957,13 @@ function stepPhysics(dt) {
   var corrX = Math.sign(errX) * Math.min(190, Math.max(0, Math.abs(errX) - 40) * 2.4);
   var followVelX = Math.max(-80, Math.min(600, camSpeed * 0.96 + corrX));
   var servoVelX = Math.max(-380, Math.min(380, errX * 5));   // 入框/鎖定：位置伺服，唔衝過頭
-  var desiredVelX = followVelX + (servoVelX - followVelX) * wLoop;
-  g.camVelX += (desiredVelX - g.camVelX) * Math.min(1, dt * (wLoop > 0.5 ? 7 : 4.2));
+  var desiredVelX = followVelX + (servoVelX - followVelX) * Math.max(wLoop, wHook);
+  g.camVelX += (desiredVelX - g.camVelX) * Math.min(1, dt * (Math.max(wLoop, wHook) > 0.5 ? 7 : 4.2));
   g.camX += g.camVelX * dt;
   var errY = targetCamY - g.camY;
   var corrY = Math.sign(errY) * Math.min(220, Math.max(0, Math.abs(errY) - 28) * 2.6);
   var servoVelY = Math.max(-340, Math.min(340, errY * 5));
-  var desiredVelY = corrY + (servoVelY - corrY) * wLoop;
+  var desiredVelY = corrY + (servoVelY - corrY) * Math.max(wLoop, wHook);
   g.camVelY += (desiredVelY - g.camVelY) * Math.min(1, dt * 3.6);
   g.camY += g.camVelY * dt;
   if (g.camEaseT > 0) {
@@ -1835,14 +1975,14 @@ function stepPhysics(dt) {
     if (g.camEaseT <= 0) { g.camVelX = desiredVelX; g.camVelY = desiredVelY; }
   }
   // 安全鉗：任何情況下架車唔准出畫面（環鎖定除外，環框本身包住架車）
-  if (wLoop < 1) {
+  if (wLoop < 1 && wHook < 1) {
     g.camX = Math.max(g.x - VW * 0.82, Math.min(g.x - VW * 0.10, g.camX));
     g.camY = Math.max(g.y - VH * 0.85, Math.min(g.y - VH * 0.12, g.camY));
   }
 }
 function becomeAir(slope) {
   var g = game;
-  g.mode = "air"; g.grounded = false;
+  g.mode = "air"; g.grounded = false; g.hookFlight = false; g.activeHook = null;
   g.vx = Math.cos(slope) * g.speed;
   g.vy = Math.sin(slope) * g.speed * (slope < 0 ? 1.24 : 1);   // 跳台唇彈高啲，飛 jump 高度加碼
   g.angVel = 0; g.airRot = 0; g.airFlips = 0; g.jetUsed = false;
@@ -1875,8 +2015,8 @@ function endRace(finished) {
   }
   $("endTitle").textContent = finished ? "🏁 衝線！" : "⏰ 時間到！";
   $("endSub").textContent = finished
-    ? (isBest ? "新紀錄！肥胎果然靠得住。" : "完成賽道 01 · 肥胎山道")
-    : "TIME 用晒 — 拾 T 補時間，氮氣留返上路線同大跳。";
+    ? (isBest ? "歩萌：新紀錄！肥胎果然靠得住❤️" : "歩萌：完成賽道 01 · 肥胎山道❤️")
+    : "歩萌：TIME 用晒 — 拾 T 補時間，氮氣留返上路線同大跳。";
   $("statTime").textContent = finished ? fmtTime(g.elapsed) : fmtTime(g.elapsed);
   $("statScore").textContent = String(g.score);
   $("statFlips").textContent = String(g.flips);
@@ -2253,6 +2393,7 @@ function drawGround(camX, camY, now) {
   // 起點 / 終點旗門
   drawGate(120, camX, camY, "START", "#1f6f5b");
   drawGate(track.finishX, camX, camY, "FINISH 終點", "#e63b2e");
+  drawHooks(camX, camY, now || 0);
   drawForks(camX, camY, now || 0);
   drawLoopSigns(camX, camY);
   drawLoopRings(camX, camY);
@@ -2271,6 +2412,84 @@ function drawGate(x, camX, camY, label, color) {
   }
 }
 
+function drawHooks(camX, camY, now) {
+  /* 向後勾跳台：木弧面過垂直向後勾 + 支柱 + 虛線預告向後飛軌跡去高台。
+     唔後傾嘅車喺弧底下行過（同 HI 上層一樣係另一條線）。 */
+  (track.hooks || []).forEach(function (HK) {
+    if (HK.cx < camX - 700 || HK.cx > camX + VW + 300) return;
+    var cy = HK.baseY - HK.r, cxS = HK.cx - camX, cyS = cy - camY;
+    // 支柱（弧背落木台）
+    ctx.strokeStyle = "#6f4525"; ctx.lineWidth = 8; ctx.lineCap = "square";
+    [0.5, 0.05, HK.lipPhi].forEach(function (phi) {
+      var px = HK.cx + (HK.r + 14) * Math.cos(phi) - camX;
+      var py = cy + (HK.r + 14) * Math.sin(phi) - camY;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, HK.baseY - camY + 6); ctx.stroke();
+      rect(px - 14, HK.baseY - camY + 2, 28, 7, "#4a3220");
+    });
+    // 弧面（紅白切面，唇位黃黑）
+    var facets = 14, phi0 = 1.5, phi1 = HK.lipPhi;
+    for (var i = 0; i < facets; i++) {
+      var a0 = phi0 + (phi1 - phi0) * i / facets;
+      var a1 = phi0 + (phi1 - phi0) * (i + 1) / facets;
+      ctx.beginPath();
+      ctx.moveTo(cxS + Math.cos(a0) * (HK.r + 18), cyS + Math.sin(a0) * (HK.r + 18));
+      ctx.lineTo(cxS + Math.cos(a1) * (HK.r + 18), cyS + Math.sin(a1) * (HK.r + 18));
+      ctx.lineTo(cxS + Math.cos(a1) * HK.r, cyS + Math.sin(a1) * HK.r);
+      ctx.lineTo(cxS + Math.cos(a0) * HK.r, cyS + Math.sin(a0) * HK.r);
+      ctx.closePath();
+      ctx.fillStyle = i >= facets - 2 ? "#ffd94d" : (i % 2 ? "#f4f1e6" : "#e63b2e");
+      ctx.fill();
+      ctx.strokeStyle = "#1c2f24"; ctx.lineWidth = 3; ctx.stroke();
+    }
+    // 行車面內緣 + 方向箭咀（沿弧向後勾）
+    ctx.strokeStyle = "#1c2f24"; ctx.lineWidth = 4;
+    ctx.beginPath();
+    for (var a = phi0; a >= phi1; a -= 0.08) {
+      var ex = cxS + Math.cos(a) * HK.r, ey = cyS + Math.sin(a) * HK.r;
+      if (a === phi0) ctx.moveTo(ex, ey); else ctx.lineTo(ex, ey);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = "#ffd94d"; ctx.lineWidth = 5;
+    [0.95, 0.45, -0.05].forEach(function (phi) {
+      var ax = HK.cx + (HK.r - 16) * Math.cos(phi) - camX;
+      var ay = cy + (HK.r - 16) * Math.sin(phi) - camY;
+      var tang = phi - Math.PI / 2;
+      ctx.beginPath();
+      ctx.moveTo(ax - Math.cos(tang + 0.7) * 12, ay - Math.sin(tang + 0.7) * 12);
+      ctx.lineTo(ax + Math.cos(tang) * 8, ay + Math.sin(tang) * 8);
+      ctx.lineTo(ax - Math.cos(tang - 0.7) * 12, ay - Math.sin(tang - 0.7) * 12);
+      ctx.stroke();
+    });
+    // 虛線預告：唇位向後飛彈道 -> 高台
+    var lipAng = HK.lipPhi - Math.PI / 2;
+    var lipX = HK.cx + HK.r * Math.cos(HK.lipPhi), lipY = cy + HK.r * Math.sin(HK.lipPhi);
+    ctx.strokeStyle = "rgba(255,217,77,.95)"; ctx.lineWidth = 4;
+    ctx.setLineDash([2, 10]); ctx.lineCap = "round";
+    ctx.beginPath();
+    for (var ti = 0; ti <= 22; ti++) {
+      var tt = ti / 22 * 1.08;
+      var tx = lipX + Math.cos(lipAng) * 370 * tt - camX;
+      var ty = lipY + Math.sin(lipAng) * 370 * tt + 270 * tt * tt - camY;
+      if (ti === 0) ctx.moveTo(tx, ty); else ctx.lineTo(tx, ty);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    // 高台標籤 + 勾台牌
+    ctx.textAlign = "center"; ctx.font = "bold 14px monospace";
+    var deckLabelX = (HK.deckX1 + 190) - camX, deckLabelY = HK.deckY - camY;
+    rect(deckLabelX - 52, deckLabelY - 34, 104, 24, "#1c2f24");
+    rect(deckLabelX - 49, deckLabelY - 31, 98, 18, "#ffd94d");
+    ctx.fillStyle = "#1c2f24";
+    ctx.fillText("高台 →", deckLabelX, deckLabelY - 17);
+    var signX = HK.cx - 190 - camX, signY = HK.baseY - camY;
+    rect(signX - 3, signY - 54, 6, 54, "#6f4525");
+    rect(signX - 46, signY - 96, 92, 44, "#1c2f24");
+    rect(signX - 42, signY - 92, 84, 36, "#ffd94d");
+    ctx.fillStyle = "#1c2f24"; ctx.font = "bold 17px monospace";
+    ctx.fillText("勾台↩", signX, signY - 68);
+    ctx.font = "bold 11px monospace";
+    ctx.fillText("後傾入", signX, signY - 58 + 14);
+  });
+}
 function drawPickups(camX, camY, now) {
   var cols = { N: "#ff9d3c", T: "#37c978", S: "#2ea8d8", R: "#e8b71c" };
   ctx.textAlign = "center";
@@ -2289,12 +2508,7 @@ function drawPickups(camX, camY, now) {
 /* TW200 像素車身 — 按 Chris 相片：白缸藍 TW、紅座、紅架、紅叉套、
    白前沙板、紅白頭牌+格柵燈、小風擋、橙燈、黑引擎、肥尾胎、尾架 */
 function drawBike(g, camX, camY) {
-  var x = g.x - camX, y = g.y - camY - (g.bounceY || 0);   // 碎石跳動
-  if (g.hoverT > 0) {                        // 浮空停頓視覺：青色停頓環 + 雙豎線
-    ctx.strokeStyle = "rgba(110,231,255,.9)"; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(x, y - 8, 44, 0, Math.PI * 2); ctx.stroke();
-    rect(x - 11, y - 66, 7, 24, "#6ee7ff"); rect(x + 5, y - 66, 7, 24, "#6ee7ff");
-  }
+  var x = g.x - camX, y = g.y - camY - (g.bounceY || 0);   // 碎石跳動（氮氣浮空停頓環已取消）
   if (g.laneShiftT > 0) {                    // 起頭切線：前轆黃圈 + 上箭咀，前轆帶方向
     ctx.strokeStyle = "rgba(255,217,77,.95)"; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(x + 28, y + 2, 21, 0, Math.PI * 2); ctx.stroke();
@@ -2687,8 +2901,20 @@ window.TW200_GAME = {
     game.x = x; game.y = y; game.vx = vx || 0; game.vy = vy || 0;
     game.mode = "air"; game.grounded = false; game.angle = 0; game.angVel = 0;
     game.airRot = 0; game.airFlips = 0;
-    game.hangArm = game.vy < -125; game.hangT = 0.32; game.loopFall = false; game.laneShiftT = 0;
+    game.hangArm = game.vy < -125; game.hangT = 0.32; game.loopFall = false; game.laneShiftT = 0; game.hookFlight = false; game.activeHook = null;
     game.airT = 0; game.decayArm = true; game.decaying = false; game.noseDropped = false; game.decayFloor = 295;
+  },
+  debugSet: function (o) { Object.assign(game, o || {}); },
+  enterHook: function (speed) {
+    var HK = track.hooks[0];
+    game.state = "playing"; game.mode = "hook"; game.grounded = false;
+    game.activeHook = HK; game.hookFlight = false; game.hookCd = 0;
+    game.hookSpeed = Math.max(300, Math.min(430, speed || 400));
+    game.hookPhi = Math.PI / 2;
+    game.x = HK.cx; game.y = HK.baseY - WHEEL; game.angle = 0; game.wheelie = 0;
+    game.boost = 0; game.loopBlendT = 0;
+    game.camX = HK.cx - VW * 0.52; game.camY = (HK.baseY - HK.r) - VH * 0.52;
+    game.camVelX = 0; game.camVelY = 0;
   },
   enterLoop: function (speed, loopT, idx) {
     game.state = "playing"; game.mode = "loop"; game.grounded = false;
@@ -2715,7 +2941,9 @@ window.TW200_GAME = {
       hangT: +game.hangT.toFixed(3), hangArm: game.hangArm, pivot: game.pivot,
       puddleT: +game.puddleT.toFixed(3), camVelX: Math.round(game.camVelX),
       jet: +game.jet.toFixed(2), boost: +game.boost.toFixed(2), loopFall: game.loopFall,
-      hoverT: +game.hoverT.toFixed(3), hoverArmed: game.hoverArmed, decaying: game.decaying, airT: +game.airT.toFixed(2),
+      decaying: game.decaying, airT: +game.airT.toFixed(2),
+      hookPhi: +game.hookPhi.toFixed(3), hookSpeed: Math.round(game.hookSpeed), hookFlight: game.hookFlight,
+      rTime: +game.rTime.toFixed(2), sTime: +game.sTime.toFixed(2),
       puddleImmune: +game.puddleImmune.toFixed(2), puddleGraceUntilX: game.puddleGraceUntilX,
       activeLoop: game.activeLoop ? game.activeLoop.kind : null, lastSafeX: Math.round(game.lastSafeX),
       surfType: game.surf ? game.surf.type : null, lane: game.lane,
