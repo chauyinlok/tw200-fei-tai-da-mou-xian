@@ -1,5 +1,7 @@
 # Physics / 手感參數（Alpha 凍結，Godot 對照）
 
+版本：v0.1.1-alpha（幽靈車格式 v1；物理版本 `tw200-physics-alpha-1`，同 v0.1.0 凍結手感相同，幽靈車唔改物理）
+
 座標：邏輯畫面 760×594，y 向下；速度 px/s；角度度。Godot 建議用 CharacterBody2D + 自訂狀態機（GROUND/AIR/LOOP/HOOK/CRASH/CELEBRATE），唔好用 RigidBody 硬碰——手感係運動學調出嚟嘅。
 
 ## 核心
@@ -21,3 +23,10 @@
 
 ## 賽道
 01 肥胎山道（原創）/ 02 GB全景一（三層地標：倒勾繞高山上凌空台）/ 03 GB全景二（環上環上凌空台大滑翔）/ 04-05 後備高密度道。每條約 90 秒。幾何全喺 config() JSON。
+
+## 幽靈車（v0.1.1-alpha，格式 v1，唔入物理）
+- 錄影：20Hz 量化狀態採樣（唔錄 input）：`samples[i]=[xPx,yPx,angleMilliRad,wheelieMilliRad,flags]`，`i/20` 秒一格，t=0 同衝線各一格；flags 低 3 bits mode（0 ground/1 air/2 loop/3 hook/4 crash），bit3 boost、bit4 JET、bit5 R。
+- 重播：x/y/angle/wheelie 線性插值，mode/flags 取較近格；半透明 + 青色虛線 + 👻，冇碰撞/唔拾道具/唔改任何凍結參數；衝線後淡出。
+- 分段：`splits=[[checkpointXPx,elapsedMs],...]` 取賽道 `acts[1..]`；玩家過點顯示 ±秒差（負數=快過幽靈），<0.05s 唔顯示，顯示 2.4s。
+- 保留規則：key `trackId:bikeId:difficulty`（TW200/TW225 分開），只留最快完成嗰隻；慢/等唔覆蓋。localStorage `tw200-fat-tire-ghosts-v1` = `{v:1,physics:"tw200-physics-alpha-1",ghosts:{...}}`，單隻含 track/bike/difficulty/trackHash/time/sampleHz/samples/splits。
+- 失效：format/physics 版本、trackHash、sampleHz、樣本數（≈time×20+1）或數值範圍唔啱就逐隻丟棄；Godot 改物理/賽道要 bump physicsVersion，舊幽靈自動失效。完整規格亦喺 `TW200_GAME.config().ghost`。
