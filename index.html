@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>TW200 肥胎大冒險</title>
 <style>
@@ -162,10 +162,10 @@
   .pad.throttle.fired{filter:brightness(1.65)}
   .pad.throttle.cooldown .handlebar{opacity:.5}
   .pad.on{filter:brightness(1.5);transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
-  #deckCenter{flex:none;width:84px;display:flex;flex-direction:column;gap:5px;min-height:0;
+  #deckCenter{flex:none;width:84px;display:flex;flex-direction:column;gap:4px;min-height:0;
     justify-content:center;align-items:stretch}
   .sysbtn{appearance:none;border:3px solid #f4f1e6;background:#274435;color:#f4f1e6;cursor:pointer;
-    font-weight:700;font-size:13px;min-height:34px;padding:3px 4px;line-height:1.15;box-shadow:3px 3px 0 #000}
+    font-weight:700;font-size:13px;min-height:31px;padding:3px 4px;line-height:1.15;box-shadow:3px 3px 0 #000}
   .sysbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
   .sysbtn.restart{margin-top:2px;font-size:12px;min-height:34px;color:#ffb3a7;
     background:linear-gradient(90deg,#7a241c var(--hold,0%),#274435 var(--hold,0%))}
@@ -264,15 +264,54 @@
   .setToggle.danger.armed{background:#b01e14;color:#fff;border-color:#ffd94d}
   .titleBtns{display:flex;gap:10px;justify-content:center;align-items:stretch;flex-wrap:wrap}
   .titleBtns .ghostbtn{margin-left:0;background:rgba(24,46,30,.9)}
+
+  /* 玩家名條（封面）：歩萌問名、之後可改名；紀錄用呢個名 */
+  .playerBar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    max-width:520px;margin:0 auto 5px;padding:2px 4px 2px 12px;
+    background:rgba(24,46,30,.88);border:2px solid rgba(244,241,230,.55);color:#f4f1e6;
+    font-size:13px;font-weight:800;letter-spacing:1px;text-align:left}
+  .playerBar b{color:#ffd94d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .playerBar button{appearance:none;flex:none;border:2px solid #f4f1e6;background:#274435;color:#f4f1e6;
+    font:inherit;font-size:12.5px;font-weight:900;min-height:27px;padding:2px 12px;cursor:pointer;touch-action:manipulation}
+  .menuBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .menuBtns .ghostbtn{margin-left:0}
+  .sysbtn.home.armed{background:#b01e14;color:#fff;border-color:#ffd94d}
+  #homeBtn{font-size:11.5px;white-space:nowrap;padding-left:2px;padding-right:2px}
+  /* 問名 / 排行榜彈窗（蓋過封面同暫停） */
+  #nameScreen{z-index:40}
+  #leaderboardScreen{z-index:35}
+  #nameScreen .npcRow{margin-top:2px}
+  .nameInput{width:100%;max-width:360px;margin:12px auto 4px;display:block;
+    font:inherit;font-size:17px;font-weight:800;letter-spacing:1px;text-align:center;
+    color:#26331f;background:#fffdf4;border:3px solid #2e4a30;padding:11px 12px;
+    -webkit-user-select:text;user-select:text;touch-action:manipulation;outline:none}
+  .nameInput:focus{border-color:#e63b2e;box-shadow:3px 3px 0 #000}
+  .nameHint{margin:4px 0 12px;font-size:12px;color:#a9c4a4;font-weight:700}
+  .lbNotice{margin:0 auto 10px;max-width:460px;font-size:12.5px;font-weight:800;color:#ffe9b0;
+    background:rgba(122,36,28,.55);border:2px solid rgba(255,217,77,.6);padding:6px 10px}
+  .lbNotice.hidden{display:none}
+  .lbList{display:flex;flex-direction:column;gap:5px;max-width:500px;margin:0 auto 14px;text-align:left}
+  .lbRow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:center;
+    background:#274435;border:2px solid #5f8266;padding:6px 10px}
+  .lbRow.top{border-color:#ffd94d;background:#31543f}
+  .lbRank{font-size:17px;font-weight:900;color:#ffd94d;text-align:center}
+  .lbName{font-size:15px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lbScore{font-size:16px;font-weight:900;color:#ffd94d;white-space:nowrap}
+  .lbMeta{grid-column:2/4;font-size:11.5px;font-weight:700;color:#a9c4a4;letter-spacing:.5px}
+  .lbFilters{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:0 auto 10px}
+  .lbFilters .chip.sel{background:var(--acc);color:#26331f}
+  .lbEmpty{margin:6px 0 14px;color:#d9e8cf;font-size:13.5px;line-height:1.7}
   #npcCountdown.hidden{display:none}
   #npcCountdown .npcPhoto{width:54px;height:68px;border-width:2px}
   #npcCountdown .npcBubble{font-size:15px;padding:7px 12px}
   @media (max-height:980px){
     .lights{display:none}
-    #titleScreen .bikePick{max-width:252px;margin:4px auto}
-    #titleScreen .npcPhoto{width:54px;height:68px}
-    #titleScreen .card{padding-bottom:18px}
-    .chip{min-height:27px}
+    #titleScreen .bikePick{max-width:198px;margin:3px auto}
+    #titleScreen .npcPhoto{width:47px;height:59px}
+    #titleScreen .card{padding-bottom:17px}
+    #titleScreen .npcBubble{min-height:50px}
+    .ayumoPanel{gap:2px;padding:4px 5px;margin-bottom:5px}
+    .chip{min-height:23px}
   }
   @media (max-width:560px){
     #titleScreen .card{padding:0 10px 18px}
@@ -295,12 +334,14 @@
   }
   /* 矮畫面：五行圖鑑之下出發掣要一眼見到，收細車卡同對話框讓位 */
   @media (max-width:560px) and (max-height:820px){
-    #titleScreen .bikePick{max-width:164px;margin:3px auto}
-    #titleScreen .npcPhoto{width:40px;height:50px}
-    .npcBubble{min-height:44px}
+    #titleScreen .bikePick{max-width:146px;margin:2px auto}
+    #titleScreen .npcPhoto{width:38px;height:47px}
+    .npcBubble{min-height:42px}
     #titleScreen h1{font-size:19px}
     .raceKicker{margin-top:17px;padding:2px 10px}
-    .chip{min-height:25px}
+    .ayumoPanel{gap:1px;padding:3px 4px;margin-bottom:4px}
+    .chip{min-height:22px}
+    .playerBar{margin-bottom:4px;font-size:12px}
   }
 </style>
 </head>
@@ -368,9 +409,12 @@
           <div class="chipGroup"><span class="chipCat">資訊</span><div class="chipRow" data-chipset="info" aria-label="車同畫面資訊"></div></div>
           <div class="chipGroup"><span class="chipCat">特技</span><div class="chipRow" data-chipset="tricks" aria-label="操作同特技"></div></div>
         </div>
+        <div class="playerBar"><span>玩家：<b id="playerNameLabel">未填名</b></span>
+          <button type="button" id="editNameBtn" aria-label="填寫或更改玩家名稱">✎ 改名</button></div>
         <div class="titleBtns">
           <button type="button" class="bigbtn" id="startBtn">出發！</button>
           <button type="button" class="ghostbtn" id="titleSettingsBtn" aria-label="開啟設定">⚙ 設定</button>
+          <button type="button" class="ghostbtn" id="titleLeaderboardBtn" aria-label="開啟玩家紀錄排行榜">🏆 紀錄</button>
         </div>
       </div>
     </div>
@@ -389,9 +433,12 @@
       <div class="card">
         <h2>暫停中</h2>
         <p class="sub">歩萌：飲啖水，肥胎等緊你❤️</p>
-        <button type="button" class="bigbtn" id="resumeBtn">繼續</button>
-        <button type="button" class="ghostbtn" id="pauseRestartBtn">重開</button>
-        <button type="button" class="ghostbtn" id="pauseSettingsBtn" aria-label="開啟設定">⚙ 設定</button>
+        <div class="menuBtns">
+          <button type="button" class="bigbtn" id="resumeBtn">繼續</button>
+          <button type="button" class="ghostbtn" id="pauseRestartBtn">重開</button>
+          <button type="button" class="ghostbtn" id="pauseSettingsBtn" aria-label="開啟設定">⚙ 設定</button>
+          <button type="button" class="ghostbtn" id="pauseHomeBtn" aria-label="返去主介面揀車">🏠 主介面</button>
+        </div>
       </div>
     </div>
 
@@ -404,10 +451,43 @@
             <button type="button" class="setToggle" id="soundToggle" aria-pressed="true">開</button></div>
           <div class="setRow"><span>震動<small>碎石、跌車嗰陣手機震動</small></span>
             <button type="button" class="setToggle" id="vibrateToggle" aria-pressed="true">開</button></div>
+          <div class="setRow"><span>玩家名稱<small id="settingsPlayerName">未填名</small></span>
+            <button type="button" class="setToggle" id="settingsNameBtn">改名</button></div>
           <div class="setRow"><span>本機紀錄<small>最佳時間、難度、揀車同以上設定</small></span>
             <button type="button" class="setToggle danger" id="clearDataBtn">清除</button></div>
         </div>
         <button type="button" class="bigbtn" id="settingsCloseBtn">返回</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="nameScreen" role="dialog" aria-modal="true" aria-label="玩家名稱">
+      <div class="card">
+        <div class="npcRow">
+          <div class="npcPhoto" role="img" aria-label="歩萌（あゆも / Ayumo）"></div>
+          <div class="npcBubble"><span class="npcTag">歩萌 Ayumo ❤️</span><span id="nameAskText">出發之前話我知你叫咩名啦，紀錄會用呢個名❤️</span></div>
+        </div>
+        <input class="nameInput" id="playerNameInput" type="text" maxlength="16" autocomplete="off"
+          autocapitalize="off" spellcheck="false" placeholder="你嘅名（最多 16 字）" aria-label="玩家名稱，最多 16 字">
+        <p class="nameHint">排行榜會顯示呢個名、架車、時間同分數。</p>
+        <div class="menuBtns">
+          <button type="button" class="bigbtn" id="nameConfirmBtn">確認出發</button>
+          <button type="button" class="ghostbtn" id="nameGuestBtn">以訪客出發</button>
+          <button type="button" class="ghostbtn hidden" id="nameCancelBtn" style="display:none">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="leaderboardScreen" role="dialog" aria-modal="true" aria-label="玩家紀錄排行榜">
+      <div class="card">
+        <h2>🏆 玩家紀錄</h2>
+        <p class="sub">歩萌：最高分排最前，同分就快啲嗰個贏❤️</p>
+        <div class="lbFilters" id="lbFilters" role="group" aria-label="排行榜篩選"></div>
+        <p class="lbNotice hidden" id="lbNotice"></p>
+        <div class="lbList" id="lbList"></div>
+        <div class="menuBtns">
+          <button type="button" class="bigbtn" id="leaderboardCloseBtn">返回</button>
+          <button type="button" class="ghostbtn" id="leaderboardRefreshBtn">↻ 更新</button>
+        </div>
       </div>
     </div>
 
@@ -422,7 +502,11 @@
           <div><b id="statCrashes">0</b>跌車</div>
           <div><b id="statBest">--</b>最佳</div>
         </div>
-        <button type="button" class="bigbtn" id="againBtn">再嚟一次</button>
+        <div class="menuBtns">
+          <button type="button" class="bigbtn" id="againBtn">再嚟一次</button>
+          <button type="button" class="ghostbtn" id="endLeaderboardBtn" aria-label="開啟玩家紀錄排行榜">🏆 紀錄</button>
+          <button type="button" class="ghostbtn" id="endHomeBtn" aria-label="返去主介面揀車">🏠 主介面</button>
+        </div>
       </div>
     </div>
   </section>
@@ -438,6 +522,7 @@
     </div>
     <div id="deckCenter">
       <button type="button" class="sysbtn" id="pauseBtn">暫停</button>
+      <button type="button" class="sysbtn home" id="homeBtn" aria-label="返去主介面，撳兩次確認">🏠 主介面</button>
       <button type="button" class="sysbtn" id="muteBtn" aria-label="靜音開關">🔊</button>
       <button type="button" id="nitroPips" aria-label="氮氣數量，撳嚟聽歩萌講">氮氣 ×2</button>
       <button type="button" class="sysbtn restart" id="restartBtn" aria-label="重開，按住確認">按住重開</button>
@@ -633,18 +718,86 @@ var TRACKS = [buildTrack01()];   // 之後加賽道 2–50 入呢個陣列即可
 
 /* ---------------- 存檔（只存最佳時間/難度/靜音，讀取驗證） ---------------- */
 var SAVE_KEY = "tw200-fat-tire-v2";
-var save = { best: {}, difficulty: "A", muted: false, vibrate: true, bike: "tw200" };
+var save = { best: {}, difficulty: "A", muted: false, vibrate: true, bike: "tw200",
+             playerName: "", records: [] };
+/* 車款參數表（data-driven）：加新車只需喺 BIKES 加一項（未填嘅參數用 BIKE_DEFAULTS），
+   再喺封面加一張 data-bike="<id>" 車卡；揀車、圖鑑 chip、排行榜篩選、紀錄車名全部自動跟。
+   acc=加速倍率 landTol=落地角度容錯(rad) nitroStart=開局氮氣 rider=車手造型
+   terrainCap=逐種路面極速倍率（唔同賽道路面比例唔同，唔同車自然有主場） */
+var BIKE_DEFAULTS = { name: "BIKE", acc: 1.0, landTol: 0, nitroStart: 2, rider: "fullface",
+  sw: "#8d8578", desc: "", terrainCap: { slab: 1, dirt: 1, grass: 1, sand: 1, gravel: 1, wood: 1, deck: 1 } };
 var BIKES = {
   // TW200：平均車速慢啲，但肥胎喺泥路/草地/沙地快少少（窄幅 +3%）；碎石同 TW225 同速
-  tw200: { name: "TW200", acc: 1.0, landTol: 0, nitroStart: 2,
-           terrainCap: { slab: 1.0, dirt: 1.03, grass: 1.03, sand: 1.03, gravel: 1.0, wood: 1.0, deck: 1.0 } },
+  tw200: { name: "TW200", acc: 1.0, landTol: 0, nitroStart: 2, rider: "fullface",
+           sw: "linear-gradient(90deg,#e63b2e 0 50%,#f4f1e6 50%)",
+           desc: "TW200 平均慢少少，但泥路、草地、沙地快少少，碎石同 TW225 同速。開局氮氣 ×2。",
+           terrainCap: { dirt: 1.03, grass: 1.03, sand: 1.03 } },
   // TW225：加速 +8%、石板 +5.5%、木台/高台快啲，平均車速高啲；落地容錯 +6°、開局多一罐氮氣
-  tw225: { name: "TW225", acc: 1.08, landTol: 0.11, nitroStart: 3,
-           terrainCap: { slab: 1.055, dirt: 1.0, grass: 1.0, sand: 1.0, gravel: 1.0, wood: 1.04, deck: 1.03 } }
+  tw225: { name: "TW225", acc: 1.08, landTol: 0.11, nitroStart: 3, rider: "star",
+           sw: "#e67a1e",
+           desc: "TW225 加速同平均速度高啲，石板、木台快啲，落地容錯大啲。開局氮氣 ×3。",
+           terrainCap: { slab: 1.055, wood: 1.04, deck: 1.03 } }
 };
-function bikeSpec() {
-  var b = (typeof game !== "undefined" && game && game.state !== "title" && game.bike) ? game.bike : save.bike;
-  return BIKES[b] || BIKES.tw200;
+function bikeSpec(id) {
+  var b = id || ((typeof game !== "undefined" && game && game.state !== "title" && game.bike) ? game.bike : save.bike);
+  var raw = BIKES[b] || BIKES.tw200, out = {}, k;
+  for (k in BIKE_DEFAULTS) out[k] = BIKE_DEFAULTS[k];
+  for (k in raw) out[k] = raw[k];
+  out.id = BIKES[b] ? b : "tw200";
+  out.terrainCap = {};
+  for (k in BIKE_DEFAULTS.terrainCap) out.terrainCap[k] = BIKE_DEFAULTS.terrainCap[k];
+  if (raw.terrainCap) for (k in raw.terrainCap) out.terrainCap[k] = raw.terrainCap[k];
+  return out;
+}
+/* ---- Supabase 雲端排行榜（玩家要求接駁）----
+   填咗下面兩個常數先會上雲；未填／斷線就自動用本機紀錄，面板會寫明「雲端未接駁」。
+   SUPABASE_ANON_KEY 只可放 anon public key（靠 RLS 保護），絕對唔好放 service_role key。
+   建表 SQL 見 assets/supabase-setup.sql；單檔發佈時用下面呢段（Supabase SQL Editor 執行一次）：
+     create table public.tw200_scores (
+       id uuid primary key default gen_random_uuid(),
+       player_name text not null check (char_length(player_name) between 1 and 16),
+       bike text not null check (bike ~ '^[a-z0-9_-]{1,24}$'),
+       track int not null check (track between 1 and 50),
+       time_ms int not null check (time_ms between 5000 and 600000),
+       score int not null check (score between 0 and 999999),
+       created_at timestamptz not null default now());
+     alter table public.tw200_scores enable row level security;
+     create policy "anon read scores" on public.tw200_scores
+       for select to anon using (true);
+     create policy "anon insert scores" on public.tw200_scores
+       for insert to anon with check (true);
+   （冇 update/delete policy：anon 改唔到、刪唔到任何紀錄。）
+   若用自訂網域，記得同步改 <head> CSP 嘅 connect-src。 */
+var SUPABASE_URL = "";        // 例："https://abcdefgh.supabase.co"
+var SUPABASE_ANON_KEY = "";   // 例："eyJhbGciOi..."（anon public key）
+function supabaseConfigured() {
+  return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL) &&
+         SUPABASE_ANON_KEY.length > 20 && SUPABASE_ANON_KEY.indexOf("YOUR_") < 0;
+}
+/* 玩家名清洗：去 HTML 特殊字元同控制字元、收摺空白、最多 16 字；顯示一律 textContent */
+function cleanPlayerName(v) {
+  if (typeof v !== "string") return "";
+  v = v.replace(/[<>"'`\\\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
+  return Array.from(v).slice(0, 16).join("");
+}
+function playerName() { return cleanPlayerName(save.playerName) || "訪客"; }
+/* 紀錄驗證（本機／雲端讀返嚟都驗，範圍同 SQL check 一致） */
+function validRecord(r) {
+  if (!r || typeof r !== "object") return null;
+  var name = cleanPlayerName(r.player_name);
+  var bike = typeof r.bike === "string" && /^[a-z0-9_-]{1,24}$/.test(r.bike) ? r.bike : null;
+  var track = Math.round(Number(r.track)), timeMs = Math.round(Number(r.time_ms)), score = Math.round(Number(r.score));
+  if (!name || !bike) return null;
+  if (!(track >= 1 && track <= 50)) return null;
+  if (!(timeMs >= 5000 && timeMs <= 600000)) return null;
+  if (!(score >= 0 && score <= 999999)) return null;
+  var when = typeof r.created_at === "string" && !isNaN(Date.parse(r.created_at)) ? r.created_at : new Date().toISOString();
+  return { player_name: name, bike: bike, track: track, time_ms: timeMs, score: score, created_at: when };
+}
+function sortRecords(list) {
+  return list.slice().sort(function (a, b) {
+    return b.score - a.score || a.time_ms - b.time_ms || String(a.created_at).localeCompare(String(b.created_at));
+  });
 }
 try {
   var raw = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
@@ -652,7 +805,11 @@ try {
     if (["A","B","C"].indexOf(raw.difficulty) >= 0) save.difficulty = raw.difficulty;
     if (typeof raw.muted === "boolean") save.muted = raw.muted;
     if (typeof raw.vibrate === "boolean") save.vibrate = raw.vibrate;
-    if (raw.bike === "tw200" || raw.bike === "tw225") save.bike = raw.bike;
+    if (typeof raw.bike === "string" && BIKES[raw.bike]) save.bike = raw.bike;
+    save.playerName = cleanPlayerName(raw.playerName);
+    if (Array.isArray(raw.records)) {
+      save.records = sortRecords(raw.records.map(validRecord).filter(Boolean)).slice(0, 50);
+    }
     if (raw.best && typeof raw.best === "object") {
       ["A","B","C"].forEach(function (d) {
         var v = raw.best[d];
@@ -680,13 +837,22 @@ var KEYMAP = {
   KeyD: "leanFwd", ArrowRight: "leanFwd"
 };
 document.addEventListener("keydown", function (e) {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   if (KEYMAP[e.code]) { held[KEYMAP[e.code]].add("key:" + e.code); e.preventDefault(); }
   else if (e.code === "Space") { e.preventDefault(); if (!e.repeat) fireNitro(); }
   else if (e.code === "KeyP") { togglePause(); }
   else if (e.code === "KeyR") { if (!e.repeat && game.state !== "title") beginRestartHold(); }
-  else if (e.code === "Enter" && game.state !== "playing") { startRace(); }
+  else if (e.code === "Enter" && game.state === "title") { requestStart(); }
+  else if (e.code === "Enter" && (game.state === "finished" || game.state === "timeout")) { startRace(); }
+  else if (e.code === "Escape") {
+    if (!$("nameScreen").classList.contains("hidden")) closeNamePrompt();
+    else if (!$("leaderboardScreen").classList.contains("hidden")) closeLeaderboard();
+    else if (!$("settingsScreen").classList.contains("hidden")) closeSettings();
+    else togglePause();
+  }
 });
 document.addEventListener("keyup", function (e) {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   if (KEYMAP[e.code]) held[KEYMAP[e.code]].delete("key:" + e.code);
   if (e.code === "KeyR") cancelRestartHold();
 });
@@ -996,7 +1162,7 @@ function freshGame() {
     lane: "lower", laneShiftT: 0, laneShiftDur: 0, laneShiftFromY: 0, laneShiftSurf: null,
     laneShiftCd: 0, laneShiftCount: 0, forkHinted: -1,
     timeLeft: track.times[save.difficulty], elapsed: 0, countdown: 0,
-    nitro: (BIKES[save.bike] || BIKES.tw200).nitroStart, bike: save.bike, boost: 0, jet: 0, sTime: 0, rTime: 0,
+    nitro: bikeSpec(save.bike).nitroStart, bike: save.bike, boost: 0, jet: 0, sTime: 0, rTime: 0,
     score: 0, flips: 0, crashes: 0, airRot: 0, airFlips: 0,
     crashTimer: 0, respawn: null, rockCd: 0, shake: 0,
     camX: track.startX - VW * 0.28, camY: 430 - WHEEL - VH * 0.58, camVelX: 0, camVelY: 0, camEaseT: 0, camEaseFromX: 0, camEaseFromY: 0, respawnFlashT: 0, pickups: pickups, particles: [], popups: [],
@@ -1108,9 +1274,33 @@ function startRace() {
   titleScreen.classList.add("hidden");
   pauseScreen.classList.add("hidden");
   $("settingsScreen").classList.add("hidden");
+  $("nameScreen").classList.add("hidden");
+  $("leaderboardScreen").classList.add("hidden");
   endScreen.classList.add("hidden");
+  disarmHome();
   clearInputs();
   updateBestLabel();
+}
+/* 出發前歩萌先問名：未填名就彈問名窗（填名或以訪客出發），填過就直接出發 */
+function requestStart() {
+  if (!cleanPlayerName(save.playerName)) { openNamePrompt(true); return; }
+  startRace();
+}
+/* 返主介面（揀車／改名／睇紀錄）：賽道中、暫停、衝線後都去到 */
+function goHome() {
+  clearInputs(); disarmHome();
+  if (audio) audio.engGain.gain.value = 0;
+  if (npcCountTimer) { clearTimeout(npcCountTimer); npcCountTimer = null; }
+  $("npcCountdown").classList.add("hidden");
+  game = freshGame();                       // state = "title"，企喺起點俾封面遮住
+  pauseScreen.classList.add("hidden");
+  endScreen.classList.add("hidden");
+  $("settingsScreen").classList.add("hidden");
+  $("nameScreen").classList.add("hidden");
+  $("leaderboardScreen").classList.add("hidden");
+  titleScreen.classList.remove("hidden");
+  ayumoReset(); syncBikeUI(); syncDiffUI(); syncPlayerUI(); updateBestLabel();
+  lastNitroShown = -1; syncNitroUI();
 }
 function togglePause() {
   if (game.state === "playing" || game.state === "countdown") {
@@ -2078,6 +2268,12 @@ function endRace(finished) {
   clearInputs();
   if (audio) audio.engGain.gain.value = 0;
   var isBest = false;
+  if (finished && !g.recordSaved) {
+    g.recordSaved = true;
+    saveRecord({ player_name: playerName(), bike: g.bike || save.bike, track: track.id,
+                 time_ms: Math.round(g.elapsed * 1000), score: g.score,
+                 created_at: new Date().toISOString() });
+  }
   if (finished) {
     var prev = save.best[save.difficulty];
     if (!prev || g.elapsed < prev) { save.best[save.difficulty] = g.elapsed; persist(); isBest = true; }
@@ -2643,7 +2839,7 @@ function drawBike(g, camX, camY) {
     ctx.scale(BS, BS);
   }
   var crashed = g.mode === "crash";
-  var is225 = (g.bike || save.bike) === "tw225";   // 車手造型跟開賽嗰架車，loop/勾台轉到邊都認得出
+  var is225 = bikeSpec(g.bike || save.bike).rider === "star";   // 車手造型跟車款參數表，loop/勾台轉到邊都認得出
   var C = is225
     ? { tank: "#f26a1b", tankStripe: "#f6f2e4", logo: "#15151c", seat: "#15151c", frame: "#f6f2e4",
         fender: "#f26a1b", side: "#f6f2e4", sideText: "#f26a1b", fork: "#26262e", tail: "#f26a1b" }
@@ -3040,7 +3236,12 @@ function frame(ts) {
    主介面唔再直接寫教學：所有路況／道具／障礙／操作／車／難度／HUD
    都做成圖示 chips，撳邊個，歩萌就喺對話框講邊個。再撳一次或者
    撳 × 就返去打招呼。比賽中撳圖例／HUD，解釋出喺左上小對話框。 */
-var AYUMO_GREETING = "歡迎嚟到肥胎山道！揀好車就出發；唔明嘅撳下面啲圖示，我逐樣講你聽❤️";
+function ayumoGreeting() {
+  var n = cleanPlayerName(save.playerName);
+  if (!n) return "歡迎嚟到肥胎山道！出發之前話我知你叫咩名啦，撳「出發」我會問你；唔明嘅撳下面啲圖示❤️";
+  if (n === "訪客") return "歡迎嚟到肥胎山道！揀好車就出發；想用自己個名上榜，撳下面「改名」就得❤️";
+  return "歡迎返嚟，" + n + "！揀好車就出發；唔明嘅撳下面啲圖示，我逐樣講你聽❤️";
+}
 var AYUMO = {
   slab:   { label: "石板", sw: "linear-gradient(180deg,#aebfd0 0 4px,#5d6b7a 4px)", text: "石板路最快，TW225 喺石板再快啲。放心俾油衝就得❤️" },
   dirt:   { label: "泥路", sw: "linear-gradient(180deg,#c98f4e 0 4px,#7d5228 4px)", text: "泥路係基準速度，TW200 隻肥胎喺泥路快少少。" },
@@ -3061,12 +3262,13 @@ var AYUMO = {
   pickupS:{ label: "S", glyph: "S", text: "S 係加速 12 秒：極速同加速都升，畫面會有速度橫線。跌車就會失效。" },
   pickupR:{ label: "R", glyph: "R", text: "R 係抓地 12 秒：前後呔閃金光，沙地、陡坡都咬得住，碎石照扭氮氣仲會加速。跌車失效。" },
   jet:    { label: "JET", glyph: "JET", text: "JET 唔使拾：空中翻騰轉夠約 210° 就自動噴射，托住你完成成個翻騰。" },
-  tw200:  { label: "TW200", sw: "linear-gradient(90deg,#e63b2e 0 50%,#f4f1e6 50%)", text: "TW200 平均慢少少，但泥路、草地、沙地快少少，碎石同 TW225 同速。開局氮氣 ×2。" },
-  tw225:  { label: "TW225", sw: "#e67a1e", text: "TW225 加速同平均速度高啲，石板、木台快啲，落地容錯大啲。開局氮氣 ×3。" },
   difficulty:{ label: "難度", glyph: "A·B·C", text: "難度 A／B／C 主要改可用時間：A 最鬆、B 中等、C 最緊。最佳時間分開計。" },
   hudTime:{ label: "TIME", glyph: "◷", text: "TIME 係剩餘時間，跌車嗰陣都照扣㗎。拾 T 可以補 6 秒。" },
   hudNitro:{ label: "NITRO", glyph: "●", text: "NITRO 格仔即係你有幾多罐氮氣。手把向下拉用一罐，架車即刻加速。" },
   best:   { label: "最佳", glyph: "♛", text: "最佳時間按難度分開存喺呢部機，破到紀錄我會話你知❤️" },
+  player: { label: "玩家", glyph: "✎", text: "出發前我會問你個名，排行榜用嗰個名。封面下面撳「改名」隨時改得，唔想寫可以用訪客。" },
+  records:{ label: "紀錄", glyph: "🏆", text: "設定掣右邊嗰個🏆就係排行榜：唔同玩家嘅名、架車、賽道、時間同分數，最高分排最前，仲可以按車同賽道篩選。" },
+  home:   { label: "主介面", glyph: "🏠", text: "入咗賽道想返封面揀過車：撳控制器中間「🏠 主介面」兩次就返到嚟；暫停同衝線畫面都有呢個掣，撳一次就得。" },
   throttle:{ label: "油門", glyph: "▶", text: "油門：按住手把掣加速，放手就滑行減速。入水氹記得收油呀。" },
   twist:  { label: "扭氮氣", glyph: "↓", text: "扭氮氣：按住油門掣向下拉夠就用一罐氮氣，唔使放手。碎石冇 R 就唔好扭。" },
   leanBack:{ label: "後傾", glyph: "◀", text: "後傾：地面翹頭、空中向後翻。hold 太耐會反車，適時放手壓返低。" },
@@ -3076,11 +3278,14 @@ var AYUMO = {
   lane:   { label: "切線", glyph: "↑", text: "切線：分岔區起頭，前轆帶車上上層。切緊線嗰陣照俾油、照扭氮氣都得。" }
 };
 /* 五行分類：路面（行嘅面）／路牌（牌同路邊障礙、機關）／道具／資訊（車同畫面數字）／特技（手勢動作） */
+Object.keys(BIKES).forEach(function (id) {   // 車款 chip 由參數表自動生成，加車唔使改圖鑑
+  AYUMO[id] = { label: BIKES[id].name, sw: BIKES[id].sw, text: BIKES[id].desc };
+});
 var AYUMO_SETS = {
   surface: ["slab","dirt","grass","gravel","sand","wood","deck"],
   signs: ["hi","fork","jump","hook","loop","stone","puddle"],
   items: ["pickupN","pickupT","pickupS","pickupR","jet"],
-  info: ["tw200","tw225","difficulty","hudTime","hudNitro","best"],
+  info: Object.keys(BIKES).concat(["difficulty","hudTime","hudNitro","best","player","records","home"]),
   tricks: ["throttle","twist","leanBack","leanFwd","wheelie","flip","lane"],
   stage: ["slab","dirt","grass","gravel","sand","wood","stone","puddle","loop","hook","hi","pickupS","pickupR"]
 };
@@ -3094,7 +3299,7 @@ function ayumoChip(id) {
   else { var g = document.createElement("span"); g.className = "glyph"; g.textContent = d.glyph || "·"; b.appendChild(g); }
   if (!d.glyph || d.glyph !== d.label) b.appendChild(document.createTextNode(d.label));   // N/T/S/R/JET/HI 只出一次，唔重複
   b.addEventListener("click", function () {
-    if (id === "tw200" || id === "tw225") selectBike(id);
+    if (BIKES[id]) selectBike(id);
     ayumoSay(id);
   });
   return b;
@@ -3110,7 +3315,7 @@ function ayumoSyncChips() {
 }
 function ayumoReset() {
   ayumoSel = null; ayumoSyncChips();
-  $("ayumoText").textContent = AYUMO_GREETING;
+  $("ayumoText").textContent = ayumoGreeting();
   $("ayumoToast").classList.add("hidden");
   if (ayumoToastTimer) { clearTimeout(ayumoToastTimer); ayumoToastTimer = null; }
 }
@@ -3139,7 +3344,7 @@ canvas.addEventListener("pointerdown", function (e) {
   if (y < 50 && x < 330) ayumoSay(y < 25 ? "hudTime" : "hudNitro", { force: true });
 });
 function selectBike(b) {
-  if (b !== "tw200" && b !== "tw225") return;
+  if (!BIKES[b]) return;
   save.bike = b; persist(); syncBikeUI();
   if (game.state === "title") { game = freshGame(); lastNitroShown = -1; syncNitroUI(); }
 }
@@ -3163,6 +3368,196 @@ $("muteBtn").addEventListener("click", function () {
   save.muted = !save.muted; persist(); syncMuteUI(); syncSettingsUI();
   if (audio) audio.master.gain.value = save.muted ? 0 : 0.5;
 });
+
+/* ---------------- 玩家名（歩萌問名） ---------------- */
+var namePromptForStart = false;
+function syncPlayerUI() {
+  var n = cleanPlayerName(save.playerName);
+  $("playerNameLabel").textContent = n || "未填名";
+  $("settingsPlayerName").textContent = n ? ("紀錄會用「" + n + "」") : "未填名，紀錄會用「訪客」";
+}
+function openNamePrompt(forStart) {
+  namePromptForStart = !!forStart;
+  var n = cleanPlayerName(save.playerName);
+  $("nameAskText").textContent = forStart
+    ? "出發之前話我知你叫咩名啦，紀錄同排行榜會用呢個名❤️"
+    : "改個名啦，之後嘅紀錄會用新名；舊紀錄唔會改㗎❤️";
+  $("playerNameInput").value = n === "訪客" ? "" : n;
+  $("nameConfirmBtn").textContent = forStart ? "確認出發" : "儲存";
+  $("nameGuestBtn").style.display = forStart ? "" : "none";
+  $("nameCancelBtn").style.display = forStart ? "none" : "";
+  $("nameScreen").classList.remove("hidden");
+  setTimeout(function () { try { $("playerNameInput").focus(); } catch (e) {} }, 60);
+}
+function closeNamePrompt() { $("nameScreen").classList.add("hidden"); namePromptForStart = false; }
+function confirmName(asGuest) {
+  var n = asGuest ? "訪客" : cleanPlayerName($("playerNameInput").value);
+  if (!n) {   // 空名唔俾過：歩萌再問一次，或者揀訪客
+    $("nameAskText").textContent = "唔可以留空㗎，寫個名啦；真係唔想寫就撳「以訪客出發」❤️";
+    try { $("playerNameInput").focus(); } catch (e) {}
+    return;
+  }
+  save.playerName = n; persist(); syncPlayerUI();
+  var go = namePromptForStart;
+  closeNamePrompt();
+  if (game.state === "title") ayumoReset();
+  if (go) startRace();
+}
+$("nameConfirmBtn").addEventListener("click", function () { confirmName(false); });
+$("nameGuestBtn").addEventListener("click", function () { confirmName(true); });
+$("nameCancelBtn").addEventListener("click", closeNamePrompt);
+$("editNameBtn").addEventListener("click", function () { openNamePrompt(false); });
+$("settingsNameBtn").addEventListener("click", function () { disarmClear(); openNamePrompt(false); });
+$("playerNameInput").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") { e.preventDefault(); confirmName(false); }
+  else if (e.key === "Escape") { e.preventDefault(); closeNamePrompt(); }
+  e.stopPropagation();
+});
+
+/* ---------------- 排行榜（Supabase 雲端 + 本機後備） ---------------- */
+var lbFilter = { bike: "", track: 0 };       // "" / 0 = 全部
+function supabaseHeaders() {
+  return { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+           "Content-Type": "application/json" };
+}
+function fetchWithTimeout(url, opts) {
+  if (typeof AbortController === "undefined") return fetch(url, opts);
+  var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 6000);
+  opts = opts || {}; opts.signal = ctl.signal;
+  return fetch(url, opts).then(function (r) { clearTimeout(t); return r; },
+                               function (e) { clearTimeout(t); throw e; });
+}
+function fetchCloudRecords() {
+  var q = "?select=player_name,bike,track,time_ms,score,created_at" +
+          "&order=score.desc,time_ms.asc&limit=50";
+  if (lbFilter.bike) q += "&bike=eq." + encodeURIComponent(lbFilter.bike);
+  if (lbFilter.track) q += "&track=eq." + lbFilter.track;
+  return fetchWithTimeout(SUPABASE_URL + "/rest/v1/tw200_scores" + q,
+    { headers: supabaseHeaders() }).then(function (r) {
+      if (!r.ok) throw new Error("supabase " + r.status);
+      return r.json();
+    }).then(function (rows) {
+      return sortRecords((Array.isArray(rows) ? rows : []).map(validRecord).filter(Boolean)).slice(0, 50);
+    });
+}
+function insertCloudRecord(rec) {
+  return fetchWithTimeout(SUPABASE_URL + "/rest/v1/tw200_scores", {
+    method: "POST",
+    headers: Object.assign(supabaseHeaders(), { "Prefer": "return=minimal" }),
+    body: JSON.stringify({ player_name: rec.player_name, bike: rec.bike, track: rec.track,
+                           time_ms: rec.time_ms, score: rec.score })  // created_at 由伺服器打時間
+  }).then(function (r) { if (!r.ok) throw new Error("supabase " + r.status); return true; });
+}
+/* 衝線寫紀錄：本機一定存（後備＋未接雲都睇到）；接咗雲就同時 insert，失敗唔阻遊戲 */
+function saveRecord(rec) {
+  rec = validRecord(rec); if (!rec) return null;
+  save.records = sortRecords(save.records.concat([rec])).slice(0, 50);
+  persist();
+  if (supabaseConfigured()) insertCloudRecord(rec).catch(function () {});
+  return rec;
+}
+function localRecords() {
+  return sortRecords(save.records.filter(function (r) {
+    return (!lbFilter.bike || r.bike === lbFilter.bike) &&
+           (!lbFilter.track || r.track === lbFilter.track);
+  })).slice(0, 50);
+}
+function fmtDate(iso) {
+  var d = new Date(iso); if (isNaN(d)) return "";
+  function z(n) { return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " +
+         z(d.getHours()) + ":" + z(d.getMinutes());
+}
+function renderLeaderboard(rows, notice) {
+  var box = $("lbList"); box.textContent = "";
+  var note = $("lbNotice");
+  note.textContent = notice || "";
+  note.classList.toggle("hidden", !notice);
+  if (!rows.length) {
+    var empty = document.createElement("p"); empty.className = "lbEmpty";
+    empty.textContent = "仲未有紀錄 — 衝一次線，你個名就會上榜❤️";
+    box.appendChild(empty); return;
+  }
+  rows.forEach(function (r, i) {
+    var row = document.createElement("div"); row.className = "lbRow" + (i < 3 ? " top" : "");
+    var rank = document.createElement("span"); rank.className = "lbRank";
+    rank.textContent = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+    var name = document.createElement("span"); name.className = "lbName";
+    name.textContent = r.player_name;                       // textContent，唔經 innerHTML
+    var score = document.createElement("span"); score.className = "lbScore";
+    score.textContent = String(r.score) + " 分";
+    var meta = document.createElement("span"); meta.className = "lbMeta";
+    meta.textContent = (BIKES[r.bike] ? BIKES[r.bike].name : r.bike.toUpperCase()) + " · 賽道 " + (r.track < 10 ? "0" : "") + r.track +
+      " · " + fmtTime(r.time_ms / 1000) + " · " + fmtDate(r.created_at);
+    row.appendChild(rank); row.appendChild(name); row.appendChild(score); row.appendChild(meta);
+    box.appendChild(row);
+  });
+}
+function buildLbFilters() {
+  var box = $("lbFilters"); box.textContent = "";
+  function chip(label, active, fn) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (active ? " sel" : "");
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+    b.textContent = label;
+    b.addEventListener("click", function () { fn(); buildLbFilters(); refreshLeaderboard(); });
+    box.appendChild(b);
+  }
+  chip("全部車", !lbFilter.bike, function () { lbFilter.bike = ""; });
+  Object.keys(BIKES).forEach(function (id) {
+    chip(BIKES[id].name, lbFilter.bike === id, function () { lbFilter.bike = id; });
+  });
+  chip("全部賽道", !lbFilter.track, function () { lbFilter.track = 0; });
+  TRACKS.forEach(function (t) {
+    chip("賽道 " + (t.id < 10 ? "0" : "") + t.id, lbFilter.track === t.id,
+         function () { lbFilter.track = t.id; });
+  });
+}
+function refreshLeaderboard() {
+  if (!supabaseConfigured()) {
+    renderLeaderboard(localRecords(), "雲端未接駁 — 顯示本機紀錄（填好 Supabase 設定就會同步）");
+    return Promise.resolve("local");
+  }
+  renderLeaderboard(localRecords(), "連緊雲端排行榜…");
+  return fetchCloudRecords().then(function (rows) {
+    renderLeaderboard(rows, "");
+    return "cloud";
+  }).catch(function () {
+    renderLeaderboard(localRecords(), "雲端連唔到 — 顯示本機紀錄");
+    return "local";
+  });
+}
+function openLeaderboard() {
+  buildLbFilters();
+  $("leaderboardScreen").classList.remove("hidden");
+  refreshLeaderboard();
+}
+function closeLeaderboard() { $("leaderboardScreen").classList.add("hidden"); }
+$("titleLeaderboardBtn").addEventListener("click", openLeaderboard);
+$("endLeaderboardBtn").addEventListener("click", openLeaderboard);
+$("leaderboardCloseBtn").addEventListener("click", closeLeaderboard);
+$("leaderboardRefreshBtn").addEventListener("click", refreshLeaderboard);
+
+/* ---------------- 返主介面掣 ---------------- */
+var homeArmTimer = null;
+function disarmHome() {
+  if (homeArmTimer) { clearTimeout(homeArmTimer); homeArmTimer = null; }
+  var b = $("homeBtn"); if (b) { b.classList.remove("armed"); b.textContent = "🏠 主介面"; }
+}
+$("homeBtn").addEventListener("click", function () {
+  if (game.state === "title") { goHome(); return; }
+  var b = $("homeBtn");
+  if (!b.classList.contains("armed")) {          // 賽道中撳兩次先走，防誤觸冇咗成局
+    b.classList.add("armed"); b.textContent = "再撳返主介面";
+    if (homeArmTimer) clearTimeout(homeArmTimer);
+    homeArmTimer = setTimeout(disarmHome, 2500);
+    return;
+  }
+  goHome();
+});
+$("pauseHomeBtn").addEventListener("click", goHome);
+$("endHomeBtn").addEventListener("click", goHome);
+
 /* 設定（封面／暫停都開到）：音效、震動各自獨立；清除本機紀錄要兩撳，
    第一撳只係武裝清除掣本身，撳其他掣／閂設定／等 3.5 秒都會解除，唔會誤刪。 */
 var clearArmTimer = null, clearDoneTimer = null;
@@ -3201,15 +3596,17 @@ $("clearDataBtn").addEventListener("click", function () {
   }
   if (clearArmTimer) { clearTimeout(clearArmTimer); clearArmTimer = null; }
   try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
-  save = { best: {}, difficulty: "A", muted: false, vibrate: true, bike: "tw200" };
-  syncDiffUI(); syncMuteUI(); syncBikeUI(); syncSettingsUI(); updateBestLabel();
+  save = { best: {}, difficulty: "A", muted: false, vibrate: true, bike: "tw200",
+           playerName: "", records: [] };
+  syncDiffUI(); syncMuteUI(); syncBikeUI(); syncSettingsUI(); syncPlayerUI(); updateBestLabel();
+  if (game.state === "title") ayumoReset();
   if (audio) audio.master.gain.value = 0.5;
   if (game.state === "title") { game = freshGame(); lastNitroShown = -1; syncNitroUI(); }
   b.classList.remove("armed"); b.textContent = "已清除 ✓";
   if (clearDoneTimer) clearTimeout(clearDoneTimer);
   clearDoneTimer = setTimeout(function () { b.textContent = "清除"; }, 1800);
 });
-$("startBtn").addEventListener("click", startRace);
+$("startBtn").addEventListener("click", requestStart);
 $("againBtn").addEventListener("click", startRace);
 /* 重開要按住 400ms 先確認，防誤觸；掣已搬離暫停掣去控制器底部 */
 var restartHoldTimer = null, restartHoldStart = 0;
@@ -3245,14 +3642,23 @@ document.querySelectorAll("[data-bike]").forEach(function (btn) {
     ayumoSay(btn.getAttribute("data-bike"), { force: true });
   });
 });
-syncDiffUI(); syncMuteUI(); syncBikeUI(); syncSettingsUI(); updateBestLabel();
+syncDiffUI(); syncMuteUI(); syncBikeUI(); syncSettingsUI(); syncPlayerUI(); updateBestLabel();
+if (game.state === "title") ayumoReset();
 requestAnimationFrame(frame);
 
 /* 測試鈎（迭代紀律：俾自動化驗證成局跑完；改自己分數屬玩家自由） */
 window.TW200_GAME = {
   track: track,
-  setBike: function (b) { if (b === "tw200" || b === "tw225") { save.bike = b; persist(); syncBikeUI(); } },
-  start: startRace,
+  setBike: function (b) { if (BIKES[b]) { save.bike = b; persist(); syncBikeUI(); } },
+  bikes: function () { return Object.keys(BIKES); },
+  start: startRace, requestStart: requestStart, goHome: goHome,
+  setPlayerName: function (n) { save.playerName = cleanPlayerName(n); persist(); syncPlayerUI(); return save.playerName; },
+  playerName: function () { return playerName(); },
+  records: function () { return save.records.slice(); },
+  openLeaderboard: openLeaderboard, refreshLeaderboard: refreshLeaderboard,
+  setLbFilter: function (bike, trackId) { lbFilter.bike = bike || ""; lbFilter.track = trackId || 0; buildLbFilters(); return refreshLeaderboard(); },
+  debugSetSupabase: function (url, key) { SUPABASE_URL = url || ""; SUPABASE_ANON_KEY = key || ""; return supabaseConfigured(); },
+  supabaseConfigured: supabaseConfigured,
   setInput: function (name, on) {
     if (name === "nitro") { if (on) fireNitro(); return; }
     if (on) held[name].add("test"); else held[name].delete("test");
@@ -3319,7 +3725,8 @@ window.TW200_GAME = {
       crashCause: game.crashCause, crashCue: game.crashCue, crashToastT: +game.crashToastT.toFixed(2),
       rGlow: game.rTime > 0 && game.mode !== "crash",
       sSpeedLines: game.sTime > 0 && game.state === "playing",
-      riderStyle: (game.bike || save.bike) === "tw225" ? "black-3/4-helmet-silver-star" : "white-fullface", screenX: Math.round(game.x - game.camX), screenY: Math.round(game.y - game.camY), best: save.best[save.difficulty] || null
+      riderStyle: bikeSpec(game.bike || save.bike).rider === "star" ? "black-3/4-helmet-silver-star" : "white-fullface",
+      playerName: playerName(), recordsCount: save.records.length, screenX: Math.round(game.x - game.camX), screenY: Math.round(game.y - game.camY), best: save.best[save.difficulty] || null
     };
   }
 };
