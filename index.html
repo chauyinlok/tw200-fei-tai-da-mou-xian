@@ -430,6 +430,76 @@
     .chip{font-size:10.5px;padding:2px 7px}
     .chipCat{font-size:10.5px;width:28px}
   }
+
+  /* ===== v0.1.4 主介面收縮：圖鑑搬入「教學」面板，主介面只剩標題／Ayumo 歡迎／
+     揀車／揀賽道／出發／教學／設定／紀錄，細電話唔使捲就見晒 ===== */
+  #titleScreen .card{display:flex;flex-direction:column;align-items:center;
+    justify-content:center;justify-content:safe center;gap:5px;height:100%}
+  #titleScreen h1{margin-top:14px}
+  #titleScreen .alphaBadge{margin-top:0}
+  #titleScreen .npcRow{width:100%;margin-top:0}
+  #titleScreen .bikePick{width:min(100%,300px);max-width:300px;margin:0 auto}
+  #titleScreen .bikeCard img{height:clamp(38px,9dvh,64px);object-fit:cover}
+  #titleScreen .trackPick{width:100%;margin:0 auto}
+  .titleBtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    width:min(100%,430px);margin-top:2px}
+  .titleBtns #startBtn{grid-column:1/-1;margin-top:0;width:100%}
+  .titleBtns .ghostbtn{margin:0;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}
+  /* 教學面板：五行圖鑑 + Ayumo 講解框，chips 換行全見，卡內可捲 */
+  #tutorialScreen{z-index:32}
+  #tutorialScreen .card{max-width:600px;text-align:left}
+  #tutorialScreen h2{text-align:center;margin-bottom:2px}
+  #tutorialScreen .sub{text-align:center}
+  #tutorialScreen .npcRow{margin:0 auto 10px;position:sticky;top:-14px;z-index:2;
+    background:#1c2f24;padding:10px 0 8px}
+  #tutorialScreen .ayumoPanel{max-width:none;margin:0 auto 12px;padding:8px;gap:8px;
+    background:rgba(16,34,22,.75)}
+  #tutorialScreen .chipGroup{align-items:flex-start}
+  #tutorialScreen .chipCat{padding-top:9px}
+  #tutorialScreen .chipRow{flex-wrap:wrap;overflow:visible}
+  #tutorialScreen .chip{min-height:36px;font-size:13px;padding:5px 10px}
+  #tutorialCloseBtn{display:block;margin:0 auto;position:sticky;bottom:0;z-index:2}
+  @media (max-width:560px){
+    #titleScreen{padding:6px}
+    #titleScreen .card{padding:0 10px 16px;gap:4px}
+    #titleScreen h1{font-size:20px;margin-top:15px}
+    #titleScreen .alphaBadge{font-size:10px;padding:1px 8px}
+    #titleScreen .npcPhoto{width:42px;height:52px}
+    #titleScreen .npcBubble{min-height:46px;font-size:11px;line-height:1.4;padding:5px 26px 5px 9px}
+    #titleScreen .bikePick{width:min(100%,248px)}
+    #titleScreen .bikeCard{padding:4px 5px 5px}
+    #titleScreen .bikeCard b{font-size:14px}
+    #startBtn{font-size:19px;min-height:44px;padding:6px 20px}
+    .titleBtns .ghostbtn{min-height:42px;font-size:14px;padding-top:5px;padding-bottom:5px}
+  }
+  /* 矮畫面（細電話連瀏覽器工具列）：主介面狀態控制器再收矮，卡內各件再縮，
+     出發行必須首屏全見；比賽中控制器唔受影響 */
+  @media (max-height:640px){
+    #app:has(#titleScreen:not(.hidden)){grid-template-rows:minmax(0,1fr) 136px}
+    #titleScreen .card{gap:3px;padding-bottom:15px}
+    #titleScreen h1{font-size:18px;margin-top:15px}
+    #titleScreen .npcPhoto{width:36px;height:45px}
+    #titleScreen .npcBubble{min-height:42px;font-size:10.5px}
+    #titleScreen .bikeCard img{height:clamp(32px,7.5dvh,48px)}
+    #titleScreen .bikeCard b{font-size:13px}
+    .trackCard{padding:2px 1px}
+    #startBtn{min-height:40px;font-size:18px}
+    .titleBtns .ghostbtn{min-height:40px;font-size:13.5px}
+  }
+  @media (max-width:400px){
+    .trackCard span{font-size:8px}
+    .trackCard b{font-size:10px}
+  }
+  @media (max-height:540px){
+    #app:has(#titleScreen:not(.hidden)){grid-template-rows:minmax(0,1fr) 118px}
+    #titleScreen h1{font-size:16.5px}
+    #titleScreen .alphaBadge{font-size:9.5px}
+    #titleScreen .npcPhoto{width:32px;height:40px}
+    #titleScreen .npcBubble{min-height:38px;font-size:10px;line-height:1.35}
+    #titleScreen .bikeCard img{height:34px}
+    #startBtn{min-height:37px}
+    .titleBtns .ghostbtn{min-height:35px}
+  }
 </style>
 </head>
 <body>
@@ -453,7 +523,7 @@
     </div>
 
     <div class="chipRow" id="stageLegend" data-chipset="stage" role="group" aria-label="圖鑑：撳圖示，歩萌會解釋"></div>
-    <div id="brandStrip"><span>肥胎大冒險 · v0.1.3-alpha-test</span><span class="dots">●●●</span><span>陌生人測試版</span></div>
+    <div id="brandStrip"><span>肥胎大冒險 · v0.1.4-alpha-test</span><span class="dots">●●●</span><span>陌生人測試版</span></div>
 
     <div class="overlay" id="titleScreen">
       <div class="card">
@@ -472,13 +542,11 @@
           </g>
           <path d="M268 640 Q310 540 296 470 Q340 540 392 640 Z" fill="#c9a86a" opacity=".5"/>
         </svg>
-        <p class="raceKicker" id="raceKicker">TRACK 01 · 肥胎山道</p>
         <h1>肥胎大冒險</h1>
-        <p class="alphaBadge">v0.1.3-alpha-test · 陌生人測試版</p>
-        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="alphaBadge">v0.1.4-alpha-test · 陌生人測試版</p>
         <div class="npcRow">
           <div class="npcPhoto" role="img" aria-label="歩萌（あゆも / Ayumo），抱住頭盔向你打招呼"></div>
-          <div class="npcBubble"><span class="npcTag">歩萌 Ayumo ❤️</span><span id="ayumoText" aria-live="polite">歡迎嚟到肥胎山道！揀好車就出發；唔明嘅撳下面啲圖示，我逐樣講你聽❤️</span><button type="button" class="ayumoClose" id="ayumoClose" aria-label="清除解釋，返去打招呼">×</button></div>
+          <div class="npcBubble"><span class="npcTag">歩萌 Ayumo ❤️</span><span id="ayumoText" aria-live="polite">歡迎嚟到賽道 01「肥胎山道」！撳「出發」我會問你個名；唔明撳「教學」❤️</span><button type="button" class="ayumoClose" id="ayumoClose" aria-label="清除解釋，返去打招呼">×</button></div>
         </div>
         <div class="bikePick" role="group" aria-label="揀車">
           <button type="button" class="bikeCard" data-bike="tw225" aria-pressed="false">
@@ -491,6 +559,23 @@
           </button>
         </div>
         <div class="trackPick" id="trackPick" role="group" aria-label="揀賽道：三條主賽道加兩條後備賽道，全部開放"></div>
+        <div class="titleBtns">
+          <button type="button" class="bigbtn" id="startBtn">出發！</button>
+          <button type="button" class="ghostbtn" id="titleTutorialBtn" aria-label="開啟教學：歩萌圖鑑">📖 教學</button>
+          <button type="button" class="ghostbtn" id="titleSettingsBtn" aria-label="開啟設定">⚙ 設定</button>
+          <button type="button" class="ghostbtn" id="titleLeaderboardBtn" aria-label="開啟玩家紀錄排行榜">🏆 紀錄</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="tutorialScreen" role="dialog" aria-modal="true" aria-label="教學：歩萌圖鑑">
+      <div class="card">
+        <h2>📖 教學</h2>
+        <p class="sub">撳下面啲圖示，歩萌逐樣講你聽</p>
+        <div class="npcRow">
+          <div class="npcPhoto" role="img" aria-label="歩萌（あゆも / Ayumo）"></div>
+          <div class="npcBubble"><span class="npcTag">歩萌 Ayumo ❤️</span><span id="tutorialAyumoText" aria-live="polite">想知邊樣就撳邊樣：路面、路牌、道具、資訊、特技，全部喺晒下面❤️</span></div>
+        </div>
         <div class="ayumoPanel" role="group" aria-label="歩萌圖鑑：撳圖示聽解釋">
           <div class="chipGroup"><span class="chipCat">路面</span><div class="chipRow" data-chipset="surface" aria-label="路面"></div></div>
           <div class="chipGroup"><span class="chipCat">路牌</span><div class="chipRow" data-chipset="signs" aria-label="路牌同障礙"></div></div>
@@ -498,13 +583,7 @@
           <div class="chipGroup"><span class="chipCat">資訊</span><div class="chipRow" data-chipset="info" aria-label="車同畫面資訊"></div></div>
           <div class="chipGroup"><span class="chipCat">特技</span><div class="chipRow" data-chipset="tricks" aria-label="操作同特技"></div></div>
         </div>
-        <div class="playerBar"><span>玩家：<b id="playerNameLabel">未填名</b></span>
-          <button type="button" id="editNameBtn" aria-label="填寫或更改玩家名稱">✎ 改名</button></div>
-        <div class="titleBtns">
-          <button type="button" class="bigbtn" id="startBtn">出發！</button>
-          <button type="button" class="ghostbtn" id="titleSettingsBtn" aria-label="開啟設定">⚙ 設定</button>
-          <button type="button" class="ghostbtn" id="titleLeaderboardBtn" aria-label="開啟玩家紀錄排行榜">🏆 紀錄</button>
-        </div>
+        <button type="button" class="bigbtn" id="tutorialCloseBtn">返回</button>
       </div>
     </div>
 
@@ -657,8 +736,10 @@
    封面揀車卡同歩萌（あゆも / Ayumo）林道嚮導直接用 Chris 上載圖（裁切壓縮入檔，
    單檔可傳 WhatsApp / 上 GitHub Pages）；場景係林道山野，唔要 cyber。
 
-   Alpha v0.1.3-alpha-test（陌生人測試版）交接說明（俾 Beta / Godot 重構）：
+   Alpha v0.1.4-alpha-test（陌生人測試版）交接說明（俾 Beta / Godot 重構）：
    測試版只改身份／預設／重玩流程／本機 telemetry；物理、賽道、規則凍結，唔好喺測試期間改手感。
+   v0.1.4：細電話主介面收縮（標題／Ayumo／揀車／揀賽道／出發／教學／設定／紀錄），
+   五行圖鑑搬入「教學」面板（#tutorialScreen），Ayumo 講解照舊；物理凍結。
    - 座標：世界 px，x 向右、y 向下；角度 rad，正數 = 車頭向下（順時針，canvas 慣例）。
    - 狀態機：title | countdown | playing | paused | celebrating | finished | timeout；
      mode：ground | air | loop | hook | crash。固定時間步 1/120，物理同幀率無關。
@@ -670,7 +751,7 @@
    - 兩架車判定面積完全一樣（共用 HITBOX，sprite 同比例同輪位），
      差異只有加速/地形極速/落地容錯/開局氮氣/造型。肥胎225 感覺細係顏色對比，唔係判定。
    ===================================================================== */
-var GAME_VERSION = "v0.1.3-alpha-test";
+var GAME_VERSION = "v0.1.4-alpha-test";
 var GAME_CONFIG = {
   version: GAME_VERSION, build: "Stranger Test",
   viewport: { w: 760, h: 594 },
@@ -1852,11 +1933,13 @@ document.addEventListener("keydown", function (e) {
   else if (e.code === "Space") { e.preventDefault(); if (!e.repeat) fireNitro(); }
   else if (e.code === "KeyP") { togglePause(); }
   else if (e.code === "KeyR") { if (!e.repeat && game.state !== "title") beginRestartHold(); }
-  else if (e.code === "Enter" && game.state === "title") { requestStart(); }
+  else if (e.code === "Enter" && game.state === "title" &&
+           $("tutorialScreen").classList.contains("hidden")) { requestStart(); }
   else if (e.code === "Enter" && game.state === "celebrating") { skipCelebration(); }
   else if (e.code === "Enter" && (game.state === "finished" || game.state === "timeout")) { startRace("retry-results"); }
   else if (e.code === "Escape") {
     if (!$("nameScreen").classList.contains("hidden")) closeNamePrompt();
+    else if (!$("tutorialScreen").classList.contains("hidden")) closeTutorial();
     else if (!$("leaderboardScreen").classList.contains("hidden")) closeLeaderboard();
     else if (!$("settingsScreen").classList.contains("hidden")) closeSettings();
     else togglePause();
@@ -2302,6 +2385,7 @@ function startRace(source) {
   titleScreen.classList.add("hidden");
   pauseScreen.classList.add("hidden");
   $("settingsScreen").classList.add("hidden");
+  $("tutorialScreen").classList.add("hidden");
   $("nameScreen").classList.add("hidden");
   $("leaderboardScreen").classList.add("hidden");
   endScreen.classList.add("hidden");
@@ -2326,6 +2410,7 @@ function goHome() {
   pauseScreen.classList.add("hidden");
   endScreen.classList.add("hidden");
   $("settingsScreen").classList.add("hidden");
+  $("tutorialScreen").classList.add("hidden");
   $("nameScreen").classList.add("hidden");
   $("leaderboardScreen").classList.add("hidden");
   titleScreen.classList.remove("hidden");
@@ -3397,6 +3482,7 @@ function skipCelebration() {   // 測試版：慶祝即刻可撳畫面/Enter 跳
   if (game.state !== "celebrating" || game.celebT < GAME_CONFIG.celebration.skipAfter) return false;
   game.celebT = GAME_CONFIG.celebration.duration;
   game.state = "finished"; endRace(true);
+  endScreen.classList.remove("hidden");   // 同步顯示成績：狀態變 finished 嗰刻「再嚟一次」必須即刻見到，唔等 timer
   return true;
 }
 function stepCelebration(dt) {
@@ -3486,7 +3572,14 @@ function endRace(finished) {
   $("statFlips").textContent = String(g.flips);
   $("statCrashes").textContent = String(g.crashes);
   $("statBest").textContent = fmtTime(bestFor(track.id, g.bike || save.bike, save.difficulty));
-  setTimeout(function () { endScreen.classList.remove("hidden"); }, finished ? 0 : 350);
+  if (finished) {
+    endScreen.classList.remove("hidden");   // 同步出成績（連跳過慶祝）：唔用 setTimeout，免狀態已 finished 但畫面未出／重開後先彈出遮新局
+  } else {
+    var endedGame = g;
+    setTimeout(function () {   // timeout 保留短暫停頓，但守衛：已重開／返主介面就唔好再彈成績
+      if (game === endedGame && game.state === "timeout") endScreen.classList.remove("hidden");
+    }, 350);
+  }
   updateBestLabel(); syncTrackUI();   // 返主介面即刻見到賽道格「👻幽靈已存」
 }
 function updateBestLabel() {
@@ -4651,8 +4744,8 @@ function frame(ts) {
 function ayumoGreeting() {
   var n = cleanPlayerName(save.playerName);
   var where = "賽道 " + trackPad2(track.id) + "「" + track.name + "」";
-  if (!n) return "歡迎嚟到" + where + "！撳「出發」我會問你個名；撳賽道格換賽道❤️";
-  if (n === "訪客") return "歡迎嚟到" + where + "！揀好車同賽道就出發❤️";
+  if (!n) return "歡迎嚟到" + where + "！撳「出發」我會問你個名；唔明撳「教學」❤️";
+  if (n === "訪客") return "歡迎嚟到" + where + "！揀好車同賽道就出發；唔明撳「教學」❤️";
   return "歡迎返嚟，" + n + "！" + where + "等緊你，揀好車就出發❤️";
 }
 var AYUMO = {
@@ -4681,8 +4774,8 @@ var AYUMO = {
   hudNitro:{ label: "NITRO", glyph: "●", text: "NITRO 格仔即係你有幾多罐氮氣。手把向下拉用一罐，架車即刻加速。" },
   best:   { label: "最佳", glyph: "♛", text: "最佳時間分賽道、車同難度存喺呢部機，賽道格下面就睇到。破到紀錄我會話你知❤️" },
   ghost:  { label: "幽靈車", glyph: "👻", text: "幽靈車係你最佳完成嗰次嘅半透明影子，下一局同你一齊出發，冇碰撞、唔會阻你。分賽道、車同難度各自記錄；第一次衝線先會錄低，之後只有更快先會取代。過 ACT 檢查點會短暫顯示分段差：綠色負數即係快過幽靈，橙色正數即係慢過。唔想見到佢，去設定關閉就得（關閉仍會記錄最佳，開返即刻有）❤️" },
-  player: { label: "玩家", glyph: "✎", text: "出發前我會問你個名，排行榜用嗰個名。封面下面撳「改名」隨時改得，唔想寫可以用訪客。" },
-  records:{ label: "紀錄", glyph: "🏆", text: "設定掣右邊嗰個🏆就係排行榜：唔同玩家嘅名、架車、賽道、時間同分數，最高分排最前，仲可以按車同賽道篩選。" },
+  player: { label: "玩家", glyph: "✎", text: "出發前我會問你個名，排行榜用嗰個名。去「設定」撳「改名」隨時改得，唔想寫可以用訪客。" },
+  records:{ label: "紀錄", glyph: "🏆", text: "主介面「🏆 紀錄」掣就係排行榜：唔同玩家嘅名、架車、賽道、時間同分數，最高分排最前，仲可以按車同賽道篩選。" },
   home:   { label: "主介面", glyph: "🏠", text: "入咗賽道想返封面揀過車：撳控制器中間「🏠 主介面」兩次就返到嚟；暫停同衝線畫面都有呢個掣，撳一次就得。" },
   throttle:{ label: "油門", glyph: "▶", text: "油門：按住手把掣加速，放手就滑行減速。入水氹記得收油呀。" },
   twist:  { label: "扭氮氣", glyph: "↓", text: "扭氮氣：按住油門掣向下拉夠就用一罐，唔使放手。碎石冇 R 就唔好扭；大迴環就一定要扭，入環前或者環上爬緊嗰陣扭都得。" },
@@ -4728,9 +4821,11 @@ function ayumoSyncChips() {
     b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on ? "true" : "false");
   });
 }
+var TUTORIAL_PROMPT = "想知邊樣就撳邊樣：路面、路牌、道具、資訊、特技，全部喺晒下面❤️";
 function ayumoReset() {
   ayumoSel = null; ayumoSyncChips();
   $("ayumoText").textContent = ayumoGreeting();
+  var tt = $("tutorialAyumoText"); if (tt) tt.textContent = TUTORIAL_PROMPT;
   $("ayumoToast").classList.add("hidden");
   if (ayumoToastTimer) { clearTimeout(ayumoToastTimer); ayumoToastTimer = null; }
 }
@@ -4740,6 +4835,7 @@ function ayumoSay(id, opts) {
   if (!opts.force && ayumoSel === id) { ayumoReset(); return; }   // 再撳一次 = 閂解釋
   ayumoSel = id; ayumoSyncChips();
   $("ayumoText").textContent = d.text;
+  var tt2 = $("tutorialAyumoText"); if (tt2) tt2.textContent = d.text;
   if (game.state !== "title" || opts.toast) {
     $("ayumoToastText").textContent = d.text;
     $("ayumoToast").classList.remove("hidden");
@@ -4748,6 +4844,20 @@ function ayumoSay(id, opts) {
   }
 }
 $("ayumoClose").addEventListener("click", ayumoReset);
+/* 教學面板：圖鑑 chips 全部收喺度，閂咗返主介面 */
+function openTutorial() {
+  $("tutorialScreen").classList.remove("hidden");
+  var card = document.querySelector("#tutorialScreen .card");
+  if (card) card.scrollTop = 0;
+  $("tutorialCloseBtn").focus({ preventScroll: true });
+}
+function closeTutorial() {
+  $("tutorialScreen").classList.add("hidden");
+  ayumoReset();
+  $("titleTutorialBtn").focus({ preventScroll: true });
+}
+$("titleTutorialBtn").addEventListener("click", openTutorial);
+$("tutorialCloseBtn").addEventListener("click", closeTutorial);
 $("ayumoToastClose").addEventListener("click", ayumoReset);
 $("bestLabel").addEventListener("click", function () { ayumoSay("best"); });
 $("nitroPips").addEventListener("click", function () { ayumoSay("hudNitro"); });
@@ -4789,7 +4899,6 @@ function syncTrackUI() {
     b.addEventListener("click", function () { selectTrack(t.id); });
     box.appendChild(b);
   });
-  $("raceKicker").textContent = "TRACK " + trackPad2(track.id) + " · " + track.name;
   $("trackLabel").textContent = "TRACK " + trackPad2(track.id) + " · " + track.name;
 }
 function selectTrack(id) {
@@ -4826,7 +4935,6 @@ $("muteBtn").addEventListener("click", function () {
 var namePromptForStart = false;
 function syncPlayerUI() {
   var n = cleanPlayerName(save.playerName);
-  $("playerNameLabel").textContent = n || "未填名";
   $("settingsPlayerName").textContent = n ? ("紀錄會用「" + n + "」") : "未填名，紀錄會用「訪客」";
 }
 function openNamePrompt(forStart) {
@@ -4859,7 +4967,6 @@ function confirmName(asGuest) {
 $("nameConfirmBtn").addEventListener("click", function () { confirmName(false); });
 $("nameGuestBtn").addEventListener("click", function () { confirmName(true); });
 $("nameCancelBtn").addEventListener("click", closeNamePrompt);
-$("editNameBtn").addEventListener("click", function () { openNamePrompt(false); });
 $("settingsNameBtn").addEventListener("click", function () { disarmClear(); openNamePrompt(false); });
 $("playerNameInput").addEventListener("keydown", function (e) {
   if (e.key === "Enter") { e.preventDefault(); confirmName(false); }
