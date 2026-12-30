@@ -523,7 +523,7 @@
     </div>
 
     <div class="chipRow" id="stageLegend" data-chipset="stage" role="group" aria-label="圖鑑：撳圖示，歩萌會解釋"></div>
-    <div id="brandStrip"><span>肥胎大冒險 · v0.1.4-alpha-test</span><span class="dots">●●●</span><span>陌生人測試版</span></div>
+    <div id="brandStrip"><span>肥胎大冒險 · v0.1.5-alpha-test</span><span class="dots">●●●</span><span>陌生人測試版</span></div>
 
     <div class="overlay" id="titleScreen">
       <div class="card">
@@ -543,7 +543,7 @@
           <path d="M268 640 Q310 540 296 470 Q340 540 392 640 Z" fill="#c9a86a" opacity=".5"/>
         </svg>
         <h1>肥胎大冒險</h1>
-        <p class="alphaBadge">v0.1.4-alpha-test · 陌生人測試版</p>
+        <p class="alphaBadge">v0.1.5-alpha-test · 陌生人測試版</p>
         <div class="npcRow">
           <div class="npcPhoto" role="img" aria-label="歩萌（あゆも / Ayumo），抱住頭盔向你打招呼"></div>
           <div class="npcBubble"><span class="npcTag">歩萌 Ayumo ❤️</span><span id="ayumoText" aria-live="polite">歡迎嚟到賽道 01「肥胎山道」！撳「出發」我會問你個名；唔明撳「教學」❤️</span><button type="button" class="ayumoClose" id="ayumoClose" aria-label="清除解釋，返去打招呼">×</button></div>
@@ -632,7 +632,7 @@
               <button type="button" class="ghostbtn" id="telemetryDownloadBtn">下載 JSON</button>
               <button type="button" class="ghostbtn" id="telemetryClearBtn">清除記錄</button>
             </div>
-            <p class="telemetryNote" id="telemetryNote">只存喺呢部機，唔會上傳；觀察員試玩後喺度匯出。</p>
+            <p class="telemetryNote" id="telemetryNote">每局完／時間到會自動上傳匿名測試數據（裝置編號、成績、跌車、氮氣、畫面尺寸）；本機 JSON 照樣可以喺度匯出。</p>
           </div>
           <div class="setRow"><span>本機紀錄<small>最佳時間、幽靈車、難度、揀車同以上設定</small></span>
             <button type="button" class="setToggle danger" id="clearDataBtn">清除</button></div>
@@ -736,10 +736,12 @@
    封面揀車卡同歩萌（あゆも / Ayumo）林道嚮導直接用 Chris 上載圖（裁切壓縮入檔，
    單檔可傳 WhatsApp / 上 GitHub Pages）；場景係林道山野，唔要 cyber。
 
-   Alpha v0.1.4-alpha-test（陌生人測試版）交接說明（俾 Beta / Godot 重構）：
+   Alpha v0.1.5-alpha-test（陌生人測試版）交接說明（俾 Beta / Godot 重構）：
    測試版只改身份／預設／重玩流程／本機 telemetry；物理、賽道、規則凍結，唔好喺測試期間改手感。
    v0.1.4：細電話主介面收縮（標題／Ayumo／揀車／揀賽道／出發／教學／設定／紀錄），
    五行圖鑑搬入「教學」面板（#tutorialScreen），Ayumo 講解照舊；物理凍結。
+   v0.1.5：接 Supabase 自動回傳——完局／時間到 POST feita_telemetry（匿名 device_id），
+   衝線成績入 tw200_scores 雲端排行榜；失敗靜默 fallback 本機，永不阻遊戲。物理凍結。
    - 座標：世界 px，x 向右、y 向下；角度 rad，正數 = 車頭向下（順時針，canvas 慣例）。
    - 狀態機：title | countdown | playing | paused | celebrating | finished | timeout；
      mode：ground | air | loop | hook | crash。固定時間步 1/120，物理同幀率無關。
@@ -751,7 +753,7 @@
    - 兩架車判定面積完全一樣（共用 HITBOX，sprite 同比例同輪位），
      差異只有加速/地形極速/落地容錯/開局氮氣/造型。肥胎225 感覺細係顏色對比，唔係判定。
    ===================================================================== */
-var GAME_VERSION = "v0.1.4-alpha-test";
+var GAME_VERSION = "v0.1.5-alpha-test";
 var GAME_CONFIG = {
   version: GAME_VERSION, build: "Stranger Test",
   viewport: { w: 760, h: 594 },
@@ -1734,7 +1736,8 @@ function ghostSampleAt(ghost, t) {
 
 /* ---- Supabase 雲端排行榜（玩家要求接駁）----
    填咗下面兩個常數先會上雲；未填／斷線就自動用本機紀錄，面板會寫明「雲端未接駁」。
-   SUPABASE_ANON_KEY 只可放 anon public key（靠 RLS 保護），絕對唔好放 service_role key。
+   SUPABASE_ANON_KEY 只可放 publishable / anon public key（靠 RLS+GRANT 保護），絕對唔好放 secret / service_role key。
+   注意：新版 Supabase 用 SQL 建表後要另外 GRANT，唔係 anon 會 permission denied（見 assets/supabase-setup.sql）。
    建表 SQL 見 assets/supabase-setup.sql；單檔發佈時用下面呢段（Supabase SQL Editor 執行一次）：
      create table public.tw200_scores (
        id uuid primary key default gen_random_uuid(),
@@ -1751,8 +1754,8 @@ function ghostSampleAt(ghost, t) {
        for insert to anon with check (true);
    （冇 update/delete policy：anon 改唔到、刪唔到任何紀錄。）
    若用自訂網域，記得同步改 <head> CSP 嘅 connect-src。 */
-var SUPABASE_URL = "";        // 例："https://abcdefgh.supabase.co"
-var SUPABASE_ANON_KEY = "";   // 例："eyJhbGciOi..."（anon public key）
+var SUPABASE_URL = "https://jegkgztcmymgwpgrzkvh.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_tNbgRX6tMMr0MnriHr6cHQ_7v4N2AgZ";  // publishable key，可公開；靠 RLS+GRANT 保護
 function supabaseConfigured() {
   return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL) &&
          SUPABASE_ANON_KEY.length > 20 && SUPABASE_ANON_KEY.indexOf("YOUR_") < 0;
@@ -1815,7 +1818,7 @@ function persist() {
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
 }
 
-/* ---------------- 陌生人測試 telemetry（只存本機，唔上傳、唔用網絡） ----------------
+/* ---------------- 陌生人測試 telemetry（本機 JSON + 完局自動上傳 Supabase） ----------------
    每局一筆：賽道／車／難度、點樣開始（start/retry-*）、結果
    （finished/timeout/quit/restart/in-progress）、時間、去到邊（x＋進度%）、
    每次跌車嘅時間／位置／原因、開始前已重玩次數。
@@ -1896,8 +1899,11 @@ function telemetryBeginLive(via) {
 function telemetryCloseLive(outcome) {
   if (!telemetryAttempt || typeof game === "undefined" || !game) return;
   if (telemetryCloseAttempt(telemetryAttempt, outcome, game.elapsed || 0, game.x,
-                            telemetryProgress(game.x)))
+                            telemetryProgress(game.x))) {
     telemetryPersist();
+    if (outcome === "finished" || outcome === "timeout")
+      uploadTelemetryCloud(outcome === "finished", telemetryAttempt);
+  }
 }
 function telemetryTouchLive() {   // 暫停／切走嗰陣更新「去到邊」，閂頁都知 quit 點
   if (!telemetryAttempt || telemetryAttempt.outcome !== "in-progress" ||
@@ -1911,6 +1917,51 @@ function telemetryClearAll() {
   telemetryAttempt = null; telemetryRetryCount = 0;
   try { localStorage.removeItem(TELEMETRY_KEY); } catch (e) {}
   telemetryPersist();
+}
+/* ---- Supabase 自動回傳（v0.1.5）：完局／時間到 POST feita_telemetry ----
+   匿名 device_id（本機隨機生成、持久保存，唔含個人資料）；失敗靜默，永不阻遊戲。
+   solver 驗證唔上傳，唔污染測試數據。同一局只傳一次（cloudSent 守衛）。 */
+var DEVICE_ID_KEY = "feitai-device-id-v1", deviceIdCache = null;
+function deviceId() {
+  if (deviceIdCache) return deviceIdCache;
+  try { deviceIdCache = localStorage.getItem(DEVICE_ID_KEY) || null; } catch (e) {}
+  if (!deviceIdCache) {
+    deviceIdCache = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : "dev-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem(DEVICE_ID_KEY, deviceIdCache); } catch (e) {}
+  }
+  return deviceIdCache;
+}
+function uploadTelemetryCloud(finished, attempt) {
+  if (solverMode || !supabaseConfigured() || !attempt || attempt.cloudSent) return;
+  if (typeof game === "undefined" || !game || typeof fetch === "undefined") return;
+  attempt.cloudSent = true;
+  var body = {
+    device_id: deviceId(),
+    version: "v0.1.5",
+    bike: game.bike || save.bike,
+    track: track.id,
+    difficulty: save.difficulty,
+    finished: !!finished,
+    time_ms: Math.round((game.elapsed || 0) * 1000),
+    score: game.score || 0,
+    flips: game.flips || 0,
+    crashes: game.crashes || 0,
+    nitro_used: game.nitroUsed || 0,
+    nitro_left: game.nitro || 0,
+    retry: String(attempt.startVia || "").indexOf("retry") === 0,
+    viewport: window.innerWidth + "x" + window.innerHeight,
+    user_agent: String(navigator.userAgent || "").slice(0, 300)
+  };
+  try {
+    fetchWithTimeout(SUPABASE_URL + "/rest/v1/feita_telemetry", {
+      method: "POST", keepalive: true,
+      headers: { "apikey": SUPABASE_ANON_KEY,
+                 "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+                 "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify(body)
+    }).then(function () {}, function () {});   // 失敗靜默：本機 JSON 仍在
+  } catch (e) {}
 }
 
 /* ---------------- DOM ---------------- */
@@ -2259,7 +2310,7 @@ function freshGame() {
     lane: "lower", laneShiftT: 0, laneShiftDur: 0, laneShiftFromY: 0, laneShiftSurf: null,
     laneShiftCd: 0, laneShiftCount: 0, forkHinted: -1,
     timeLeft: track.times[save.difficulty], elapsed: 0, countdown: 0,
-    nitro: bikeSpec(save.bike).nitroStart, bike: save.bike, boost: 0, jet: 0, sTime: 0, rTime: 0,
+    nitro: bikeSpec(save.bike).nitroStart, nitroUsed: 0, bike: save.bike, boost: 0, jet: 0, sTime: 0, rTime: 0,
     score: 0, flips: 0, crashes: 0, airRot: 0, airFlips: 0,
     crashTimer: 0, respawn: null, rockCd: 0, shake: 0,
     camX: track.startX - VW * 0.28, camY: 430 - WHEEL - VH * 0.58, camVelX: 0, camVelY: 0, camEaseT: 0, camEaseFromX: 0, camEaseFromY: 0, respawnFlashT: 0, pickups: pickups, particles: [], popups: [],
@@ -2450,7 +2501,7 @@ function fireNitro() {
   }
   // Loop 環頂救援：寬限窗內撳氮氣，一罐換即時切線速度，每個 loop 一次
   if (game.mode === "loop" && game.loopGrace > 0 && !game.loopRescued) {
-    game.nitro--; game.loopRescued = true; game.boost = 0.6;
+    game.nitro--; game.nitroUsed++; game.loopRescued = true; game.boost = 0.6;
     if (!game.loopNitro) { game.loopNitro = true; game.loopsNitro++; }
     game.loopSpeed = Math.min(520, game.loopSpeed + 170);
     setMsg("氮氣救援！貼返住環！");
@@ -2459,7 +2510,7 @@ function fireNitro() {
     return;
   }
   if (game.boost > 0) return;
-  game.nitro--; game.boost = GAME_CONFIG.nitro.boostDuration; game.boostAge = 0;   // 燒完就順住飛，唔再有浮空停頓收慢
+  game.nitro--; game.nitroUsed++; game.boost = GAME_CONFIG.nitro.boostDuration; game.boostAge = 0;   // 燒完就順住飛，唔再有浮空停頓收慢
   // 大迴環鐵律：入環漏斗（環心前 1100px 內）扭過氮氣，或者環內爬升扭，先算有氮氣過環；
   // 冇嘅話爬升動力衰減，環頂歸零垂直跌（見 stepPhysics loop 分支）。
   if (game.mode === "loop") {
@@ -5137,8 +5188,8 @@ function syncSettingsUI() {
     var sum = telemetrySummary(telemetryLoad().attempts);
     ts.textContent = sum.attempts
       ? (sum.attempts + " 局 · 完成 " + sum.finished + " · 重玩 " + sum.retries +
-         " · 跌車 " + sum.crashes + "（只存本機）")
-      : "未有記錄（只存本機，唔上傳）";
+         " · 跌車 " + sum.crashes + "（完局自動上傳）")
+      : "未有記錄（完局後自動上傳）";
   }
 }
 var telemetryClearArmTimer = null;
