@@ -445,6 +445,10 @@
     width:min(100%,430px);margin-top:2px}
   .titleBtns #startBtn{grid-column:1/-1;margin-top:0;width:100%}
   .titleBtns .ghostbtn{margin:0;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}
+  .copyrightLine{margin:0;padding:2px 9px;background:rgba(24,46,30,.78);color:#f4f1e6;
+    font-size:10px;font-weight:700;letter-spacing:.4px;line-height:1.35;text-align:center}
+  #settingsScreen .copyrightLine{max-width:360px;margin:10px auto 0;background:transparent;
+    color:#a9c4a4;padding:0}
   /* 教學面板：五行圖鑑 + Ayumo 講解框，chips 換行全見，卡內可捲 */
   #tutorialScreen{z-index:32}
   #tutorialScreen .card{max-width:600px;text-align:left}
@@ -480,7 +484,8 @@
     #titleScreen h1{font-size:18px;margin-top:15px}
     #titleScreen .npcPhoto{width:36px;height:45px}
     #titleScreen .npcBubble{min-height:42px;font-size:10.5px}
-    #titleScreen .bikeCard img{height:clamp(32px,7.5dvh,48px)}
+    #titleScreen .bikeCard img{height:clamp(30px,6.8dvh,42px)}
+    .copyrightLine{font-size:9px;padding:1px 7px}
     #titleScreen .bikeCard b{font-size:13px}
     .trackCard{padding:2px 1px}
     #startBtn{min-height:40px;font-size:18px}
@@ -496,7 +501,8 @@
     #titleScreen .alphaBadge{font-size:9.5px}
     #titleScreen .npcPhoto{width:32px;height:40px}
     #titleScreen .npcBubble{min-height:38px;font-size:10px;line-height:1.35}
-    #titleScreen .bikeCard img{height:34px}
+    #titleScreen .bikeCard img{height:29px}
+    .copyrightLine{font-size:8.5px}
     #startBtn{min-height:37px}
     .titleBtns .ghostbtn{min-height:35px}
   }
@@ -523,7 +529,7 @@
     </div>
 
     <div class="chipRow" id="stageLegend" data-chipset="stage" role="group" aria-label="圖鑑：撳圖示，歩萌會解釋"></div>
-    <div id="brandStrip"><span>肥胎大冒險 · v0.1.5-alpha-test</span><span class="dots">●●●</span><span>陌生人測試版</span></div>
+    <div id="brandStrip"><span>肥胎大冒險 · v0.1.6-alpha-test</span><span class="dots">●●●</span><span>陌生人測試版</span></div>
 
     <div class="overlay" id="titleScreen">
       <div class="card">
@@ -543,7 +549,7 @@
           <path d="M268 640 Q310 540 296 470 Q340 540 392 640 Z" fill="#c9a86a" opacity=".5"/>
         </svg>
         <h1>肥胎大冒險</h1>
-        <p class="alphaBadge">v0.1.5-alpha-test · 陌生人測試版</p>
+        <p class="alphaBadge">v0.1.6-alpha-test · 陌生人測試版</p>
         <div class="npcRow">
           <div class="npcPhoto" role="img" aria-label="歩萌（あゆも / Ayumo），抱住頭盔向你打招呼"></div>
           <div class="npcBubble"><span class="npcTag">歩萌 Ayumo ❤️</span><span id="ayumoText" aria-live="polite">歡迎嚟到賽道 01「肥胎山道」！撳「出發」我會問你個名；唔明撳「教學」❤️</span><button type="button" class="ayumoClose" id="ayumoClose" aria-label="清除解釋，返去打招呼">×</button></div>
@@ -565,6 +571,7 @@
           <button type="button" class="ghostbtn" id="titleSettingsBtn" aria-label="開啟設定">⚙ 設定</button>
           <button type="button" class="ghostbtn" id="titleLeaderboardBtn" aria-label="開啟玩家紀錄排行榜">🏆 紀錄</button>
         </div>
+        <p class="copyrightLine">© 2026 Chris Chau · 《肥胎大冒險》保留所有權利，測試版只供試玩</p>
       </div>
     </div>
 
@@ -638,6 +645,7 @@
             <button type="button" class="setToggle danger" id="clearDataBtn">清除</button></div>
         </div>
         <button type="button" class="bigbtn" id="settingsCloseBtn">返回</button>
+        <p class="copyrightLine">© 2026 Chris Chau · 《肥胎大冒險》保留所有權利，測試版只供試玩</p>
       </div>
     </div>
 
@@ -727,6 +735,7 @@
 "use strict";
 /* =====================================================================
    肥胎大冒險 — 像素越野電單車計時遊戲（陌生人測試版）
+   © 2026 Chris Chau · 《肥胎大冒險》保留所有權利，測試版只供試玩。未經許可不得複製、修改或發佈。
    油門按住加速 / 傾側翹頭與翻騰 / 有限氮氣 / 上下路線 / loop /
    跌車賠時間 / TIME 即燃料。賽道以資料定義，TRACKS 陣列預留
    02／03 照全景圖逐段翻譯，04／05 高密度後備。無外部請求、無函式庫、像素繪製。
@@ -736,12 +745,13 @@
    封面揀車卡同歩萌（あゆも / Ayumo）林道嚮導直接用 Chris 上載圖（裁切壓縮入檔，
    單檔可傳 WhatsApp / 上 GitHub Pages）；場景係林道山野，唔要 cyber。
 
-   Alpha v0.1.5-alpha-test（陌生人測試版）交接說明（俾 Beta / Godot 重構）：
+   Alpha v0.1.6-alpha-test（陌生人測試版）交接說明（俾 Beta / Godot 重構）：
    測試版只改身份／預設／重玩流程／本機 telemetry；物理、賽道、規則凍結，唔好喺測試期間改手感。
    v0.1.4：細電話主介面收縮（標題／Ayumo／揀車／揀賽道／出發／教學／設定／紀錄），
    五行圖鑑搬入「教學」面板（#tutorialScreen），Ayumo 講解照舊；物理凍結。
    v0.1.5：接 Supabase 自動回傳——完局／時間到 POST feita_telemetry（匿名 device_id），
    衝線成績入 tw200_scores 雲端排行榜；失敗靜默 fallback 本機，永不阻遊戲。物理凍結。
+   v0.1.6：主介面同設定加版權字句；物理、賽道、規則凍結。
    - 座標：世界 px，x 向右、y 向下；角度 rad，正數 = 車頭向下（順時針，canvas 慣例）。
    - 狀態機：title | countdown | playing | paused | celebrating | finished | timeout；
      mode：ground | air | loop | hook | crash。固定時間步 1/120，物理同幀率無關。
@@ -753,7 +763,7 @@
    - 兩架車判定面積完全一樣（共用 HITBOX，sprite 同比例同輪位），
      差異只有加速/地形極速/落地容錯/開局氮氣/造型。肥胎225 感覺細係顏色對比，唔係判定。
    ===================================================================== */
-var GAME_VERSION = "v0.1.5-alpha-test";
+var GAME_VERSION = "v0.1.6-alpha-test";
 var GAME_CONFIG = {
   version: GAME_VERSION, build: "Stranger Test",
   viewport: { w: 760, h: 594 },
@@ -1938,7 +1948,7 @@ function uploadTelemetryCloud(finished, attempt) {
   attempt.cloudSent = true;
   var body = {
     device_id: deviceId(),
-    version: "v0.1.5",
+    version: "v0.1.6",
     bike: game.bike || save.bike,
     track: track.id,
     difficulty: save.difficulty,
