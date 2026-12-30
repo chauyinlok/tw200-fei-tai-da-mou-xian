@@ -10,3 +10,18 @@ create table if not exists public.tw200_scores (
 alter table public.tw200_scores enable row level security;
 create policy "anon read scores" on public.tw200_scores for select to anon using (true);
 create policy "anon insert scores" on public.tw200_scores for insert to anon with check (true);
+
+create table if not exists public.feita_telemetry (
+  id uuid primary key default gen_random_uuid(),
+  device_id text not null,
+  version text not null,
+  bike text, track int, difficulty text,
+  finished boolean not null default false,
+  time_ms int, score int, flips int, crashes int,
+  nitro_used int, nitro_left int,
+  retry boolean not null default false,
+  viewport text, user_agent text,
+  created_at timestamptz not null default now()
+);
+alter table public.feita_telemetry enable row level security;
+create policy "anon insert telemetry" on public.feita_telemetry for insert to anon with check (true);
